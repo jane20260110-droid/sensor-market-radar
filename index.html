@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全球传感器元器件及上下游产业市场动态站</title>
+<style>
+:root{
+  --bg:#f4f7fb; --surface:#ffffff; --surface-2:#eef3f9; --ink:#1a2940; --muted:#647691;
+  --border:#e1e8f2; --border-strong:#c8d5e6; --accent:#2563a8; --accent-soft:#e7f0fb;
+  --accent-2:#c0763a; --amber-soft:#fbf1e7; --teal:#3f83b8; --teal-soft:#e9f2fa;
+  --purple:#5d6fa8; --purple-soft:#edf0fa; --red:#c05c64; --red-soft:#fbeced;
+  --shadow:0 1px 2px rgba(26,41,64,.03),0 8px 24px rgba(26,41,64,.05);
+  --shadow-lg:0 14px 34px rgba(26,41,64,.10);
+  --radius:14px; --radius-sm:10px;
+}
+[data-theme="dark"]{
+  --bg:#0f1726; --surface:#162235; --surface-2:#1d2c43; --ink:#e4edf9; --muted:#94a8c4;
+  --border:#293a54; --border-strong:#3b5173; --accent:#6aa9ef; --accent-soft:#1b3455;
+  --accent-2:#e2a46e; --amber-soft:#3b2b1e; --teal:#6ba6d8; --teal-soft:#1a3450;
+  --purple:#96a8df; --purple-soft:#252f50; --red:#e28b91; --red-soft:#3c2429;
+  --shadow:0 1px 2px rgba(0,0,0,.2),0 10px 26px rgba(0,0,0,.22);
+  --shadow-lg:0 14px 34px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:1380px;margin:0 auto;padding:0 26px}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 93%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.hd{display:flex;align-items:center;gap:16px;min-height:66px}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex-shrink:0}
+.logo svg{width:19px;height:19px}
+.brand-title{font-size:14.5px;font-weight:750;letter-spacing:.1px;white-space:nowrap}
+.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap}
+.nav{display:flex;gap:2px;margin-left:auto;background:var(--surface-2);padding:4px;border-radius:10px;border:1px solid var(--border)}
+.nav button{border:0;background:transparent;padding:7px 12px;border-radius:7px;cursor:pointer;font-weight:600;color:var(--muted);font-size:12.5px;white-space:nowrap;transition:.16s}
+.nav button:hover{color:var(--ink)}
+.nav button.active{background:var(--surface);color:var(--accent);box-shadow:var(--shadow)}
+.hd-tools{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.search-box{position:relative}
+.search-box input{width:205px;padding:8px 12px 8px 31px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2);outline:none;font-size:12.5px;transition:.16s}
+.search-box input:focus{border-color:var(--accent);background:var(--surface);box-shadow:0 0 0 3px var(--accent-soft);width:240px}
+.search-box svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--muted)}
+.icon-btn{border:1px solid var(--border);background:var(--surface-2);border-radius:9px;width:34px;height:34px;display:grid;place-items:center;cursor:pointer;transition:.16s}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn svg{width:15px;height:15px}
+.icon-btn.on{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-soft)}
+
+/* Hero */
+.hero{padding:28px 0 8px}
+.hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.hero h1{margin:0;font-size:25px;font-weight:800;letter-spacing:-.3px;line-height:1.3}
+.hero p{margin:6px 0 0;color:var(--muted);font-size:12.5px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid var(--border);background:var(--surface);color:var(--muted)}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.badge.live{color:var(--accent);background:var(--accent-soft);border-color:transparent}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--kpi-c,var(--accent));opacity:.75}
+.kpi-label{font-size:11.5px;color:var(--muted);font-weight:600}
+.kpi-val{font-size:26px;font-weight:800;letter-spacing:-.7px;margin-top:1px;line-height:1.25;font-variant-numeric:tabular-nums}
+.kpi-foot{font-size:11px;color:var(--muted);margin-top:1px}
+.ticker{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;margin-top:14px;box-shadow:var(--shadow);overflow:hidden}
+.ticker-tag{flex-shrink:0;font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.4px}
+.ticker-items{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
+.ticker-items::-webkit-scrollbar{display:none}
+.ticker-item{font-size:11.8px;color:var(--muted);white-space:nowrap;cursor:pointer}
+.ticker-item:hover{color:var(--accent)}
+.ticker-item b{color:var(--ink);font-weight:650}
+
+/* Main */
+main{padding-bottom:60px}
+.view{display:none}
+.view.active{display:block}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 14px;flex-wrap:wrap}
+.section-head h2{margin:0;font-size:18px;font-weight:780;letter-spacing:-.2px}
+.section-head .sub{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* Filters */
+.feed-layout{display:grid;grid-template-columns:224px minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+.filters{padding:16px;position:sticky;top:82px}
+.f-title{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:750;margin-bottom:12px}
+.f-title button{border:0;background:transparent;color:var(--accent);cursor:pointer;font-size:11.5px;font-weight:600}
+.f-group{margin-bottom:12px}
+.f-group label{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:5px;letter-spacing:.2px}
+.f-group select,.f-group input{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);font-size:12.5px;outline:none}
+.f-group select:focus,.f-group input:focus{border-color:var(--accent)}
+.extra{display:none;border-top:1px solid var(--border);padding-top:12px;margin-top:4px}
+.extra.open{display:block}
+.more-btn{width:100%;border:1px solid var(--border);background:var(--surface-2);border-radius:8px;padding:7px;cursor:pointer;font-size:11.5px;font-weight:650;color:var(--muted)}
+.more-btn:hover{color:var(--accent);border-color:var(--accent)}
+.switch-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;font-size:12px;font-weight:600;cursor:pointer}
+.switch-row input{accent-color:var(--accent);width:15px;height:15px;cursor:pointer}
+.f-stats{font-size:11px;color:var(--muted);border-top:1px solid var(--border);padding-top:10px;margin-top:6px;line-height:1.7}
+.feed-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.chips{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.chip{padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:600;background:transparent;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:.15s}
+.chip:hover{color:var(--accent);border-color:var(--accent)}
+.chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.bar-right{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted)}
+.bar-right select{padding:5px 8px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2);font-size:11.5px}
+.range-sep{width:1px;height:14px;background:var(--border);margin:0 3px}
+
+/* Feed cards — low density */
+.feed-list{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.card{border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px 16px;background:var(--surface);transition:.15s}
+.card:hover{border-color:var(--border-strong);box-shadow:var(--shadow)}
+.card-top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:5px;font-size:11.5px}
+.date{color:var(--muted);font-variant-numeric:tabular-nums;font-weight:600}
+.co{font-size:12.5px;font-weight:750;color:var(--ink)}
+.co.watch::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:2px}
+.mini-tag{font-size:10.5px;font-weight:600;color:var(--muted);background:var(--surface-2);padding:2px 7px;border-radius:5px}
+.mini-tag.cat{color:var(--accent);background:var(--accent-soft)}
+.mini-tag.upcoming{color:var(--accent-2);background:var(--amber-soft)}
+.stars{margin-left:auto;color:var(--accent-2);font-size:10px;letter-spacing:1px;white-space:nowrap;opacity:.8}
+.fav{border:0;background:transparent;cursor:pointer;color:var(--muted);font-size:14px;padding:0 2px;line-height:1}
+.fav.on{color:var(--accent-2)}
+.card h3{margin:0 0 4px;font-size:14.5px;font-weight:720;line-height:1.45}
+.card h3 a:hover{color:var(--accent)}
+.sum{position:relative;margin:0;color:var(--muted);font-size:12.5px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card.expanded .sum{display:block}
+.sum-toggle{border:0;background:transparent;color:var(--accent);cursor:pointer;font-size:11px;font-weight:650;padding:3px 0 0}
+.card-foot{display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:7px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);flex-wrap:wrap}
+.src{color:var(--accent);font-weight:600;margin-left:auto}
+.src:hover{text-decoration:underline}
+.empty{text-align:center;padding:50px 20px;color:var(--muted)}
+.empty .big{font-size:30px;margin-bottom:6px}
+
+/* Company radar */
+.co-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:18px}
+.co-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);cursor:pointer;transition:.16s}
+.co-card:hover{border-color:var(--accent);box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.co-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.co-name{font-size:15.5px;font-weight:780;line-height:1.3}
+.co-en{font-size:10.5px;color:var(--muted);margin-top:1px}
+.co-region{font-size:10.5px;font-weight:650;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:6px;white-space:nowrap}
+.co-meta{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 4px;font-size:10.5px;color:var(--muted)}
+.co-meta span{background:var(--surface-2);padding:2px 7px;border-radius:5px}
+.co-headline{margin:7px 0 9px;font-size:12.5px;line-height:1.6;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.co-note{font-size:11px;color:var(--muted);border-top:1px solid var(--border);padding-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.co-count{color:var(--accent);font-weight:700;white-space:nowrap}
+.co-grid.secondary{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.co-mini{padding:12px 14px}
+.co-mini .co-name{font-size:13px}
+.co-mini .co-headline{-webkit-line-clamp:2;font-size:11.5px;margin:6px 0 8px}
+
+/* Chain */
+.chain-map{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:18px}
+.chain-col{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);cursor:pointer;transition:.16s;position:relative;overflow:hidden}
+.chain-col::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--c)}
+.chain-col:hover{border-color:var(--c);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.chain-kicker{font-size:10px;font-weight:750;letter-spacing:1px;color:var(--c)}
+.chain-title{font-size:16px;font-weight:780;margin:3px 0 5px}
+.chain-num{font-size:26px;font-weight:820;letter-spacing:-.8px;line-height:1.1}
+.chain-desc{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.55}
+.chain-more{font-size:11px;font-weight:700;color:var(--c);margin-top:10px}
+.chain-sub{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.chain-group{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px 17px;box-shadow:var(--shadow)}
+.chain-group h3{font-size:14px;font-weight:750;display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.chain-group h3 .bar{width:3px;height:15px;border-radius:2px;background:var(--c)}
+.chain-item{display:flex;gap:9px;align-items:baseline;padding:7px 6px;margin:0 -6px;border-bottom:1px solid var(--border);font-size:12px;color:inherit;text-decoration:none;transition:.15s;border-radius:6px}
+.chain-item:last-child{border-bottom:0}
+.chain-item:hover{background:var(--surface-2)}
+.chain-item:hover .t{color:var(--accent)}
+.chain-item .d{font-size:11px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.chain-item .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chain-item .c{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.chain-item .go{font-size:10.5px;color:var(--accent);font-weight:700;margin-left:auto;white-space:nowrap}
+
+/* Markets */
+.mkt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.mkt{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:17px;box-shadow:var(--shadow)}
+.mkt-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.mkt-name{font-size:13.5px;font-weight:750}
+.mkt-year{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.mkt-val{font-size:24px;font-weight:820;letter-spacing:-.6px;margin:5px 0 1px;color:var(--accent)}
+.mkt-growth{font-size:11.5px;font-weight:700;color:var(--accent-2)}
+.mkt svg{width:100%;height:90px;margin:8px 0 4px;overflow:visible}
+.mkt-note{font-size:11.5px;color:var(--muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mkt-src{font-size:10.5px;color:var(--muted);margin-top:7px;padding-top:7px;border-top:1px solid var(--border)}
+
+/* Insights */
+.ins-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.ins{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.ins-tag{display:inline-block;font-size:10.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:6px}
+.ins h3{font-size:15px;font-weight:780;margin:9px 0 6px;line-height:1.4}
+.ins p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ins.expanded p{display:block}
+.ins-foot{display:flex;gap:14px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);flex-wrap:wrap}
+.ins-link{font-size:11.5px;font-weight:700;color:var(--accent);text-decoration:none;cursor:pointer}
+.ins-link:hover{text-decoration:underline}
+.ins-link.ext{margin-left:auto;color:var(--muted);font-weight:600}
+
+/* Detail modal */
+.modal-mask{position:fixed;inset:0;z-index:100;background:rgba(15,28,48,.46);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal-mask.on{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);width:min(740px,100%);max-height:86vh;overflow:auto;padding:24px 26px}
+.modal-hd{display:flex;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.modal-hd h2{margin:0;font-size:18px;font-weight:800;line-height:1.4}
+.modal-close{margin-left:auto;border:1px solid var(--border);background:var(--surface-2);border-radius:8px;width:30px;height:30px;display:grid;place-items:center;cursor:pointer;font-size:16px;color:var(--muted);flex-shrink:0}
+.modal-close:hover{color:var(--accent);border-color:var(--accent)}
+.modal-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.modal-tags span{font-size:11px;color:var(--muted);background:var(--surface-2);padding:3px 8px;border-radius:6px}
+.modal-body{margin-top:16px}
+.modal-body h4{font-size:12.5px;font-weight:750;color:var(--accent);margin:18px 0 7px}
+.modal-body p{font-size:13px;line-height:1.8;color:var(--ink);margin:0 0 10px}
+.modal-links{display:flex;flex-direction:column;gap:7px}
+.modal-links a{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2);font-size:12px;color:var(--ink);text-decoration:none}
+.modal-links a:hover{border-color:var(--accent);color:var(--accent)}
+.modal-links a span{margin-left:auto;color:var(--accent);font-weight:700;white-space:nowrap}
+.modal-list{display:flex;flex-direction:column;gap:6px}
+.modal-list button{text-align:left;border:1px solid var(--border);background:var(--surface);border-radius:9px;padding:9px 12px;cursor:pointer;font-size:12px;display:flex;gap:9px;align-items:baseline;transition:.15s}
+.modal-list button:hover{border-color:var(--accent);background:var(--accent-soft)}
+.modal-list button .d{color:var(--muted);font-size:11px;white-space:nowrap}
+.modal-list button .t{font-weight:600;flex:1}
+.modal-list button .s{color:var(--accent);font-size:10.5px;font-weight:700;white-space:nowrap}
+.modal-src{font-size:11.5px;color:var(--muted);margin-top:14px}
+.modal-src a{color:var(--accent);font-weight:700}
+
+/* Regulations */
+.reg-primers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.primer{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.primer b{font-size:12.5px;color:var(--accent);display:block;margin-bottom:3px}
+.primer span{font-size:11.8px;color:var(--muted);line-height:1.6}
+.reg-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.reg-bar select{padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);font-size:12px;outline:none}
+.reg-note{font-size:11.5px;color:var(--muted);margin:12px 16px 0;line-height:1.6}
+.reg-matrix{margin:12px 16px 2px}
+.reg-matrix h3{font-size:13px;margin:0 0 8px}
+table.mx{width:100%;border-collapse:collapse;font-size:11.5px;min-width:640px}
+table.mx th,table.mx td{border:1px solid var(--border);padding:6px 8px;text-align:center}
+table.mx th{background:var(--surface-2);color:var(--accent);font-weight:750;white-space:nowrap}
+table.mx td:first-child{text-align:left;font-weight:700;white-space:nowrap;background:var(--surface-2)}
+table.mx button{border:0;background:var(--accent-soft);color:var(--accent);padding:2px 6px;border-radius:5px;font-size:10.5px;font-weight:750;cursor:pointer;margin:1px;transition:.15s}
+table.mx button:hover{background:var(--accent);color:#fff}
+.mx-empty{color:var(--muted);opacity:.55;font-size:11px}
+.mx-note{font-size:11px;color:var(--muted);margin:7px 0 0;line-height:1.6}
+.reg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:14px}
+.reg-card{border:1px solid var(--border);border-radius:var(--radius-sm);padding:15px 16px;background:var(--surface)}
+.reg-card:hover{border-color:var(--border-strong)}
+.reg-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;margin-bottom:6px}
+.reg-region{font-weight:750;color:var(--accent)}
+.reg-gas{color:var(--muted);background:var(--surface-2);padding:2px 7px;border-radius:5px}
+.reg-status{margin-left:auto;font-weight:650;padding:2px 8px;border-radius:5px;color:var(--accent);background:var(--accent-soft)}
+.reg-status.upcoming{color:var(--accent-2);background:var(--amber-soft)}
+.reg-std{font-size:14.5px;font-weight:780;line-height:1.4;margin:0 0 3px}
+.reg-mark{font-size:11.5px;color:var(--muted);margin:0 0 8px}
+.reg-scope{font-size:11.5px;color:var(--muted);padding:6px 9px;background:var(--surface-2);border-radius:6px;margin-bottom:9px}
+.reg-metrics-title{font-size:10.5px;font-weight:750;letter-spacing:.4px;color:var(--accent);margin-bottom:5px}
+.reg-metrics{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.reg-metrics li{font-size:11.8px;color:var(--ink);line-height:1.5;padding-left:12px;position:relative}
+.reg-metrics li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:1px;background:var(--accent);opacity:.7}
+.reg-foot{margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-size:10.8px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.reg-foot a{color:var(--accent);font-weight:600}
+.table-wrap{overflow-x:auto;padding:0 14px 14px}
+table.kpi-table{width:100%;border-collapse:collapse;font-size:11.8px;min-width:680px}
+table.kpi-table th,table.kpi-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55}
+table.kpi-table th{font-size:11px;font-weight:750;color:var(--accent);background:var(--surface-2);white-space:nowrap}
+table.kpi-table td:first-child{font-weight:700;white-space:nowrap;color:var(--ink)}
+table.kpi-table tr:last-child td{border-bottom:0}
+.cal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px}
+.cal-item{display:flex;align-items:center;gap:11px;border:1px solid var(--border);border-radius:9px;padding:10px 13px}
+.cal-date{font-size:11.5px;font-weight:750;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:76px}
+.cal-tag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--amber-soft);color:var(--accent-2);white-space:nowrap}
+.cal-txt{font-size:11.8px;flex:1}
+.cal-region{font-size:10.5px;color:var(--muted);white-space:nowrap}
+
+/* Footer */
+footer{border-top:1px solid var(--border);background:var(--surface);padding:20px 0;color:var(--muted);font-size:11.5px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot b{color:var(--ink)}
+
+@media(max-width:1180px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .co-grid{grid-template-columns:repeat(2,1fr)}
+  .co-grid.secondary{grid-template-columns:repeat(2,1fr)}
+  .mkt-grid,.reg-primers{grid-template-columns:repeat(2,1fr)}
+  .nav button{padding:7px 9px;font-size:11.5px}
+  .search-box input{width:150px}
+}
+@media(max-width:860px){
+  .wrap{padding:0 14px}
+  .hd{height:auto;padding:11px 0;flex-wrap:wrap;gap:9px}
+  .nav{order:3;width:100%;overflow-x:auto}
+  .hd-tools{margin-left:auto}
+  .search-box input,.search-box input:focus{width:130px}
+  .feed-layout{grid-template-columns:1fr}
+  .filters{position:static}
+  .chain-map,.chain-sub,.mkt-grid,.ins-grid,.co-grid,.co-grid.secondary,.reg-grid,.reg-primers,.cal{grid-template-columns:1fr}
+  .hero h1{font-size:21px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l2.8 2.8"/></svg></div>
+      <div>
+        <div class="brand-title">全球传感器产业动态站</div>
+        <div class="brand-sub">SENSOR MARKET RADAR</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav" aria-label="主视图">
+      <button data-view="feed" class="active">最新情报</button>
+      <button data-view="regulations">法规认证</button>
+      <button data-view="companies">重点公司</button>
+      <button data-view="chain">产业链</button>
+      <button data-view="markets">市场数据</button>
+      <button data-view="insights">趋势洞察</button>
+    </nav>
+    <div class="hd-tools">
+      <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="搜索公司 / 产品 / 标准" aria-label="搜索"></div>
+      <button class="icon-btn" id="favBtn" title="仅看收藏"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+      <button class="icon-btn" id="themeBtn" title="切换主题"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="icon-btn" id="exportBtn" title="导出 CSV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <div class="hero-top">
+    <div>
+      <h1 id="siteTitle"></h1>
+      <p id="siteScope"></p>
+    </div>
+    <div class="badges">
+      <span class="badge live"><span class="dot"></span><span id="updatedAt"></span></span>
+      <span class="badge" id="schedule"></span>
+    </div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="ticker"><span class="ticker-tag">12 月速览</span><div class="ticker-items" id="ticker"></div></div>
+</div>
+
+<main class="wrap">
+  <!-- FEED -->
+  <section class="view active" id="view-feed">
+    <div class="feed-layout">
+      <aside class="panel filters">
+        <div class="f-title"><span>筛选</span><button id="resetBtn">重置</button></div>
+        <div class="f-group"><label>分类</label><select id="f-category"></select></div>
+        <div class="f-group"><label>时间范围</label><select id="f-time"><option value="">全部时间</option><option value="30" selected>近 30 天</option><option value="90">近 90 天</option><option value="180">近 180 天</option></select></div>
+        <label class="switch-row"><span>仅看 11 家重点关注</span><input type="checkbox" id="f-watch"></label>
+        <button class="more-btn" id="moreBtn">更多筛选 ▾</button>
+        <div class="extra" id="extraFilters">
+          <div class="f-group"><label>产业链环节</label><select id="f-chain"></select></div>
+          <div class="f-group"><label>应用领域</label><select id="f-app"></select></div>
+          <div class="f-group"><label>事件类型</label><select id="f-event"></select></div>
+          <div class="f-group"><label>公司</label><select id="f-company"></select></div>
+          <label class="switch-row"><span>仅看我的收藏</span><input type="checkbox" id="f-fav"></label>
+        </div>
+        <div class="f-stats" id="f-stats"></div>
+      </aside>
+      <div class="panel">
+        <div class="feed-bar">
+          <div class="chips" id="catChips"></div>
+          <div class="bar-right">
+            <button class="chip active" id="range30">近 30 天</button>
+            <button class="chip" id="rangeAll">全部</button>
+            <span class="range-sep"></span>
+            <span id="countTxt"></span>
+            <select id="sortBy"><option value="date">时间最新</option><option value="importance">重要程度</option><option value="company">按公司</option></select>
+          </div>
+        </div>
+        <div class="feed-list" id="feedList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGULATIONS -->
+  <section class="view" id="view-regulations">
+    <div class="section-head"><div><h2>全球气体安全认证速查</h2><div class="sub">可燃气体 · 一氧化碳 CO · 制冷剂 A2L/A3 · 工业防爆｜面向传感器选型的指标科普</div></div></div>
+    <div class="reg-primers" id="regPrimers"></div>
+    <div class="panel" style="margin-top:16px">
+      <div class="reg-bar">
+        <div class="chips" id="regGasChips"></div>
+        <select id="regRegion"><option value="">全部地区</option></select>
+      </div>
+      <div class="reg-note" id="regNote"></div>
+      <div class="reg-matrix" id="regMatrix"></div>
+      <div class="reg-grid" id="regGrid"></div>
+      <div style="padding:0 16px 4px"><h3 style="font-size:14px;margin:6px 0 8px">传感器关键指标横向对比</h3></div>
+      <div class="table-wrap"><table class="kpi-table" id="kpiTable"></table></div>
+      <div style="padding:8px 16px 0"><h3 style="font-size:14px;margin:6px 0 4px">合规日历与换代节点</h3></div>
+      <div class="cal" id="regCal"></div>
+    </div>
+  </section>
+
+  <!-- COMPANIES -->
+  <section class="view" id="view-companies">
+    <div class="section-head"><div><h2>重点关注公司雷达</h2><div class="sub">11 家特别关注企业 · 点击卡片查看全部相关动态</div></div></div>
+    <div class="co-grid" id="watchGrid"></div>
+    <div class="section-head"><div><h2>其他活跃厂商</h2><div class="sub">全球产业链关键参与者，持续纳入每日追踪</div></div></div>
+    <div class="co-grid secondary" id="otherGrid"></div>
+  </section>
+
+  <!-- CHAIN -->
+  <section class="view" id="view-chain">
+    <div class="section-head"><div><h2>产业链全景图谱</h2><div class="sub">上游材料/芯片/封装 → 中游器件与模组 → 下游系统 → 产业生态 · 点击板块筛选动态</div></div></div>
+    <div class="chain-map" id="chainMap"></div>
+    <div class="chain-sub" id="chainSub"></div>
+  </section>
+
+  <!-- MARKETS -->
+  <section class="view" id="view-markets">
+    <div class="section-head"><div><h2>全球市场规模与增长</h2><div class="sub">多机构口径并列参考 · 单位见各卡片（$ = 美元，¥ = 人民币）</div></div></div>
+    <div class="mkt-grid" id="mktGrid"></div>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section class="view" id="view-insights">
+    <div class="section-head"><div><h2 id="insTitle">编辑精选：结构性趋势</h2><div class="sub">基于本期动态提炼，供研发选型、供应链与战略研判参考 · 点击卡片展开全文</div></div></div>
+    <div class="ins-grid" id="insGrid"></div>
+  </section>
+</main>
+
+<footer><div class="wrap foot"><div id="footLeft"></div><div id="footRight"></div></div></footer>
+
+<div class="modal-mask" id="modalMask" role="presentation"><div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-label="详细介绍"></div></div>
+
+<script id="site-data" type="application/json">{"meta":{"title":"全球传感器元器件及上下游产业市场动态站","subtitle":"Global Sensor Components & Value Chain Intelligence","updatedAt":"2026-12-25 09:15 (UTC+8)","edition":"2026-12-25 每日情报增量版","schedule":"每日 09:00 自动更新","scope":"全球视角 · 气体与环境传感为核心 · 覆盖 MEMS / 车规 / 工业 / 医疗 / 机器人传感全产业链","disclaimer":"本页内容依据公开信息整理，市场规模存在不同机构统计口径差异；动态以企业官方与权威媒体披露为准，不构成投资建议。"},"companies":[{"id":"winsen","name":"炜盛科技","en":"Winsen","region":"中国 · 郑州","parent":"汉威科技体系","tech":"半导体 / 电化学 / NDIR / 红外光电 / AI电子鼻","watch":true,"latestDate":"2026-12-21","headline":"MH-Z1341B 低功耗红外甲烷/丙烷传感器通过 UL 2075 Ed.2 组件认证，国内首款；50μA / 0.165mW、>10 年寿命。","note":"7大系列200+品类；覆盖燃气、工业、储能、智能家居四大场景"},{"id":"cubic","name":"四方光电","en":"Cubic Sensor (688665.SH)","region":"中国 · 武汉","parent":"独立上市","tech":"NDIR / 紫外 / 激光 / 超声波流量 / MEMS MOX","watch":true,"latestDate":"2026-12-24","headline":"自研红外气体传感器批量进入国内主要半导体设备厂商供应链，完成 MFC 压电致动器样品开发；OPC-6510UL/6303UL 获美加双 UL 认证；前瞻布局国七排放测试。","note":"工信部制造业单项冠军（粉尘传感器）、国家企业技术中心"},{"id":"sensirion","name":"盛思锐 Sensirion","en":"Sensirion AG","region":"瑞士 · Stäfa","parent":"SIX: SENS","tech":"CMOSens / 热导 / 流量 / 温湿度 / 颗粒","watch":true,"latestDate":"2026-12-16","headline":"扩大与 Network Thermostat 商用 HVAC 合作，SHT4x / SCD4x / STCC4 切入联网恒温器与按需通风。","note":"2030 战略：从元件转向智能气体传感解决方案"},{"id":"figaro","name":"费加罗 FIGARO","en":"Figaro Engineering","region":"日本 · 大阪","parent":"独立","tech":"半导体 MOX / MEMS / NDIR / 电化学","watch":true,"latestDate":"2026-12-22","headline":"TGS813 / TGS822 及插座 12 月 31 日末次订单、2027-03-31 结束交付，替代选型进入倒计时。","note":"气体传感器先驱；注意经典型号 EOL 替代窗口"},{"id":"fis","name":"FIS (Nissha FIS)","en":"Nissha FIS, Inc.","region":"日本 · 大阪","parent":"Nissha Co., Ltd. 100%","tech":"半导体微珠 / 厚膜 / MEMS / NDIR / 电化学(开发中)","watch":true,"latestDate":"2026-07-31","headline":"FIS5084 冷媒泄漏模块、SB-43A 新冷媒传感器；旧款 SGC 系列终止维护支持","note":"覆盖气敏材料→元件→模块→仪器全链条，员工约58人"},{"id":"dds","name":"DDS (DD-Scientific)","en":"Teledyne DD-Scientific","region":"英国","parent":"Teledyne Technologies (2026-01 收购)","tech":"电化学 / 无铅氧 / PPB 空气质量 / 微型 MceL","watch":true,"latestDate":"2026-01-31","headline":"被 Teledyne 收购；OXLFF 无铅氧传感器 <2min 启动、T90<2s","note":"125+在产型号，年产350万只，未来12个月计划推25+新品"},{"id":"alphasense","name":"Alphasense","en":"Alphasense (AMETEK)","region":"英国 · Braintree","parent":"AMETEK, Inc.","tech":"电化学 / PID / 光散射 PM / 无铅氧","watch":true,"latestDate":"2026-01-08","headline":"全球首款无铅原电池氧传感器 O2-A2-GLF 上市，提前应对 2027 RoHS 豁免到期","note":"Advanced PIDX 检出限低至 0.5ppb；A+/B+ 即插即用系列"},{"id":"sangbay","name":"松柏传感","en":"Sangbay","region":"中国 · 上海","parent":"独立","tech":"电化学 / 催化燃烧 / NDIR / PID / 激光 / 微型气泵","watch":true,"latestDate":"2026-12-22","headline":"H4 铅氧、SMH₂ 微型氢与 NDIR SF₆ 三款新品同日发布；此前 SLTD-CH4-50 激光甲烷遥测与 S4COHS 二合一密集上新。","note":"国内率先实现国产铅氧型氧气传感器量产，专精特新"},{"id":"fosensor","name":"福申传感","en":"Fosensor (河南福申电子)","region":"中国 · 郑州航空港","parent":"独立","tech":"MEMS半导体 / 红外 / 激光 / 电化学 / 固体电解质 / 多维力触觉","watch":true,"latestDate":"2026-11-05","headline":"通过制造业质量管理能力现场评估；与河南港投签约建设智能制造基地","note":"16条产线、年销1000万+；布局人形机器人多维力/触觉/嗅觉传感"},{"id":"ecsense","name":"EC Sense 爱氪森","en":"EC Sense (AQS)","region":"德国慕尼黑研发 / 中国运营","parent":"独立","tech":"固态聚合物电化学 / 智能数字模块 / iNose 嗅觉阵列","watch":true,"latestDate":"2026-04-14","headline":"深圳传感器展推出 PPB 级抗误报传感器与 iNose X6 六合一嗅觉模组","note":"固态聚合物电化学：小体积、低功耗、10年+免维护（区别于美国氡检测公司 Ecosense）"},{"id":"semeatech","name":"盛密科技","en":"SemeaTech","region":"中国 · 上海","parent":"独立","tech":"电化学 / PID / NDIR / 4SM 半导体制程 / 辐射监测","watch":true,"latestDate":"2026-09-20","headline":"SENSOR CHINA 2026 获感知先锋奖；4PID Plus 与 4SM 半导体专用系列放量","note":"专精特新；布局半导体、医疗、储能、辐射多场景"},{"id":"senseair","name":"Senseair","en":"Senseair (Asahi Kasei)","region":"瑞典","parent":"Asahi Kasei","tech":"真 NDIR CO2 / 多气体 NDIR 平台","watch":false,"latestDate":"2026-06-09","headline":"推出超小型 S12 CO2 与温室专用 S88 GH（95%RH / 20000ppm）","note":"K96 多气体 NDIR 原型平台持续开发"},{"id":"honeywell","name":"霍尼韦尔","en":"Honeywell","region":"美国","parent":"NASDAQ: HON","tech":"NDIR / 催化 / 电化学 / 联网检测系统","watch":false,"latestDate":"2026-04-14","headline":"推出 4 系列 NDIR 烃类传感器；阿联酋 Masdar 建本地化产线","note":"工业安全与气体检测全球头部"},{"id":"teledyne","name":"Teledyne","en":"Teledyne Technologies","region":"美国","parent":"NYSE: TDY","tech":"电化学 / 火焰与气体检测 / OGI 光学成像","watch":false,"latestDate":"2026-11-05","headline":"收购 DDS 后 ADIPEC 2026 发布 FREEDOM 系列与 ADGiLE 2.0","note":"2026-01 完成对 DD-Scientific 的收购"},{"id":"msa","name":"MSA Safety","en":"MSA Safety","region":"美国","parent":"NYSE: MSA","tech":"XCell 传感 / 联网多气体检测","watch":false,"latestDate":"2026-10-22","headline":"ALTAIR io 6 获美国东北大型电力公司 5 年最高 1060 万美元合同","note":"联网作业安全（Connected Worker）带动气体检测平台增长"},{"id":"draeger","name":"德尔格 Dräger","en":"Dräger","region":"德国","parent":"独立","tech":"电化学 / 红外 / 超声检漏 / 医疗呼吸","watch":false,"latestDate":"2026-03-17","headline":"X-am 8000 多气体检测仪新增 Stealth Mode 隐蔽模式","note":"可同时检测最多7种气体，面向军警与特种作业"},{"id":"st","name":"意法半导体 ST","en":"STMicroelectronics","region":"瑞士 / 意大利","parent":"NYSE: STM","tech":"MEMS / ToF / 惯性 / 振动","watch":false,"latestDate":"2026-12-16","headline":"9.5 亿美元完成收购 NXP MEMS 业务；12 月发布 VL53LB ToF 与 IIS3DWB30IS 振动传感器","note":"MEMS 全球格局由博世一家独大转向双雄竞争"},{"id":"bosch","name":"博世半导体","en":"Bosch Semiconductors","region":"德国","parent":"Bosch Group","tech":"车规 MEMS / IMU / SiC / ASIC","watch":false,"latestDate":"2026-11-09","headline":"2028 年 1 月升格独立事业部，2030 年营收目标 50 亿欧元","note":"2025 MEMS 营收 22 亿美元（+6%）全球第一，累计产出超 260 亿颗"},{"id":"infineon","name":"英飞凌","en":"Infineon","region":"德国","parent":"XETRA: IFX","tech":"MEMS 麦克风 / 雷达 MMIC / 位置传感","watch":false,"latestDate":"2026-12-10","headline":"5.7 亿欧元整合 ams OSRAM 非光学传感器业务；发布 77–81GHz 4T4R 雷达 MMIC","note":"MEMS 麦克风芯片出货量占全球约 40%"},{"id":"hanwei","name":"汉威科技","en":"Hanwei Electronics","region":"中国 · 郑州","parent":"SZ: 300007","tech":"气体传感 / 柔性电子皮肤 / AI-NOSE / 6英寸 MEMS IDM","watch":false,"latestDate":"2026-12-21","headline":"前三季度扣非净利同比 +89.88%，气体传感基本盘稳固；电子皮肤、数据手套等具身智能感知仍处商业化早期。","note":"气体传感器国内市占率约 70%，产销量全球第二；炜盛科技所属体系"}],"items":[{"id":"N001","date":"2026-12-12","company":"松柏传感","companyId":"sangbay","title":"发布 S4COHS 二合一电化学传感器，单器件同步检测 CO 与 H2S","summary":"引脚兼容传统 4 系列封装，客户无需重新设计硬件即可实现双有毒气体检测，面向多气体便携仪表与工业安全终端。","category":"重点公司动态","chain":"中游器件","apps":["工业安全"],"event":"新品发布","region":"中国","importance":3,"source":"松柏传感官网","url":"https://www.sangbay.cn/"},{"id":"N002","date":"2026-12-08","company":"四方光电","companyId":"cubic","title":"获国际知名汽车主机厂动力电池热失控传感器项目定点，约 1.16 亿元","summary":"12 月 5 日自愿性公告，预计 2028 年启动交付、生命周期 8 年，进一步巩固车规电池安全传感布局。","category":"重点公司动态","chain":"中游器件","apps":["汽车电子","储能与电池"],"event":"合作定点","region":"中国 / 全球","importance":3,"source":"OFweek 传感器网 / 公司公告","url":"https://sensor.m.ofweek.com/tag-%E4%BC%A0%E6%84%9F%E5%99%A8%E7%B3%BB%E7%BB%9F.HTM"},{"id":"N003","date":"2026-12-08","company":"四方光电","companyId":"cubic","title":"荣获鱼跃医疗 2026 年度「最佳联合开发奖」","summary":"在南京举办的 2026 鱼跃医疗开发者大会上获颁，聚焦代谢管理、呼吸治疗与微戴急救三大赛道的联合开发成果。","category":"重点公司动态","chain":"中游器件","apps":["医疗健康"],"event":"展会合作","region":"中国","importance":2,"source":"四方光电官网","url":"https://www.gassensor.com.cn/"},{"id":"N004","date":"2026-12","company":"四方光电","companyId":"cubic","title":"AM4215 冷媒检测系统获行业首批双 UL 认证，集成空品传感器覆盖八项参数","summary":"RDS 方案赋能工业空调整机直通全球市场；同期推出八参数一体的集成空气质量传感器应对冬季复合污染。","category":"重点公司动态","chain":"中游器件","apps":["智能家居","环境与空气"],"event":"认证合规","region":"中国","importance":3,"source":"OFweek 传感器网","url":"https://sensor.ofweek.com/tag-%E5%85%A8%E7%90%83%E4%BC%A0%E6%84%9F%E5%99%A8%E5%B8%82%E5%9C%BA.HTM"},{"id":"N005","date":"2026-11-14","company":"松柏传感","companyId":"sangbay","title":"4N-CO2LC 红外 CO2 传感器上市，主打全国产化替代","summary":"采用 NDIR 双通道光学设计并集成 NTC 温补，具备无耗材、长寿命、抗干扰与高选择性特点。","category":"重点公司动态","chain":"中游器件","apps":["环境与空气","智能家居"],"event":"新品发布","region":"中国","importance":2,"source":"松柏传感官网","url":"https://www.sangbay.cn/"},{"id":"N006","date":"2026-11-06","company":"松柏传感","companyId":"sangbay","title":"T-Z10 微型采样气泵上线，聚焦 3V 低电启动","summary":"面向国产便携气体检测仪厂商对续航、低电量启动与整套配套的需求，补齐泵吸采样环节。","category":"重点公司动态","chain":"中游器件","apps":["工业安全"],"event":"新品发布","region":"中国","importance":2,"source":"松柏传感官网","url":"https://www.sangbay.cn/"},{"id":"N007","date":"2026-11-05","company":"福申传感","companyId":"fosensor","title":"通过制造业企业质量管理能力现场评估","summary":"公司已拥有智能工厂、博士后工作站、气体传感器工程技术研究中心等资质，2025 核心产品入选「首套基础电子元器件」。","category":"重点公司动态","chain":"中游器件","apps":["工业安全","环境与空气"],"event":"认证合规","region":"中国","importance":2,"source":"福申传感官网","url":"https://www.fosensor.cn/about"},{"id":"N008","date":"2026-09-18","company":"盛密科技","companyId":"semeatech","title":"闪耀 SENSOR CHINA 2026 并获「感知先锋奖」","summary":"集中展出 4SM 半导体制程系列、长寿命无铅氧 4O2-LF、mini 系列（AsH3/THT/CH3SH/无偏压 NO）、4PID Plus、智能模块及标定发生器。","category":"重点公司动态","chain":"中游器件","apps":["半导体制造","工业安全"],"event":"展会合作","region":"中国","importance":3,"source":"盛密科技官网","url":"https://semeatech.cn/News/Company%20News/2026/0920/633.html"},{"id":"N009","date":"2026-09-17","company":"炜盛科技","companyId":"winsen","title":"MPn-5 丙烷传感器获 UL 2075 认证，为国内首款","summary":"SENSOR CHINA 2026 现场由 UL 颁证，拿到北美及国际市场准入通行证；设计寿命 10 年，抗酒精/乙酸/硅氧烷干扰；总经理古瑞琴获评「卓越传感人」。","category":"重点公司动态","chain":"中游器件","apps":["智能家居","工业安全"],"event":"认证合规","region":"中国 / 北美","importance":3,"source":"炜盛科技官网 / 中国财富网","url":"https://www.winsensor.com/news/PropaneSensor1.html"},{"id":"N010","date":"2026-09-16","company":"炜盛科技","companyId":"winsen","title":"SMX100 系列入围国际智能传感新质创新大赛总决赛并获二等奖","summary":"国内首款微型工业智能气体传感器，20×20×10.35mm、厚度仅 1cm，出厂免标定、算法补偿、故障自诊断、触点式安装，可测 CO/H2S/O2/CH4。","category":"重点公司动态","chain":"中游器件","apps":["工业安全"],"event":"技术突破","region":"中国","importance":3,"source":"炜盛科技官网","url":"https://www.winsensor.com/news/SENSORCHINA2026.html"},{"id":"N011","date":"2026-09-16","company":"炜盛科技","companyId":"winsen","title":"AI-NOSE 电子鼻与四大领域系统方案亮相 SENSOR CHINA 2026","summary":"多传感器融合支持复杂气味识别，面向燃气安全、工业安全、储能安全与智能家居场景展示系统级感知能力。","category":"重点公司动态","chain":"下游系统","apps":["机器人与AI","智能家居","储能与电池"],"event":"展会合作","region":"中国","importance":2,"source":"炜盛科技官网","url":"https://www.winsensor.com/news/SENSORCHINA2026.html"},{"id":"N012","date":"2026-09-09","company":"炜盛科技","companyId":"winsen","title":"CIOE2026 展示热电堆、热释电与激光气体等光电传感核心器件","summary":"包括 RTTA71 热电堆温度传感器、RP911 火焰传感器、RGF-L1212 硫化铅红外元件及激光气体检测方案，并发表非制冷红外多维感知主题演讲。","category":"重点公司动态","chain":"中游器件","apps":["工业安全"],"event":"展会合作","region":"中国","importance":2,"source":"炜盛科技官网","url":"https://www.winsensor.com/news/CIOE2026.html"},{"id":"N013","date":"2026-09","company":"炜盛科技","companyId":"winsen","title":"MH-Z1341B 超低功耗 NDIR 丙烷/甲烷传感器上市","summary":"3.3V 供电平均电流仅 50μA（0.165mW），较同类再降约 70%，7×24 连续工作寿命超 10 年，满足 GB 15322.2-2026 新国标。","category":"重点公司动态","chain":"中游器件","apps":["智能家居"],"event":"新品发布","region":"中国","importance":3,"source":"炜盛科技 / 网易行业稿","url":"https://m.163.com/dy/article/KUECQU7A051192IM.html"},{"id":"N014","date":"2026-09-01","company":"炜盛科技","companyId":"winsen","title":"冷媒泄漏传感器助力 GB/T 4706.32-2024 空调安全新国标合规","summary":"R32、R290、R454B 等可燃制冷剂浓度检测写入强制安全要求，带动家电整机传感配套需求。","category":"政策法规与标准","chain":"下游系统","apps":["智能家居"],"event":"政策标准","region":"中国","importance":2,"source":"炜盛科技官网","url":"https://www.winsensor.com/yanshi/"},{"id":"N015","date":"2026-08-19","company":"炜盛科技","companyId":"winsen","title":"AI-NOSE 电子鼻作为现场唯一嗅觉方案亮相世界机器人大会 WRC 2026","summary":"从单一气体检测走向复杂气味识别，并展示气体、温湿度、压力可组合的机器人多维环境感知矩阵。","category":"重点公司动态","chain":"中游器件","apps":["机器人与AI"],"event":"展会合作","region":"中国","importance":2,"source":"炜盛科技官网","url":"https://www.winsensor.com/news/1157.html"},{"id":"N016","date":"2026-09-30","company":"四方光电","companyId":"cubic","title":"USM 系列商用超声波燃气表获欧盟 MID Module B 型式检验认证","summary":"由意大利 Tifernogas 签发，为国内首款搭载自研计量模组并通过 MID Module B 的商用超声波燃气表。","category":"重点公司动态","chain":"下游系统","apps":["环境与空气","工业安全"],"event":"认证合规","region":"中国 / 欧盟","importance":3,"source":"四方光电官网","url":"https://www.gassensor.com.cn/"},{"id":"N017","date":"2026-09-21","company":"四方光电","companyId":"cubic","title":"参与编制空气净化器新团标 T/SAEPI 021-2026","summary":"《空气净化器模拟居住环境下气态污染物净化性能评价方法》发布，强调低浓度贴近居住场景与高精度评价。","category":"政策法规与标准","chain":"产业生态","apps":["环境与空气","智能家居"],"event":"政策标准","region":"中国","importance":2,"source":"四方光电官网","url":"https://www.gassensor.com.cn/"},{"id":"N018","date":"2026-09-15","company":"四方光电","companyId":"cubic","title":"再获中国冷暖智造「年度卓越品牌」，并获希熠奖座舱环境感知创新奖","summary":"连续两年获部件类卓越品牌；车规级座椅通风风扇与座舱环境感知联动方案获汽车座椅行业认可。","category":"重点公司动态","chain":"中游器件","apps":["汽车电子","智能家居"],"event":"展会合作","region":"中国","importance":2,"source":"四方光电官网","url":"http://www.cubiccgq.com/news-p1"},{"id":"N019","date":"2026-09-01","company":"四方光电","companyId":"cubic","title":"储能安全新国标落地，推出 Pack 级→簇级→舱级多参数监测闭环","summary":"GB/T 46261-2025 要求气体/温度/烟雾/压力多参数监测；公司以 NDIR+MOX+光散射+热导交叉验证，15 年+光学寿命应对误报与运维痛点。","category":"应用行业动态","chain":"下游系统","apps":["储能与电池"],"event":"政策标准","region":"中国","importance":3,"source":"四方光电官网","url":"https://www.gassensor.com.cn/ProductNews/info_itemid_4359.html"},{"id":"N020","date":"2026-07-29","company":"四方光电","companyId":"cubic","title":"AM4205GR-R32-L 冷媒传感器获 UL 60335-2-40:2025 新版 ETL 认证","summary":"4.1 版本首发；此前 AM4205-R290 获 2026 AWE 艾普兰「核芯奖」，采用双通道 NDIR 技术护航 R290 环保冷媒应用。","category":"重点公司动态","chain":"中游器件","apps":["智能家居"],"event":"认证合规","region":"中国 / 北美","importance":2,"source":"四方光电官网","url":"https://www.gassensor.com.cn/productnews/info_itemid_3369.html"},{"id":"N021","date":"2026-07-01","company":"四方光电","companyId":"cubic","title":"动力电池最严新国标 GB 38031-2025 生效，气体预警方案落地","summary":"ATRS-1050 电解液泄漏传感器可识别 0.1mL 微量泄漏，配合烟雾、压力与多气体监测满足「5分钟报警、2小时不起火爆炸」，气体信号可比温度提前 25–55 秒。","category":"应用行业动态","chain":"中游器件","apps":["汽车电子","储能与电池"],"event":"政策标准","region":"中国","importance":3,"source":"四方光电官网","url":"https://www.gassensor.com.cn/productnews/info_itemid_4234.html"},{"id":"N022","date":"2026-01-16","company":"四方光电","companyId":"cubic","title":"战略投资苏州畅合生物，取得 57.14% 股权","summary":"以自有资金受让出资额并增资，打造生物安全智能感知平台，拓展气体传感与健康/生物检测交叉应用。","category":"并购与投融资","chain":"产业生态","apps":["医疗健康"],"event":"并购","region":"中国","importance":2,"source":"四方光电官网","url":"https://www.gassensor.com.cn/"},{"id":"N023","date":"2026-12-22","company":"四方光电","companyId":"cubic","title":"资本市场跟踪：股价 39.24 元，年内区间跌幅 19.52%","summary":"12 月 21 日融资余额 1.13 亿元；9 月末股东户数较 6 月末减少 18.36%，筹码集中度提升。","category":"重点公司动态","chain":"产业生态","apps":["通用产业"],"event":"财报业绩","region":"中国","importance":1,"source":"腾讯证券行情","url":"https://gu.qq.com/sh688665"},{"id":"N024","date":"2026-08-19","company":"Sensirion","companyId":"sensirion","title":"上半年营收 CHF 1.79 亿、净利大增 82%，上调全年指引至 CHF 3.45–3.65 亿","summary":"本地货币增长 6.9%，毛利率 52.6%、EBITDA 率 19.5%；10 月 1 日起重组为 Market Solutions 与 Components 两大板块，Stäfa 第二洁净室按计划推进。","category":"重点公司动态","chain":"中游器件","apps":["汽车电子","医疗健康","工业安全"],"event":"财报业绩","region":"瑞士 / 全球","importance":3,"source":"Sensirion 2026 Half-Year Results","url":"https://reports.sensirion.com/2026/hyr/downloads/en/Sensirion_2026_Half-Year_Results_Media_Release_EN.pdf"},{"id":"N025","date":"2026-06-30","company":"Sensirion","companyId":"sensirion","title":"STC42A 车规级热导氢气传感器全球上市，面向电池热失控早期预警","summary":"AEC-Q100 Grade 2，0–40 vol%、响应 1s、尺寸 3.5×3×1mm、I2C 接口，配合 SHT41A 做绝对湿度补偿，支持「5分钟预警」；同步推出 SEK-STC42A 评估套件。","category":"重点公司动态","chain":"中游器件","apps":["汽车电子","储能与电池"],"event":"新品发布","region":"瑞士 / 全球","importance":3,"source":"Sensirion 官网","url":"http://sensirion.com/cn/company/news/press-releases-and-news/article/stc42a"},{"id":"N026","date":"2026-04-01","company":"Sensirion","companyId":"sensirion","title":"Capital Market Day 发布「We measure gases」战略，锚定 2030 智能气体 sensing 领导地位","summary":"锁定关键气体检漏、EV 电池监测、呼气分析、工业气体分析等十余个亿级增长领域；强化供应链韧性并新建第二洁净室。","category":"重点公司动态","chain":"产业生态","apps":["汽车电子","医疗健康","工业安全"],"event":"财报业绩","region":"瑞士 / 全球","importance":2,"source":"Sensirion 2026 H1 Media Release","url":"https://reports.sensirion.com/2026/hyr/downloads/en/Sensirion_2026_Half-Year_Results_Media_Release_EN.pdf"},{"id":"N027","date":"2026-12-22","company":"FIGARO","companyId":"figaro","title":"EOL 倒计时提醒：TGS813 / TGS822 及 SR-2 / SR-4 插座 12 月 31 日末次订单","summary":"2026-06 发布停产通知，末次下单截止 2026-12-31、2027-03-31 结束交付；相关型号自 2023 年起已不建议用于新设计，需提前完成替代料号验证与备货。","category":"重点公司动态","chain":"中游器件","apps":["工业安全","智能家居"],"event":"停产EOL","region":"日本 / 全球","importance":3,"source":"The Electronics Brief","url":"https://www.electronicsbrief.com/articles/figaro-tgs813-tgs822-sensor-final-orders"},{"id":"N028","date":"2026-10-08","company":"FIGARO","companyId":"figaro","title":"主推 FCM2630 A2L/A3 新冷媒、TGS2616 氢气、MEMS 甲烷 TGS8410 与 KE-LF 无铅氧","summary":"TGS2616-C00（280mW、10–3000ppm H2）被引入储能预制舱/电池簇早期氢气监测；TGS5141 超小型 CO 与 CDM7162 NDIR CO2 同步在售。","category":"重点公司动态","chain":"中游器件","apps":["储能与电池","智能家居","工业安全"],"event":"新品发布","region":"日本 / 中国","importance":2,"source":"Figaro 官网 / 电子工程网","url":"https://www.figaro.co.jp/cn/"},{"id":"N029","date":"2026-07-31","company":"FIS (Nissha FIS)","companyId":"fis","title":"FIS5084 冷媒泄漏检测模块与 SB-43A 传感器覆盖低 GWP 新冷媒","summary":"FIS5084 工厂校准、寿命 10 年以上、支持联网控制空调与故障通知；SB-43A 适配 R32/R410A/R407C/HFO1234yf，加热功耗 120mW。","category":"重点公司动态","chain":"中游器件","apps":["智能家居","工业安全"],"event":"新品发布","region":"日本","importance":2,"source":"Nissha FIS 官网","url":"https://www.fisinc.co.jp/en?p=68"},{"id":"N030","date":"2026-03-16","company":"FIS (Nissha FIS)","companyId":"fis","title":"终止旧款 SGC 传感器气相色谱系列维护支持","summary":"涵盖大修与维修服务；公司现聚焦 SB/SP/MEMS 半导体、催化燃烧、NDIR 及在研电化学传感与模块业务。","category":"重点公司动态","chain":"中游器件","apps":["环境与空气"],"event":"停产EOL","region":"日本","importance":1,"source":"Nissha FIS 官网","url":"https://www.fisinc.co.jp/en?p=68"},{"id":"N031","date":"2026-01-31","company":"DDS (DD-Scientific)","companyId":"dds","title":"Teledyne 完成收购 DD-Scientific，强化电化学气体传感器版图","summary":"交易金额未披露，旨在补充工业安全、医疗、半导体、石化与环境监测的气体检测能力；DDS 年产超 350 万只、客户覆盖 70+国家、同比增长 30%。","category":"并购与投融资","chain":"中游器件","apps":["工业安全","医疗健康","环境与空气"],"event":"并购","region":"英国 / 美国","importance":3,"source":"Research and Markets / DDS 官网","url":"https://www.researchandmarkets.com/reports/6289643/automotive-gas-sensor-market-global-report"},{"id":"N032","date":"2026-12","company":"DDS (DD-Scientific)","companyId":"dds","title":"OXLFF 无铅氧、MceL 超小型与 PPB 空气质量系列构成新品矩阵","summary":"OXLFF 零电量启动 <2 分钟、T90<2s、抗压力变化提升 10 倍、寿命 5 年+；MceL 仅 8.3×14.4mm、体积缩减 75%；PPB 级 AQ 系列 6 种目标气、4Pin 互换；并新推医疗气体传感器线。","category":"重点公司动态","chain":"中游器件","apps":["工业安全","环境与空气","医疗健康"],"event":"新品发布","region":"英国","importance":3,"source":"Teledyne DD-Scientific 官网","url":"https://www.ddscientific.com/"},{"id":"N033","date":"2026-01-08","company":"Alphasense","companyId":"alphasense","title":"发布全球首款无铅原电池氧传感器 O2-A2-GLF","summary":"面向工业安全的两脚零偏压即插即用替代品，支持 RoHS 合规（2027 年豁免预期到期），典型工况 2 年寿命，采用防漏液专利平台。","category":"重点公司动态","chain":"中游器件","apps":["工业安全"],"event":"新品发布","region":"英国 / 全球","importance":3,"source":"Alphasense 官网","url":"https://www.alphasense.com/blog/2026/01/glf"},{"id":"N034","date":"2026-08-12","company":"Alphasense","companyId":"alphasense","title":"PIDX、A+/B+、LFO2/GLF 与 OPC 系列亮相 MICONEX 2026","summary":"Advanced PIDX 对 VOCs 检出低至 0.5ppb；B4 系列支持低 ppb 空气质量；A+B+ 智慧型传感器与 OPC-R2/N3 PM2.5 模块面向 CEMS 与工业 OEM。","category":"重点公司动态","chain":"中游器件","apps":["环境与空气","工业安全"],"event":"展会合作","region":"英国 / 中国","importance":2,"source":"新世联科技展会报道","url":"https://www.apollounion.com/news-378.html"},{"id":"N035","date":"2026-04-20","company":"Alphasense","companyId":"alphasense","title":"NO2-B43F 四电极电化学传感器赋能汽车尾气 NO2 检测","summary":"灵敏度 -200~-650 nA/ppm、3 秒稳定、0.1ppm 分辨率；实测与五气分析仪联用后单车检测时间缩短 20%，并用于制药洁净车间 SO2-B4 监测。","category":"重点公司动态","chain":"中游器件","apps":["汽车电子","工业安全"],"event":"展会合作","region":"英国 / 中国","importance":2,"source":"仪器信息网","url":"https://m.instrument.com.cn/netshow/SH104170/news-d893803.html"},{"id":"N036","date":"2026-07-30","company":"福申传感","companyId":"fosensor","title":"与河南港投产业园管理集团签约，开启智能制造新征程","summary":"深化智能传感领域制造能力布局；公司具备光学、电化学、催化燃烧、MEMS 半导体、固体电解质多原理技术链与 16 条产线。","category":"重点公司动态","chain":"中游器件","apps":["通用产业"],"event":"产能布局","region":"中国","importance":2,"source":"福申传感官网","url":"https://hnfosen.com/"},{"id":"N037","date":"2026-12","company":"福申传感","companyId":"fosensor","title":"前瞻布局人形机器人多维力、毫米波雷达、触觉与嗅觉传感器","summary":"研发团队占比 43%、累计专利超 100 项、年销售量 1000 万+；其智能环境监测系统此前已进入迪拜哈利法塔智慧建筑体系。","category":"重点公司动态","chain":"中游器件","apps":["机器人与AI","智能家居"],"event":"技术突破","region":"中国 / 中东","importance":2,"source":"福申传感官网","url":"https://www.fosensor.cn/about"},{"id":"N038","date":"2026-04-14","company":"EC Sense 爱氪森","companyId":"ecsense","title":"深圳国际传感器展推出 PPB 级防误报方案与 iNose X6 六合一嗅觉模组","summary":"面向半导体及智慧工业仪器仪表的 PPB 级传感器、工业级智能数字气体传感器与室内环境智能检测终端集中亮相。","category":"重点公司动态","chain":"中游器件","apps":["半导体制造","工业安全","机器人与AI"],"event":"展会合作","region":"德国 / 中国","importance":2,"source":"EC Sense 官网","url":"http://www.ecsense.cn/article-item-427.html"},{"id":"N039","date":"2026-06-26","company":"盛密科技","companyId":"semeatech","title":"升级版 PID 传感器 4PID Plus 系列上市，工作电压拓宽至 3.0–5.5VDC","summary":"覆盖 0–5ppm 至 0–10000ppm 共 10 档量程，抗湿性增强、免专用工具更换紫外灯与电极片；4PID Plus-100/200/2000 率先量产。","category":"重点公司动态","chain":"中游器件","apps":["工业安全","环境与空气"],"event":"新品发布","region":"中国","importance":3,"source":"盛密科技官网 / 中国电子元件行业协会","url":"https://semeatech.cn/News/Company%20News/2026/0626/624.html"},{"id":"N040","date":"2026-06-11","company":"盛密科技","companyId":"semeatech","title":"亮相德国 SENSOR+TEST 2026，展示三大产品矩阵与新一代标定气体发生器","summary":"展出 4系/7系/3系电化学、AQM、无铅长寿命、PID、NDIR，以及 mini、4SM、4PID Plus、稀有气种与无偏压传感器年度创新系列。","category":"重点公司动态","chain":"中游器件","apps":["工业安全"],"event":"展会合作","region":"中国 / 德国","importance":2,"source":"盛密科技官网","url":"https://semeatech.cn/m/view.php?aid=618"},{"id":"N041","date":"2026-04-09","company":"盛密科技","companyId":"semeatech","title":"第 93 届 CMEF 展出医疗呼气检测、无铅氧与 H2O2 消毒气体方案","summary":"无铅长寿命氧气传感器覆盖 0–100%vol 用于呼吸机/麻醉机/高压氧舱；H2O2 传感器面向过氧化氢低温灭菌浓度监控。","category":"重点公司动态","chain":"中游器件","apps":["医疗健康"],"event":"展会合作","region":"中国","importance":2,"source":"今日头条 / 盛密科技","url":"https://www.toutiao.com/article/7629603988534592043"},{"id":"N042","date":"2026-03-26","company":"盛密科技","companyId":"semeatech","title":"首秀 SEMICON China 2026，推出半导体制程气体监测全套方案","summary":"4SM 系列电化学传感器、覆盖 50 种气体的检测器模块、几十 ppb 级高精度监测器与 ppt 级 pocketPID，面向半导体/新型显示/光伏产线。","category":"重点公司动态","chain":"中游器件","apps":["半导体制造"],"event":"展会合作","region":"中国","importance":3,"source":"盛密科技官网","url":"https://semeatech.cn/News/Company%20News/2026/0326/602.html"},{"id":"N043","date":"2026-06-09","company":"Senseair","companyId":"senseair","title":"推出超小型真 NDIR CO2 传感器 S12 与温室专用 S88 GH","summary":"S88 GH 针对 95%RH、CO2 高达 20000ppm 的温室/室内农业环境；同期披露 K96 多气体 NDIR 传感核心平台原型。","category":"其他公司动态","chain":"中游器件","apps":["环境与空气","智能家居"],"event":"新品发布","region":"瑞典","importance":2,"source":"Senseair 官网","url":"https://senseair.com/"},{"id":"N044","date":"2026-11-09","company":"博世半导体","companyId":"bosch","title":"宣布 2028 年 1 月设立独立半导体事业部，2030 年目标 50 亿欧元","summary":"汽车 MEMS 与消费级 Bosch Sensortec 预计归并；外部客户包括苹果（与 TSMC Washington 合作配套 IC）、SiTime（MEMS 晶圆）；2035 年每辆新车预计集成超 40 颗博世芯片。","category":"上游与供应链","chain":"上游","apps":["汽车电子","消费电子","机器人与AI"],"event":"产能布局","region":"德国 / 全球","importance":3,"source":"Evertiq / 芝能汽车 / Yole","url":"https://www.163.com/dy/article/LB9NNDSN05568W0A.html"},{"id":"N045","date":"2026-02-10","company":"意法半导体 ST","companyId":"st","title":"9.5 亿美元完成收购恩智浦 MEMS 传感器业务","summary":"含 9 亿美元预付 + 5000 万美元里程碑款；NXP MEMS 2024 营收约 3 亿美元，ST 有望跃居全球 MEMS 前三，车规惯性/压力供应格局转向双雄竞争。","category":"并购与投融资","chain":"上游","apps":["汽车电子","工业安全"],"event":"并购","region":"瑞士 / 荷兰","importance":3,"source":"国际电子商情 / Yole","url":"https://www.esmchina.com/news/13931.html"},{"id":"N046","date":"2026-02-03","company":"英飞凌","companyId":"infineon","title":"5.7 亿欧元收购 ams OSRAM 非光学模拟/混合信号传感器业务","summary":"无晶圆厂资产收购，涵盖产品、IP、研发与测试设备，约 230 名员工并入 SURF 部门；强化汽车、工业、医疗高精度位置/电容/温度感知。","category":"并购与投融资","chain":"上游","apps":["汽车电子","医疗健康","工业安全"],"event":"并购","region":"德国 / 奥地利","importance":3,"source":"传感器专家网","url":"https://sensorexpert.com.cn/article/461315.html"},{"id":"N047","date":"2026-12-04","company":"豪威集团","companyId":"other","title":"拟 84.29 亿元现金收购南京镭芯光电 99.1671% 股份","summary":"交易已引发上交所问询，折射国内 CMOS/光电传感龙头加速向激光与光电感知延伸整合。","category":"并购与投融资","chain":"上游","apps":["消费电子","半导体制造"],"event":"并购","region":"中国","importance":3,"source":"OFweek / 电子技术应用","url":"https://sensor.m.ofweek.com/tag-%E4%BC%A0%E6%84%9F%E5%99%A8%E7%B3%BB%E7%BB%9F.HTM"},{"id":"N048","date":"2026-12-01","company":"Cognex","companyId":"other","title":"约 5 亿美元完成收购深度感知相机制造商 RealSense","summary":"RealSense 累计出货超 100 万台、开发者约 2 万名；康耐视补齐机器人在移动中实时理解三维空间的深度感知场景入口。","category":"并购与投融资","chain":"下游系统","apps":["机器人与AI","工业安全"],"event":"并购","region":"美国","importance":3,"source":"上海国际传感器展行业观察","url":"http://sz-laeexpo.com/industry/81.html"},{"id":"N049","date":"2026-12-07","company":"共进微 / 和其光电 / 奥普光电","companyId":"other","title":"12 月国内传感器产业链融资与扩产密集落地","summary":"传感器封测企业共进微完成 2 亿元 B 轮（深创投等）；半导体光学量测和其光电获 5000 万元融资；奥普光电拟投不超过 7 亿元建设高端光电传感项目。","category":"并购与投融资","chain":"上游","apps":["半导体制造"],"event":"投融资","region":"中国","importance":2,"source":"OFweek 传感器网","url":"https://sensor.m.ofweek.com/tag-%E4%BC%A0%E6%84%9F%E5%99%A8%E6%96%B0%E9%97%BB.HTM"},{"id":"N050","date":"2026-10-31","company":"产业链全局","companyId":"other","title":"2026 MEMS 国产化率预计 40%，高端自给率不足 28%","summary":"上游敏感材料与专用 ASIC 进口依赖约 41%；8 英寸 MEMS 线产能突破 120 万片/月、12 英寸加速渗透；混合键合设备国产化率低于 5%，TGV 玻璃基板成关键窗口。","category":"上游与供应链","chain":"上游","apps":["通用产业"],"event":"市场数据","region":"中国 / 全球","importance":3,"source":"集微咨询《2026 MEMS 先进封装行业研究报告》","url":"https://www.163.com/dy/article/LDNFA48O05568W0A.html"},{"id":"N051","date":"2026-12-16","company":"华中科技大学","companyId":"other","title":"MEMS 气体传感芯片 8 英寸晶圆级纳米材料集成获突破","summary":"段国韬团队提出「先成膜、后释放」全流程晶圆级制造与 HfO2 界面钝化，实现 Pd/SnO2 纳米颗粒氢气传感芯片高一致性制造，成果发表于 Nano-Micro Letters。","category":"上游与供应链","chain":"上游","apps":["储能与电池","半导体制造"],"event":"技术突破","region":"中国","importance":3,"source":"华中科技大学新闻网","url":"https://news.hust.edu.cn/info/1003/57744.htm"},{"id":"N052","date":"2026-04-13","company":"慧闻纳米","companyId":"other","title":"MEMS 微热板阵列 + 纳米气敏材料 + ASIC 构建人工嗅觉平台","summary":"实现多通道阵列规模化量产，储能电站热失控预警时间缩短至 3 分钟内并获千万级订单；与海尔、华为、比亚迪、中石化形成示范合作。","category":"上游与供应链","chain":"中游器件","apps":["储能与电池","机器人与AI"],"event":"技术突破","region":"中国","importance":2,"source":"中国金融信息网","url":"https://www.cnfin.com/cy-lb/detail/20260413/4398661_1.html"},{"id":"N053","date":"2026-12-08","company":"产业链全局","companyId":"other","title":"SEMI MSTC 2026：竞争轴从「获取信号」转向「解释信号」","summary":"高通展示亚毫瓦常时运行传感集线器（不唤醒主 CPU/GPU/NPU）；ST 的 Sim2Real IMU 模型与实测传感器相关性达 97%+，上下文层成为工程指标。","category":"上游与供应链","chain":"产业生态","apps":["机器人与AI","消费电子"],"event":"技术突破","region":"全球","importance":3,"source":"上海国际传感器展行业观察","url":"http://www.sz-laeexpo.com/industry/80.html"},{"id":"N054","date":"2026-11-29","company":"政策与法规","companyId":"other","title":"欧 7 排放标准对欧盟新车型生效，NOx 与颗粒物传感需求扩容","summary":"2027-11-29 覆盖所有新售轻型车、2028 扩展至卡车客车；首次管控制动/轮胎磨损微塑料，合规周期延至 10 年或 20 万公里；机构测算欧七/国七后全球 NOx 传感器市场约 155 亿元，较约 74 亿元增长 109%。","category":"政策法规与标准","chain":"下游系统","apps":["汽车电子","环境与空气"],"event":"政策标准","region":"欧盟 / 中国 / 全球","importance":3,"source":"GM Insights / 贸泽电子 / 兴业证券","url":"https://www.gminsights.com/zh/industry-analysis/nox-sensor-market"},{"id":"N055","date":"2026-04-30","company":"政策与法规","companyId":"other","title":"首部车用火灾探测报警器强制国标 GB 47497-2026 发布","summary":"2027 年 5 月 1 日实施，填补燃气汽车与电动汽车火灾探测规范空白，合顺传感作为唯一核心气体传感器供应商参与起草。","category":"政策法规与标准","chain":"下游系统","apps":["汽车电子","储能与电池"],"event":"政策标准","region":"中国","importance":3,"source":"合顺传感官网","url":"https://www.hscg.cn/news/346"},{"id":"N056","date":"2026-12-12","company":"产业生态","companyId":"other","title":"2026 传感器大会郑州启幕：从「单一感知」到「感算一体」","summary":"《2026中国传感器高质量发展报告》指出智能传感器已占国内近五成、气体传感器年均增速近 20%；郑州聚集相关企业近 3000 家、气体传感器国内市占率超 70%；汉威展出 9 轴 IMU、电子皮肤与 AI-NOSE。","category":"应用行业动态","chain":"产业生态","apps":["机器人与AI","工业安全"],"event":"展会合作","region":"中国","importance":3,"source":"央广网 / 中新社 / 河南省数据局","url":"https://www.cnr.cn/tech/gstj/20261213/t20261213_527902103.shtml"},{"id":"N057","date":"2026-12-11","company":"Melexis","companyId":"other","title":"发布多像素磁性传感平台及 MLX90396 / MLX90429","summary":"基于 Triaxis 技术，具备抗杂散磁场能力，单芯片支持摇杆、旋转、线性及带扭转复合 3D 摇杆检测；MLX90429 内置双芯片冗余面向高安全等级应用。","category":"其他公司动态","chain":"中游器件","apps":["汽车电子","机器人与AI"],"event":"新品发布","region":"比利时","importance":2,"source":"21IC","url":"https://www.21ic.com/a/1018549.html"},{"id":"N058","date":"2026-12-10","company":"比亚迪半导体 / 纳芯微","companyId":"other","title":"国产车规惯性、悬架与电池压力传感新品密集推出","summary":"比亚迪半导体二代偏航率 IMU BIE1T7A1；纳芯微 PSI5 霍尔车身高度传感器 NSM3219（ISO 26262 ASIL C）；11 月推出全国产供应链车规绝压芯片 NSPAD3N 用于电池包安全监测。","category":"应用行业动态","chain":"中游器件","apps":["汽车电子","储能与电池"],"event":"新品发布","region":"中国","importance":3,"source":"界面新闻 / 电子技术应用","url":"https://a.jiemian.com/index.php?m=search&msg=%E4%BC%A0%E6%84%9F%E5%99%A8&page=1"},{"id":"N059","date":"2026-12-16","company":"意法半导体 / 艾迈斯欧司朗","companyId":"st","title":"ST 发布 33kHz 工业振动传感器 IIS3DWB30IS，ams OSRAM 推车规光学压力模块 AS7100","summary":"IIS3DWB30IS 带宽 33kHz、量程 ±400g，可提前捕捉气蚀/润滑不足等高频冲击；AS7100 为首款车规全集成数字光学压力传感器模块。","category":"其他公司动态","chain":"中游器件","apps":["工业安全","汽车电子"],"event":"新品发布","region":"瑞士 / 奥地利","importance":2,"source":"电子元件技术网","url":"http://www.cntronics.com/tags/%E6%B5%8B%E8%AF%95%E6%B5%8B%E9%87%8F"},{"id":"N060","date":"2026-12-14","company":"国微感知","companyId":"other","title":"推出 dToF + RGB + IMU 融合的 3D ToF 固态激光雷达","summary":"采用混合堆叠 SPAD 与 VCSEL，输出可直接进入算法决策的多模态空间数据，面向机器人、AGV、人形机器人与低空平台，定位物理 AI 端侧感知底座。","category":"应用行业动态","chain":"中游器件","apps":["机器人与AI"],"event":"新品发布","region":"中国","importance":2,"source":"美通社","url":"https://www.prnasia.com/story/560421-1.shtml"},{"id":"N061","date":"2026-12-14","company":"戴盟机器人 / 灵动佳芯 / 欢创科技","companyId":"other","title":"触觉与机器人视觉赛道融资、订单集中落地","summary":"戴盟机器人完成数亿元战略轮融资（视触觉出货量行业第一）；灵动佳芯获宁德时代等超亿元 A 轮；欢创科技斩获三星智能机器人传感器与水下线激光量产订单。","category":"并购与投融资","chain":"中游器件","apps":["机器人与AI"],"event":"投融资","region":"中国 / 韩国","importance":2,"source":"OFweek 传感器网","url":"https://sensor.m.ofweek.com/tag-%E4%BC%A0%E6%84%9F%E5%99%A8%E6%96%B0%E9%97%BB.HTM"},{"id":"N062","date":"2026-12-04","company":"莱斯大学 / 成均馆大学","companyId":"other","title":"新型柔性电子传感器可区分拉伸、弯曲与温度，更接近人类触觉","summary":"借鉴人类皮肤感知策略，成果发表于《科学进展》，面向电子皮肤、软体机器人与可穿戴健康监测。","category":"应用行业动态","chain":"上游","apps":["机器人与AI","医疗健康"],"event":"技术突破","region":"美国 / 韩国","importance":2,"source":"科技日报 / 界面新闻","url":"https://a.jiemian.com/index.php?m=search&msg=%E4%BC%A0%E6%84%9F%E5%99%A8&page=1"},{"id":"N063","date":"2026-11-02","company":"Teledyne","companyId":"teledyne","title":"ADIPEC 2026 发布 FREEDOM 固定式检测器与 ADGiLE 2.0 排放监测平台","summary":"FREEDOM X 支持危险区带电热插拔，XP 满足 SIL2/SC3，配 GF SYNC 蓝牙标定；与沙特 IDS 合作实现 Aramco 认证的 DM-Tox/FP-LEL/IR-LEL 本地化制造；ADGiLE 2.0 融合 OGI 连续监测甲烷/VOC。","category":"其他公司动态","chain":"下游系统","apps":["工业安全","环境与空气"],"event":"新品发布","region":"英国 / 美国 / 中东","importance":3,"source":"Eureka / Fire Middle East","url":"https://www.eurekamagazine.co.uk/content/news/teledyne-showcases-safety-and-monitoring-technologies-at-adipec-2026"},{"id":"N064","date":"2026-10-22","company":"MSA Safety","companyId":"msa","title":"ALTAIR io 6 联网多气体检测仪获美国大型公用事业 5 年大单","summary":"合同总额最高 1060 万美元、初始约 670 万美元，为迄今最大 ALTAIR io 6 合同；2026 年 12 月开始发货、2027 年 1 月部署，凸显联网作业安全需求。","category":"其他公司动态","chain":"下游系统","apps":["工业安全"],"event":"合作定点","region":"美国","importance":2,"source":"MSA Safety 新闻室","url":"https://news.msasafety.com/2026-10-22-MSA-Safety-Announces-ALTAIR-io-TM-6-Contract-with-Major-Northeast-U-S-Utility-Provider"},{"id":"N065","date":"2026-04-14","company":"霍尼韦尔","companyId":"honeywell","title":"推出 4 系列 NDIR 烃类气体传感器，并在阿联酋建本地化产线","summary":"检测甲烷/丙烷/丁烷，集成冷凝抑制、抗中毒、低功耗，适配固定与便携仪表；在马斯达尔创新中心投产 RaeGuard 3 与 BW Clip。","category":"其他公司动态","chain":"中游器件","apps":["工业安全"],"event":"新品发布","region":"美国 / 中东","importance":3,"source":"霍尼韦尔中国官网","url":"https://honeywell-cn-prd-01-alb1cnnorth1-538766081.cn-north-1.elb.amazonaws.com.cn/news-events/newsroom/news/2026/04/news20260414_1"},{"id":"N066","date":"2026-03-17","company":"德尔格 Dräger","companyId":"draeger","title":"X-am 8000 多气体检测仪新增 Stealth Mode 隐蔽模式","summary":"可静音声光报警以避免暴露人员位置，面向军警与特种作战，支持泵吸/扩散两种模式、最多同时检测 7 种气体。","category":"其他公司动态","chain":"下游系统","apps":["工业安全"],"event":"新品发布","region":"德国","importance":2,"source":"Dräger 新闻稿","url":"https://www.draeger.com/Content/Documents/Newsroom/stealth-mode-press-release.pdf"},{"id":"N067","date":"2026-04-13","company":"医疗科研","companyId":"other","title":"呼气分析传感多点突破：纸基石墨烯、ppb 电子鼻与 FeNO 气凝胶","summary":"俄罗斯团队纸基石墨烯传感器识别丙酮/氨用于糖尿病与肾病早筛；西交利物浦 ppb 电子鼻肺癌早筛准确率 95%（AUC 0.98）；T-2Dc-MOFs 气凝胶 FeNO 检测限 3.0ppb、响应 4s。","category":"应用行业动态","chain":"中游器件","apps":["医疗健康"],"event":"技术突破","region":"俄罗斯 / 中国","importance":3,"source":"科技日报 / ACS Sensors / 动脉网","url":"https://www.stdaily.com/web/gjxw/2026-04/23/content_507041.html"},{"id":"N068","date":"2026-02-19","company":"深圳大学等","companyId":"other","title":"室温 Pt 掺杂 ZnO 声表面波传感器实现呼气异丙醇 12 秒检测","summary":"无需加热、低功耗，30 天性能稳定，面向糖尿病无创呼吸监测与便携式呼气分析设备，成果发表于 Colloids and Surfaces A。","category":"应用行业动态","chain":"上游","apps":["医疗健康"],"event":"技术突破","region":"中国","importance":2,"source":"动脉网","url":"https://www.vbdata.cn/newsDetail/77afeb1c1c131bd498ae388d55b13587"},{"id":"N069","date":"2026-12-22","company":"市场数据","companyId":"other","title":"全球传感器市场 2026 年约 2616 亿美元、同比 +9.7%","summary":"增长重心转向每颗传感器背后的信号解释能力与系统集成深度；亚太地区需求占比约 51%，中国 2026 传感器市场规模约 5547.2 亿元。","category":"上游与供应链","chain":"产业生态","apps":["通用产业"],"event":"市场数据","region":"全球","importance":3,"source":"上海国际传感器展 / Straits Research / 集微咨询","url":"http://www.sz-laeexpo.com/industry/80.html"},{"id":"N070","date":"2026-12-22","company":"市场数据","companyId":"other","title":"细分赛道全景：气体传感器、汽车气体、MEMS 与便携检测仪均保持近 10% 以上增长","summary":"气体传感器 18.6 亿美元(2026)→29.9 亿美元(2031)，CAGR 9.96%；汽车气体传感器 27.2 亿美元(2026)→39.2 亿美元(2030)，CAGR 9.5%；便携气体检测仪 28.5 亿美元(2025)→84.4 亿美元(2034)，CAGR 12.8%。","category":"上游与供应链","chain":"产业生态","apps":["工业安全","汽车电子"],"event":"市场数据","region":"全球","importance":3,"source":"Mordor Intelligence / TBRC / TrendX Insights","url":"https://cn.gii.tw/report/moi2120597-gas-sensors-market-share-analysis-industry-trends.html"},{"id":"N071","date":"2026-08-01","company":"Ecosense（美国氡检测）","companyId":"other","title":"同名区分提示：美国 Ecosense 拓展工业氡监测与消费健康支付场景","summary":"硅谷 Ecosense（非德国 EC Sense）2 月与 DEUTA Controls 合推 EnoSense RADON 工业连续氡监测；10 月消费产品获 FSA/HSA 支付资格。","category":"其他公司动态","chain":"下游系统","apps":["环境与空气","医疗健康"],"event":"展会合作","region":"美国 / 德国","importance":1,"source":"Ecosense 官网","url":"https://ecosense.io/blogs/news/ecosense-and-deuta-controls-support-occupational-safety-with-industrial-radon-monitoring-using-enosense-radon"},{"id":"N072","date":"2026-10-15","company":"Nordson / Posital","companyId":"other","title":"工业传感器补场景式并购延续：Nordson 收购 Contrinex、Posital 收购 Resatron","summary":"Nordson 借 Contrinex 补齐恶劣环境与微型精密定位传感器；并购动机从补技术广度转向直接获取已卡位特定工况的感知资产。","category":"并购与投融资","chain":"中游器件","apps":["工业安全"],"event":"并购","region":"美国 / 瑞士 / 德国","importance":2,"source":"上海国际传感器展行业观察","url":"http://sz-laeexpo.com/industry/81.html"},{"id":"N073","date":"2026-12-16","company":"Sensirion","companyId":"sensirion","title":"与 Network Thermostat 扩大合作，SHT4x 与 STCC4 切入商用 HVAC","summary":"NetX X/J 系列恒温器现用 SHT3x，按需控制通风模块 NT-MOD-CO2 采用 SCD4x；后续硬件将升级 SHT4x 并扩展 STCC4 CO₂ 监测，数据经 BACnet/IP 接入楼宇自控。","category":"重点公司动态","chain":"中游器件","apps":["环境与空气","智能家居"],"event":"展会合作","region":"瑞士 / 美国","importance":3,"source":"Sensirion 官网","url":"https://www.sensirion.com/company/news/press-releases-and-news/article/sensirion-and-network-thermostat-expand-collaboration-to-advance-commercial-hvac-control-and-indoor-air-quality-monitoring"},{"id":"N074","date":"2026-12-18","company":"松柏传感","companyId":"sangbay","title":"推出 SLTD-CH4-50 激光甲烷遥测传感器，TDLAS 非接触测距 50 米","summary":"依托可调谐激光光谱技术实现最远 50 米非接触甲烷检测，面向长输管线、高架设备与密闭高危区域泄漏巡检，减少人员近距离作业风险。","category":"重点公司动态","chain":"中游器件","apps":["工业安全","环境与空气"],"event":"新品发布","region":"中国","importance":3,"source":"感算商城","url":"https://www.gansuan.com/newgood.html?pageNum=3"},{"id":"N075","date":"2026-12-12","company":"炜盛科技","companyId":"winsen","title":"「嗅探大师」电子鼻亮相郑州传感器大会，可搭载机器人识别上百种气味","summary":"12 月 11–12 日大会展示国内首款可搭载机器人的气体检测电子鼻，面向家居烹饪、宠物照料与康养异味识别；总经理古瑞琴与研究院院长李威分别作主题报告。","category":"重点公司动态","chain":"中游器件","apps":["机器人与AI","智能家居"],"event":"展会合作","region":"中国","importance":3,"source":"大河网","url":"https://news.dahe.cn/2026/12-12/2160808.html"},{"id":"N076","date":"2026-12-22","company":"四方光电","companyId":"cubic","title":"ATRS-1000 电池热失控复合传感器参数公开：NDIR+MOX，CO₂ T90<25s","summary":"NDIR 测 CO₂（0–10000ppm，±(50ppm+3%读数)，寿命 15 年）+ MEMS MOX 测 CO/HC/NO₂/SO₂ + 光散射 PM；车规电路、CAN 通讯、IP65，面向 BMS 早期预警。","category":"重点公司动态","chain":"中游器件","apps":["储能与电池","汽车电子"],"event":"新品发布","region":"中国","importance":3,"source":"仪器信息网","url":"https://www.instrument.com.cn/netshow/sh100527/c471661.htm"},{"id":"N077","date":"2026-12-06","company":"四方光电","companyId":"cubic","title":"AM4500 超声冷媒泄漏传感器：覆盖 R32/R454 系列，T40≤30s","summary":"超声波共振法 + 压电传感，量程 0–100%LFL、精度 ±2.5%LFL、RS485 输出，符合 UL 60335-2-40，设计寿命 >15 年，面向 A2L 新冷媒 HVAC。","category":"重点公司动态","chain":"中游器件","apps":["环境与空气","工业安全"],"event":"新品发布","region":"中国","importance":2,"source":"阿仪网","url":"https://www.app17.com/cpnews/78828/14960250.html"},{"id":"N078","date":"2026-12-15","company":"四方光电","companyId":"cubic","title":"AM4205H-LC-R290 丙烷冷媒 NDIR 传感器参数公开，面向 A3 安全监测","summary":"NDIR 检测 R290，量程 0–100%LEL、精度 ±2.5%LEL（0–25%LEL 段），IP54 自加热防冷凝、寿命 >15 年，支持 Modbus485。","category":"重点公司动态","chain":"中游器件","apps":["环境与空气","工业安全"],"event":"新品发布","region":"中国","importance":2,"source":"仪器网","url":"https://m.yiqi.com/product/detail_13734589.html"},{"id":"N079","date":"2026-12-18","company":"上海翼捷","companyId":"other","title":"MEMS 氢气传感器集成电路布图设计获国家知识产权局公告","summary":"公告号 100695、登记号 BS.265641527，创作完成于 2026-01-09；面向工业安全检测的专用 MEMS 传感芯片设计获知识产权确认，强化国产自主布局。","category":"上游与供应链","chain":"上游","apps":["工业安全","半导体制造"],"event":"技术突破","region":"中国","importance":2,"source":"新浪财经","url":"https://finance.sina.cn/2026-12-19/detail-inkerrvp0875215.d.html"},{"id":"N080","date":"2026-12-19","company":"辅易航","companyId":"other","title":"完成近亿元 B 轮融资，新微资本领投，聚焦车规多模态智能感知","summary":"研发团队占比超 70%，以多模态融合算法、传感技术与车规工程化能力为核心；同期深视智能已提交科创板 IPO 辅导完成报告。","category":"并购与投融资","chain":"下游系统","apps":["汽车电子","机器人与AI"],"event":"投融资","region":"中国","importance":2,"source":"科创板日报 / 腾讯新闻","url":"https://news.qq.com/rain/a/20261219A0711O00"},{"id":"N081","date":"2026-12-19","company":"思特威 / 格科微","companyId":"other","title":"CIS 集中迭代：5000 万像素 1.0μm HDR 与 2 亿像素 0.5μm 量产","summary":"思特威发布 SC570XS 与 CC62HS 并展示工业机器视觉矩阵；格科微 0.5μm 2 亿像素手机主摄量产出货，首颗车规 300 万像素 LOFIC 产品送样。","category":"上游与供应链","chain":"上游","apps":["消费电子","汽车电子","机器人与AI"],"event":"新品发布","region":"中国","importance":2,"source":"科创板日报 / 腾讯新闻","url":"https://news.qq.com/rain/a/20261219A0711O00"},{"id":"N082","date":"2026-12-15","company":"敏芯股份","companyId":"other","title":"终止 2.12 亿元定增，继续磋商 1.77 亿元现金收购浦丹光电 54% 股权","summary":"浦丹光电聚焦光纤陀螺仪核心光电器件（MIOC/SLD/PIN-FET/PMFS）；交易意在将 MEMS 传感业务向航空航天、海洋探测与工业测控等高可靠领域延伸。","category":"并购与投融资","chain":"上游","apps":["半导体制造","机器人与AI"],"event":"并购","region":"中国","importance":2,"source":"证券时报 e 公司 / 新浪财经","url":"https://finance.sina.com.cn/roll/2026-12-15/doc-inkefhim2102433.shtml"},{"id":"N083","date":"2026-12-21","company":"DFRobot 上海智位机器人","companyId":"other","title":"Gravity PM2.5 传感器部署 ESA/DLR 联合 LUNA 月球模拟设施","summary":"SAGA Space Architects 将其集成至 RAVEN 环境监测系统，监测新建气闸模拟舱与连接通道内 PM1.0/PM2.5/PM10 及月尘污染，服务未来月球任务训练。","category":"其他公司动态","chain":"下游系统","apps":["环境与空气","机器人与AI"],"event":"合作定点","region":"中国 / 德国","importance":2,"source":"同花顺财经","url":"https://m.10jqka.com.cn/20261222/c683120887.shtml"},{"id":"N084","date":"2026-12-08","company":"时识科技 SynSense","companyId":"other","title":"完成数亿元 C 轮融资，类脑感算一体视觉芯片加速商业化","summary":"山东新型工业化基金等战略投资；公司 2024 年收购瑞士 iniVation，累计 306 项专利，今年推出 Aeveon 类脑视觉芯片与 Rigi 神经信号采集芯片。","category":"并购与投融资","chain":"上游","apps":["机器人与AI","医疗健康"],"event":"投融资","region":"中国 / 瑞士","importance":2,"source":"OFweek 传感器网","url":"https://mp.ofweek.com/sensor/a156714309657"},{"id":"N085","date":"2026-12-10","company":"华威科 / 埃禾森","companyId":"other","title":"触觉「电子皮肤」融资密集：华威科 B 轮数亿元、埃禾森天使+数千万元","summary":"三天三笔融资（含已收录的灵动佳芯超亿元 A 轮）；华威科由国科投资领投、埃禾森由祥峰投资领投，当前出货仍以汽车座舱、家居与扫地机为主，资本押注机器人量产迁移。","category":"并购与投融资","chain":"中游器件","apps":["机器人与AI","汽车电子"],"event":"投融资","region":"中国","importance":2,"source":"OFweek 传感器网","url":"https://sensor.ofweek.com/2026-12/ART-81001-8420-30716217.html"},{"id":"N086","date":"2026-12-22","company":"政策与法规","companyId":"other","title":"中国可燃气体探测器新强标 GB 15322.1/2-2026 定档 2027-08-01，CCC 已强制","summary":"2026-01-28 发布、2027-08-01 实施：工商业强化盐雾与腐蚀耐受，家用新增耐温度冲击、交变湿热、抗油烟干扰，报警响应 15–60s；2025-07-01 起 CCC 认证强制。详见「法规认证」视图。","category":"政策法规与标准","chain":"产业生态","apps":["工业安全","智能家居"],"event":"政策标准","region":"中国","importance":3,"source":"全国标准信息公共服务平台 / 中国城市燃气协会","url":"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=F8E50774B657DAF5CB019C3DDFF45ADE&refer=outter"},{"id":"N087","date":"2026-12-22","company":"政策与法规","companyId":"other","title":"全球燃气/CO/冷媒认证要点梳理：UL 2075 Ed.2、EN 50291-1:2018 与 UL 60335-2-40 Ed.4","summary":"UL 60335-2-40 要求 25%LFL 触发后 15s 内启动缓解、30s 内输出；EN 50291-1:2018 强制 EOL 警告；UL 2075 第 2 版强化长期稳定性与寿命终止信号。详见「法规认证」视图。","category":"政策法规与标准","chain":"产业生态","apps":["工业安全","环境与空气","智能家居"],"event":"政策标准","region":"全球","importance":3,"source":"UL Solutions / UL Standards / CENELEC","url":"https://ul.com/zh-hans/thecodeauthority/news/inspecting-refrigerant-detection-systems-hvac-equipment"},{"id":"N088","date":"2026-12-22","company":"坤维科技","companyId":"other","title":"完成 C 轮融资，国家工业母机产业投资基金领投，2026 上半年机器人六维力份额达 58%","summary":"国器元禾（国家工业母机产业投资基金）领投，中航弘华、荣耀集团跟投，金融街资本与深创投加仓；资金投向研发、产能扩张与全球化。公司整体测量精度 0.1%FS、综合精准度优于 0.3%FS，客户覆盖优必选、银河通用、智元、小米及国内近 80% 协作机器人厂商，计划将产线自动化率提升至 80% 以上。","category":"并购与投融资","chain":"中游器件","apps":["机器人与AI"],"event":"投融资","region":"中国","importance":3,"source":"MIR睿工业 / 网易","url":"https://www.163.com/dy/article/LEP5DG5L0552L07S.html"},{"id":"N089","date":"2026-12-22","company":"indie Semiconductor / Aptiv","companyId":"other","title":"联合开发 77GHz Gen 8 4D 毫米波雷达芯片组进入高量产，CES 2027 展示","summary":"双方历经五年联合定义与开发，indie 负责 RF-IC 与 SoC 设计及芯片完整表征与车规量产，Aptiv 负责天线、信号处理与系统级雷达；Gen 8 以更低成本提供更高角分辨率 4D 感知，获 2026 CLEPA 创新奖数字类及 Automotive News PACE Pilot 奖，将于 2027 年 1 月 CES 亮相。","category":"上游与供应链","chain":"上游","apps":["汽车电子"],"event":"合作定点","region":"美国","importance":2,"source":"Business Wire / El Fondo News","url":"https://www.el-fondo.com/en/news/indie-semiconductor-chips-to-power-aptivs-gen-8-radar"},{"id":"N090","date":"2026-12-22","company":"Atomathic","companyId":"other","title":"物理 AI 雷达软件让 4×4 低成本雷达实现 8×8 级行人检测精度","summary":"AIDAR 与 AISIR for Radar 运行在单颗 Arm Cortex-A53 低成本处理器（如 TI AM62x）上，配合 77GHz 4×4 雷达芯片；两次行人横穿测试中每一评估帧均检出，参考标准处理漏检超 80% 帧；预计角雷达系统成本最多降 50%、体积减半，2027Q1 向 Tier 1 与 OEM 出货。","category":"其他公司动态","chain":"下游系统","apps":["汽车电子","机器人与AI"],"event":"技术突破","region":"美国","importance":2,"source":"ACCESS Newswire / Morningstar","url":"https://www.morningstar.com/news/accesswire/1563170msn/atomathic-delivers-breakthrough-radar-software-for-ultra-reliable-hyper-resolution-low-cost-accurate-pedestrian-detection"},{"id":"N091","date":"2026-12-22","company":"柯力传感","companyId":"other","title":"联合关联传感谷基金出资 3000 万元入股普渡科技，力学传感切入商用机器人","summary":"柯力传感与关联基金各出资 1500 万元，分别以约 724 万元认购新股（按 130 亿元投前估值）、约 776 万元受让红杉中国与美团老股（按 85 亿元估值，约 6.5 折），各持股 0.14%、合计 0.28%；普渡科技 2025 年营收 10.73 亿元、2026 上半年 7.56 亿元，累计出货超 15 万台并筹备赴港上市。","category":"并购与投融资","chain":"下游系统","apps":["机器人与AI"],"event":"投融资","region":"中国","importance":2,"source":"证券时报网","url":"https://www.stcn.com/article/detail/4391854.html"},{"id":"N092","date":"2026-12-22","company":"敏芯股份","companyId":"other","title":"披露机构调研：2026 年业绩承压归因，浦丹光电现金收购尚未签署最终协议","summary":"12 月 16–17 日接待国泰海通、天风证券、高毅资产等 11 家机构；公司称地缘冲突、存储等上游元器件涨价与消费电子疲软叠加价格竞争导致营收下滑、净利转亏，多款高毛利新品已完成验证计划明年量产；以现金收购浦丹光电控制权的核心条款尚未达成一致、未签最终协议，MEMS 惯性/IMU 与光纤陀螺核心光电器件具互补性。","category":"并购与投融资","chain":"上游","apps":["消费电子","半导体制造","机器人与AI"],"event":"并购","region":"中国","importance":2,"source":"敏芯股份投资者关系活动记录表（东方财富公告）","url":"https://data.eastmoney.com/notices/detail/688286/AN202612221832990302.html"},{"id":"N093","date":"2026-12-22","company":"洞察科技","companyId":"other","title":"固态纳米孔芯片获数千万元 Pre-A++ 融资，拓展半导体定制器件","summary":"东莞科创领投，星博生辉、前海长城跟投，老股东天图资本第三次加注，一年内三轮累计融资近亿元；公司自产 1–500nm 纳米孔芯片，以离子电流指纹结合 AI 解析单分子，已与国内头部半导体设备厂商合作定制器件，半导体订单今年约占收入 20%、明年或扩至 50%。","category":"并购与投融资","chain":"上游","apps":["半导体制造","医疗健康"],"event":"投融资","region":"中国","importance":2,"source":"36氪 / 网易","url":"https://www.163.com/dy/article/LEOH61JU05118DFD.html"},{"id":"N094","date":"2026-12-21","company":"Respiree","companyId":"other","title":"SpO₂ 监测系统获 FDA 510(k) 批准，按 ISO 80601-2-61:2026 修订版验证","summary":"新许可将血氧饱和度与心率加入 RS001 心肺可穿戴生态，与呼吸率、心率协同用于早期临床恶化识别；临床准确性研究参照 2026 年 4 月发布的第三版脉搏血氧仪国际标准 ISO 80601-2-61:2026 及 FDA 关于不同肤色性能评估的最新草案建议，面向心外与心肺代谢专科病房扩展。","category":"其他公司动态","chain":"下游系统","apps":["医疗健康"],"event":"认证合规","region":"美国 / 新加坡","importance":2,"source":"GlobeNewswire / Manila Times","url":"https://www.manilatimes.net/2026/12/21/tmt-newswire/globenewswire/respiree-receives-fda-510k-clearance-adding-spo-to-its-rs001-wearable-solution-validated-to-the-revised-2026-pulse-oximetry-performance-requirements/2495433"},{"id":"N095","date":"2026-12-21","company":"市场数据","companyId":"other","title":"168报告网：2026 年全球气体探测器传感器市场 19.02 亿美元，2033 年预计 30.94 亿美元","summary":"2027 年预计 20.46 亿美元、2027–2033 年 CAGR 7.1%；2025 年全球产量约 1800 万台、均价约 100 美元/台。对应企业口径：MSA Safety 2025 年检测业务 7.633 亿美元（+18.8%，占净销售额 41%）、Dräger 安全业务 14.863 亿欧元（+1.0%）、Honeywell S&ST 业务 11.71 亿美元；口径为整机/业务板块，非单一元件收入。","category":"其他公司动态","chain":"产业生态","apps":["工业安全","环境与空气"],"event":"市场数据","region":"全球","importance":3,"source":"168报告网 / 东方财富财富号","url":"https://caifuhao.eastmoney.com/news/20261221172836414472690"},{"id":"N096","date":"2026-12-22","company":"中熔电气","companyId":"other","title":"电流传感器产线建成投产并进入量产阶段","summary":"公司在互动平台回复称，电流传感器产线已建成投产、进入量产阶段，并纳入电力熔断器收入统计口径；反映电路保护与电流感知一体化配套能力向批量交付推进，服务新能源与电力电子应用。","category":"其他公司动态","chain":"中游器件","apps":["储能与电池","汽车电子"],"event":"产能布局","region":"中国","importance":1,"source":"证券时报 / 东方财富（12 月 22 日晚间公告汇总）","url":"https://fund.eastmoney.com/a/202612223961414449.html"},{"id":"N097","date":"2026-12-22","company":"Infleqtion","companyId":"other","title":"达成最终协议收购 Rydberg Technologies，加速量子射频传感商业化","summary":"拟收购美国密歇根州安娜堡的 Rydberg Technologies 及其柏林子公司 Rydberg Photonics GmbH，合并里德堡原子射频传感与精密测量、射频成像及紧凑型激光系统能力，面向国家安全与商业应用；交易预计 2027 年完成，麦肯锡 2026 量子技术监测预计 2035 年全球量子传感市场可达 100 亿美元。","category":"并购与投融资","chain":"上游","apps":["工业安全","通用产业"],"event":"并购","region":"美国 / 德国","importance":2,"source":"Infleqtion 新闻稿 EX-99.1（东方财富公告附件）","url":"https://np-annex.dfcfw.com/pdf/TH2_AN202612221832997841_2.html?1797975792000.html"},{"id":"N098","date":"2026-12-21","company":"汉威科技","companyId":"hanwei","title":"前三季度扣非净利同比大增 89.88%，气体传感基本盘稳固而具身智能尚处早期","summary":"2026 年前三季度营收 15.81 亿元（同比 -7.11%）、归母净利 8644.77 万元（+1.89%）、扣非净利 7258.43 万元（+89.88%），经营现金流净额 -1.245 亿元、净流出收窄 21.52%；公司气体传感器国内市占率约 70%、产销量全球第二，自建 6 英寸 MEMS IDM 产线；电子皮肤、数据手套、多维力等机器人感知仍处于商业化早期。","category":"其他公司动态","chain":"中游器件","apps":["工业安全","机器人与AI","环境与空气"],"event":"财报业绩","region":"中国","importance":2,"source":"凤凰网财经","url":"https://finance.ifeng.com/c/8z2t21dYRhz"},{"id":"N099","date":"2026-12-22","company":"政策与法规","companyId":"other","title":"市场监管总局公布五起燃气相关产品质量安全典型案例，强化强标与 CCC 执法","summary":"执法覆盖无生产许可证的瓶装 LPG 调压器、未安装熄火保护的家用燃气灶具、未取得 CCC 的商用燃气灶具、组分不合格 LPG 及不符合 GB 41317—2024 的燃气软管；2025 年 7 月商用燃气灶具 CCC 新规实施后未下架违规产品即被处罚，显示燃气产业链强标与认证合规持续收紧，对配套检测与报警产品形成合规牵引。","category":"政策法规与标准","chain":"产业生态","apps":["工业安全","智能家居"],"event":"政策标准","region":"中国","importance":2,"source":"市场监管总局 / 央广网","url":"https://www.cnr.cn/mspd/yw/20261222/t20261222_527911993.shtml"},{"id":"N100","date":"2026-12-21","company":"炜盛科技 Winsen","companyId":"winsen","title":"国内首款低功耗红外甲烷传感器 MH-Z1341B 通过 UL 2075 Ed.2 认证","summary":"炜盛科技 12 月 21 日公布，MH-Z1341B NDIR 甲烷/丙烷传感器通过 UL 2075 第 2 版组件认证（2026 年 11 月签发），为国内首款通过该认证的低功耗红外甲烷传感器；平均电流 <50μA、3.3V 下功耗约 0.165mW，较同类降约 70%，7×24 连续工作寿命 >10 年、10 年免维护，漂移 ≤2%LEL，抗水汽/乙酸/乙醇与冷凝，符合 GB 15322.2-2026；组件认证可为客户整机取证减少重复测试、缩短北美准入周期。","category":"重点公司动态","chain":"中游器件","apps":["工业安全","智能家居","环境与空气"],"event":"认证合规","region":"中国 / 北美","importance":3,"source":"炜盛科技官网","url":"https://www.winsensor.com/news/mhz1341b.html"},{"id":"N101","date":"2026-12-23","company":"荷声科技 Sonosilicon","companyId":"other","title":"连续完成 A1/A2 两轮融资累计数亿元，PMUT-on-CMOS 片上超声切入医疗与脑机接口","summary":"A1 轮启明创投领投、中芯聚源等超额追加；A2 轮吉利资本领投、德联资本及某全球消费电子与半导体全产业链巨头参投；资金用于迭代 eMUTrix 平台与标准化模组交付。公司单片集成 PMUT 超声换能器与 CMOS 电路，不依赖含铅材料与异质集成，已形成芯片—模组—算法三层体系；首款超声脑机芯片 2026 年发布并向海内外高校出货，第一代可穿戴超声贴片计划 2027 年启动临床，预计 2026 年海外营收占比超 50%。","category":"并购与投融资","chain":"上游","apps":["医疗健康","消费电子","机器人与AI"],"event":"投融资","region":"中国","importance":3,"source":"芯东西 / 网易","url":"https://www.163.com/dy/article/LERSGNJ105318XR6.html"},{"id":"N102","date":"2026-12-23","company":"英集芯","companyId":"other","title":"拟 6.48 亿元取得亿芯源 65% 控股权，切入激光雷达收发与高速光通信芯片","summary":"英集芯(688209.SH)董事会通过一揽子交易：5.88 亿元受让股权、5999.99 万元参与国资挂牌、定向转增，合计持股 65% 实现并表，另申请不超过 4.535 亿元并购贷款。亿芯源主营高速光通信芯片、激光雷达收发芯片与 MCU，2025 年营收 1.07 亿元、净亏 4190.36 万元，2026 年前三季度营收 1.03 亿元、净亏 93.60 万元；业绩承诺 2027–2030 年累计扣非前后孰低净利润不低于 2.22 亿元。","category":"并购与投融资","chain":"上游","apps":["汽车电子","机器人与AI","半导体制造"],"event":"并购","region":"中国","importance":2,"source":"每日经济新闻 / 腾讯新闻","url":"https://news.qq.com/rain/a/20261223A0H2S800"},{"id":"N103","date":"2026-12-24","company":"赛微电子","companyId":"other","title":"披露 MEMS-IMU 量产订单交付 12–18 个月，北京亦庄线推进 MEMS 气体等风险试产","summary":"赛微电子(300456)12 月 24 日发布 12 月 23 日机构调研记录：为行业头部设计公司代工的 MEMS-IMU 已启动量产交付，订单周期约 12–18 个月、晶圆数量以万片为单位，属中高端品类，可应用于手机、AR/VR/MR、无人系统、智能驾驶与人形机器人；赛莱克斯北京已量产硅麦克风、BAW 滤波器、MEMS 微振镜、高频器件与 IMU，并推进 MEMS 气体、生物芯片、加速度计、温湿度、MEMS-OCS、硅晶振风险试产及微流控、压力、磁性传感、3D 硅电容工艺开发。","category":"上游与供应链","chain":"上游","apps":["机器人与AI","汽车电子","消费电子","环境与空气"],"event":"产能布局","region":"中国","importance":3,"source":"赛微电子投资者关系活动记录表（东方财富公告）","url":"https://data.eastmoney.com/notices/detail/300456/AN202612241833064606.html"},{"id":"N104","date":"2026-12-23","company":"芯灵光子","companyId":"other","title":"完成天使+/Pre-A 融资，FBG 全光纤电池安全监测与 OCT 焊接检测切入储能与半导体","summary":"南京市创新投资集团领投，富土基金、芯和基金跟投（亿欧数据记为 Pre-A 轮、12 月 22 日）。公司成立于 2025 年，聚焦高性能光子传感芯片与系统：FBG 电池安全监测系统面向船舶动力电池柜与储能站电池柜，以全光纤无源方式同步采集温度与应变、消除电气安全隐患；OCT 焊接熔深检测系统基于光学相干断层扫描实现激光焊接匙孔深度在线测量。工信部与发改委「十五五」规划明确强化光产生、光处理、光传感与集成光芯片供给。","category":"并购与投融资","chain":"中游器件","apps":["储能与电池","半导体制造","工业安全"],"event":"投融资","region":"中国","importance":2,"source":"科创板日报 / 腾讯新闻","url":"https://news.qq.com/rain/a/20261223A0H04000"},{"id":"N105","date":"2026-12-23","company":"高凯技术 / 华丞电子","companyId":"other","title":"国盛证券：半导体 MFC 气体流量控制国产验证破局，先进制程与晶圆厂直供落地","summary":"国盛证券 12 月 23 日研报指出，MFC 兼具气体流量测量与闭环控制，是刻蚀、薄膜沉积、离子注入、清洗、光刻等前道核心流体控制部件，压电式与压差式路线适配先进制程，客户验证周期约 1 年且认证黏性高；以高凯技术为代表的国产厂商已完成从技术追赶到客户验证的跨越，先进制程验证与晶圆厂直供相继落地，并由 MFC 向 FRC、VDM 等高价值品类延伸，华丞电子布局热式与压差式双线。","category":"上游与供应链","chain":"上游","apps":["半导体制造"],"event":"技术突破","region":"中国","importance":2,"source":"国盛证券 / 东方财富研报","url":"https://data.eastmoney.com/report/zw_industry.jshtml?infocode=AP202612231833047447"},{"id":"N106","date":"2026-12-22","company":"速腾聚创 RoboSense","companyId":"other","title":"发布全球首款 3D 安全激光雷达 Safety Airy，获 TÜV 莱茵三大功能安全认证并批量交付","summary":"Safety Airy 通过 TÜV 莱茵 EC 型式检验，满足 EN IEC 61496 Type 3、EN ISO 13849 PLd/Cat 3 与 EN 61508 SIL 2；输出 96 线全局安全点云、每秒 64.8 万点，30m@10% 测距，形成 270°×90° 三维预警区与保护区，将安全防护、建图导航与避障「三合一」，单颗替代「安全雷达+导航雷达」组合，适配无人叉车、AGV/AMR、轮式人形/复合机器人及智慧港口，将于 CES 2027 亮相。","category":"其他公司动态","chain":"中游器件","apps":["工业安全","机器人与AI"],"event":"认证合规","region":"中国","importance":3,"source":"新浪财经 / 合作媒体","url":"https://finance.sina.com.cn/stock/bxjj/2026-12-22/doc-inkeyxxw0938568.shtml"},{"id":"N107","date":"2026-12-23","company":"至顶科技 / Fierce Sensors","companyId":"other","title":"物理 AI 与机器人成 2026 传感器焦点，NevadaNano 甲烷连续监测获年度奖","summary":"Fierce Sensors 年度盘点（12 月 23 日编译）显示，人形机器人、先进传感与边缘计算成为读者最关注主题；NevadaNano MethaneTrack 自动化连续排放监测系统获 2026 最佳传感器奖工业与物联网类，凸显甲烷连续传感在排放监测中的价值；高通推出 Dragonwing IQ10 机器人参考设计整合摄像头、激光雷达与 IMU，英飞凌完成 6.5 亿美元收购 ams OSRAM 非光学传感器业务，Infleqtion、霍尼韦尔航空航天与 UCSB 探索集成光子学小型化量子传感。","category":"应用行业动态","chain":"产业生态","apps":["机器人与AI","工业安全","环境与空气","汽车电子"],"event":"技术突破","region":"全球","importance":2,"source":"至顶科技 / 网易","url":"https://dy.163.com/article/LERKPFQU05118UGF.html"},{"id":"N108","date":"2026-12-22","company":"实感智能","companyId":"other","title":"完成 3000 万元天使轮融资，自研 AI 芯片与空间物理 AI 视听觉感知","summary":"芯天下技术领投，资金用于第一代产品海内外销售拓展与研发迭代。公司成立于 2026 年，构建光学模组、自研 AI 芯片、算法矩阵、SDK 与云平台四层体系，把空间物理模型与人体运动公式嵌入感知算法，十大核心算法本地端侧运行、支持 20 个骨架点 30–60fps 实时输出与 360° 全向解算；C 端 3D 体感学娱/游戏产品计划 2027 年上市，同步布局 B 端具身智能感知模组。","category":"并购与投融资","chain":"中游器件","apps":["机器人与AI","消费电子"],"event":"投融资","region":"中国","importance":1,"source":"OFweek 传感器网","url":"https://mp.ofweek.com/sensor/a556714279687"},{"id":"N109","date":"2026-12-07","company":"住房和城乡建设部","companyId":"other","title":"城镇燃气经营安全重大隐患判定准则 GB 48763-2026 发布，2027-06-01 实施","summary":"住建部 12 月 7 日公布，由市场监管总局与国家标准委于 2026-11-30 发布的强制性国标 GB 48763-2026 将规范性文件《城镇燃气经营安全重大隐患判定标准》升级为强标，覆盖燃气经营许可与安全生产管理、燃气质量、燃气厂站、输配管道和调压设施、瓶装燃气、燃气用户安全检查六大类共 23 项判定条款，自 2027-06-01 实施；与 GB 15322.1/2-2026（2027-08-01 实施）共同构成燃气安全合规闭环。","category":"政策法规与标准","chain":"产业生态","apps":["工业安全","智能家居"],"event":"政策标准","region":"中国","importance":2,"source":"住房和城乡建设部 / 中国建设报","url":"https://www.mohurd.gov.cn/xinwen/gzdt/art/2026/art_7dea0ee20bde4149b2863335c1ed6a02.html"},{"id":"N110","date":"2026-12-11","company":"盛思锐 Sensirion / DFRobot","companyId":"sensirion","title":"Sensirion inside：DFRobot Gravity SFA40 甲醛检测模块发布，乙醇交叉敏感度 <0.3%","summary":"Sensirion 官宣 DFRobot 在其 Gravity SFA40 甲醛模块中采用 SFA40 电化学传感器：量程 0–1000ppb，0–200ppb 内典型精度 ±20ppb 或读数 ±20%，对乙醇交叉敏感度 <0.3%，内置 SHT4x 温湿度补偿，2Hz 下平均电流 80μA；32×22mm、Gravity 4-Pin 接口兼容 Arduino 与树莓派，提供 Arduino/Python 库，面向室内空气监测、智能家居、净化器与楼宇通风，已在 DFRobot 官方商城发售（售价 280 元）。","category":"重点公司动态","chain":"中游器件","apps":["环境与空气","智能家居","消费电子"],"event":"新品发布","region":"瑞士 / 中国","importance":2,"source":"Sensirion 官网新闻稿 / 中国电子报 AET","url":"https://www.sensirion.com/cn/company/news/press-releases-and-news/article/dfrobot-sfa40"},{"id":"N111","date":"2026-12-23","company":"市场数据","companyId":"other","title":"融中财经引述：2025 年全球 MEMS 超声换能器市场 8.7 亿美元，2034 年预计 25.4 亿美元","summary":"融中财经 12 月 23 日报道援引 Semiconductor Insight：全球 MEMS 超声换能器（PMUT/CMUT）市场 2025 年规模 8.7 亿美元，预计 2034 年达 25.4 亿美元、CAGR 11.2%；Future Market Insights 预计全球 Ultrasound-on-Chip Licensing 市场由 2026 年 5000 万美元增至 2036 年 2.005 亿美元、CAGR 14.9%。数据对应芯片级超声在高端医疗、可穿戴与脑机接口方向的底层扩张，与荷声科技同日融资形成印证。","category":"其他公司动态","chain":"产业生态","apps":["医疗健康","消费电子","半导体制造"],"event":"市场数据","region":"全球","importance":2,"source":"融中财经 / Future Market Insights、Semiconductor Insight","url":"https://www.thecapital.com.cn/news/detail/126344"},{"id":"N112","date":"2026-12-22","company":"松柏传感 Sangbay","companyId":"sangbay","title":"三款气体传感器新品齐发：H4 铅氧、SMH₂ 微型氢与 NDIR SF₆","summary":"感算商城 12 月 22 日集中上线松柏传感三款新品：H4O2 铅氧传感器在 S4OXV 铅氧与 S4LFO2 无铅氧基础上，围绕响应速率、批量一致性、全量程线性精度、长期抗漂移、宽温适配与承压抗干扰六大维度升级，面向高低温极端工况及工业、医疗氧浓度监测；SMH₂ 微型电化学氢传感器面向燃料电池汽车、加氢站、工业制氢与氢冷发电的便携检测仪及智能穿戴，解决传统体积偏大与低功耗集成受限；NDIR SF₆ 传感器带温度补偿，面向电力开关设备与电子行业六氟化硫主动防控（SF₆ 密度约空气 5 倍，泄漏后易沉积低洼处排挤氧气）。","category":"重点公司动态","chain":"中游器件","apps":["工业安全","储能与电池","医疗健康","半导体制造"],"event":"新品发布","region":"中国","importance":3,"source":"感算商城（松柏传感新品）","url":"https://www.gansuan.com/newgood.html?pageNum=5"},{"id":"N113","date":"2026-12-24","company":"四方光电 Cubic","companyId":"cubic","title":"披露调研记录：自研红外气体传感器批量进入国内主要半导体设备厂商供应链，完成 MFC 压电致动器样品开发","summary":"四方光电(688665.SH)12 月 24 日披露 2026 年 11 月投资者关系活动记录表：半导体业务面向制造工艺与洁净厂务构建红外气体传感器、微量氧分析仪、激光微水传感器与在线尘埃粒子计数器矩阵；红外传感器可对腔室清洗排气中 SiF₄、WF₆ 等副产物在线监测，为清洗终点判定提供依据，已进入国内主要半导体设备厂商供应链实现批量交付，其余品类存在同渠道交叉拓展机会。依托陶瓷薄膜化与叠层共烧技术，公司完成堆叠压电陶瓷致动器样品开发，正就 MFC 产线规划与量产节奏开展前期论证（短期不贡献业绩）；同时已前瞻布局国七排放测试产品，AM4215 系列取得 UL 60335-2-40 / UL 60335-2-89 双认证。","category":"重点公司动态","chain":"中游器件","apps":["半导体制造","工业安全","汽车电子"],"event":"合作定点","region":"中国","importance":3,"source":"四方光电投资者关系活动记录表（东方财富公告）","url":"https://data.eastmoney.com/notices/detail/688665/AN202612241833093212.html"},{"id":"N114","date":"2026-12-22","company":"四方光电 Cubic","companyId":"cubic","title":"两款在线粒子计数器 OPC-6510UL / OPC-6303UL 获美加双 UL 认证，切入 AI 数据中心洁净监测","summary":"四方光电 12 月 22 日公布，OPC-6510UL 与 OPC-6303UL 两款在线粒子计数器同步取得美国与加拿大 UL 认证（UL 文件号 E546610、CCN PICO，美加两套准入体系不可互替），面向 AI 服务器系统及网络设备提出的 ISO 14644-1 Class 8 洁净度要求；两款机型基于光散射原理，内置超声波流量计与一体化涡轮风机实现恒流采样，采用长寿命激光光源与抗污染光路设计（5 年寿命），预留温湿度、露点传感器接口与 UI 显示。全球数据中心版图中美国占比 47%，超大规模数据中心前 20 大市场占 15 席。","category":"重点公司动态","chain":"下游系统","apps":["半导体制造","工业安全","环境与空气"],"event":"认证合规","region":"中国 / 北美","importance":2,"source":"四方光电官网 / 电子工程专辑","url":"https://www.eepw.com.cn/zhuanlan/202612/413114.html"},{"id":"N115","date":"2026-12-24","company":"浙江锐鹰传感 Reagle","companyId":"other","title":"科创板 IPO 获受理，拟募资 26.05 亿元投向编码器与具身智能传感器","summary":"上交所 12 月 24 日受理浙江锐鹰传感技术股份有限公司科创板 IPO，保荐机构国信证券，拟募资约 26.05 亿元，投向伺服反馈智能编码器研发及产业化（7.89 亿元）、具身智能传感器（2.30 亿元）、高端装备精密测量传感器（4.08 亿元）、智能仓储物流全场景方案（3.57 亿元）等 7 个项目。公司同时掌握光学、感应、磁电、应变四大传感技术，产品覆盖编码器、栅尺、力矩与检测传感器；据 QY Research，2025 年全球编码器市场排名第 13、中国第 3，为份额最高的国产专业品牌。2023–2025 年营收 1.61/1.86/2.63 亿元、归母净利 5546.74/5285.80/8604.20 万元；2026 上半年营收 1.99 亿元、归母净利 5866.77 万元，期末应收账款 1.34 亿元（占流动资产 35.03%）。","category":"并购与投融资","chain":"中游器件","apps":["机器人与AI","工业安全","半导体制造"],"event":"投融资","region":"中国","importance":3,"source":"经济观察网 / 上海证券交易所","url":"https://www.eeo.com.cn/2026/1224/1139043.shtml"},{"id":"N116","date":"2026-12-24","company":"国盛量子","companyId":"other","title":"完成近亿元 A 轮融资，金刚石 NV 色心常温固态量子传感切入电力与芯片检测","summary":"投资界 12 月 24 日消息，安徽省国盛量子科技完成近亿元 A 轮融资，由深创投、国创粤港澳基金、川创投、华工科技、清科控股等联合实施；资金重点投向固态量子传感技术迭代、产品矩阵扩容与产能建设。公司聚焦金刚石 NV 色心常温固态量子自旋体系，研制出国内首台可商用量子金刚石磁力仪，并面向能源电力、轨道交通、芯片半导体等场景推出量子电流测量装置、量子无损探伤仪、金刚石量子显微镜与金刚石量子扫描探针。公告未披露估值、销售金额与客户名单。","category":"并购与投融资","chain":"中游器件","apps":["工业安全","半导体制造","通用产业"],"event":"投融资","region":"中国","importance":2,"source":"投资界 / 新浪财经","url":"https://finance.sina.cn/2026-12-24/detail-inkfezqp7050019.d.html"},{"id":"N117","date":"2026-12-24","company":"蓝点触控 / 赛迪顾问","companyId":"other","title":"2026 年六维力传感器出货首破万套、国产份额 92.8%，蓝点触控占 80.3% 并半年融资超 10 亿元","summary":"封面新闻 12 月 24 日专访蓝点触控创始人刘吴月，援引赛迪报告：2026 年国内六维力传感器全年出货量首次突破万套，国产厂商合计拿下 92.8% 份额，蓝点触控以 80.3% 市占率居首，国产主导格局确立。公司半年累计融资超 10 亿元，股东包括宁德时代、上汽、广汽、智元、银河通用等产业与整机资本，并与智元成立合资公司专攻工业具身力觉数据采集与模型训练。刘吴月表示力觉感知正从「选配」变为「刚性标配」，下半年具身智能融资降温属从「讲故事」回到「交答卷」的阶段调整，力觉硬件—力控算法—场景数据闭环是核心壁垒。","category":"应用行业动态","chain":"产业生态","apps":["机器人与AI","工业安全","汽车电子"],"event":"市场数据","region":"中国","importance":3,"source":"封面新闻 / 新浪财经","url":"https://finance.sina.com.cn/roll/2026-12-24/doc-inkffsms1187351.shtml"},{"id":"N118","date":"2026-12-24","company":"瑞萨电子 Renesas / Atom","companyId":"other","title":"签署谅解备忘录联合开发人形机器人 AI、电机控制与传感器信号处理芯片","summary":"路透社 12 月 24 日报道，日本瑞萨电子与人形机器人初创公司 Atom 签署谅解备忘录，结合 Atom 的人形机器人与物理 AI 技术及瑞萨半导体能力，联合开发提升机器人性能、能效与可靠性的芯片，探讨覆盖 AI 推理机体控制、电机控制、传感器信号处理、通信与电源管理；Atom 提供技术需求与测试反馈，瑞萨探索在其半导体制造设施部署 Atom 人形机器人用于物料搬运与设备检查。双方尚未确定量产与发货时间。","category":"其他公司动态","chain":"上游","apps":["机器人与AI","半导体制造"],"event":"展会合作","region":"日本","importance":2,"source":"中新经纬 / 腾讯新闻","url":"https://news.qq.com/rain/a/20261224A0HGI300"},{"id":"N119","date":"2026-12-24","company":"拓普集团 / 真觉万象 Physen AI","companyId":"other","title":"战略合作联合研发单维与六维微型 MEMS 力传感器及绳驱整臂模组","summary":"拓普集团(601689)与深圳真觉万象(Physen AI)签署战略合作框架协议，围绕机器人整臂模组（含绳驱灵巧手与绳驱臂）联合研发与生产、微型 MEMS 力传感器联合研发、数据采集设备委托生产、工业数据采集及海外供应链协同开展合作。双方将联合研发可用于单维力及六维力测量的微型 MEMS 力传感器，拓普以汽车级质量体系与全球制造基地承接量产落地，真觉万象相关数采设备已向 Figure 供货并搭建北美本地化服务网络。协议为非排他框架，股权投融资安排以正式投资协议为准。","category":"其他公司动态","chain":"中游器件","apps":["机器人与AI","汽车电子"],"event":"展会合作","region":"中国","importance":2,"source":"同花顺 / 中关村在线","url":"https://m.10jqka.com.cn/20261224/c683223443.shtml"},{"id":"N120","date":"2026-12-24","company":"杭州时空张量 UniTensor","companyId":"other","title":"发布 7D 空间张量传感器「天眼·Tensopt」机器人版，3072 万点/秒","summary":"杭州时空张量机器人科技(UniTensor)由中科摇橹船与中国工程物理研究院联合创立，12 月 24 日报道其推出 7D 空间张量传感器「天眼·Tensopt」机器人版：依托自研光切片光路、纳秒级脉冲激光、皮秒级时序同步与单光子门控成像，在光子抵达感光芯片前完成空间计算，通过一套光路、单枚传感器与统一物理信号原生融合 X/Y/Z 坐标、RGB 与高精度时间戳共七维信息；输出 3072 万点/秒（约主流方案 3 倍）、全分辨率 25Hz、近距精度 ±3mm、0.15–30m 量程与 100KLux 抗强光，可对透明、高反光物体无空洞重建，面向工业识别、精密抓取、柔性装配及具身智能。","category":"其他公司动态","chain":"中游器件","apps":["机器人与AI","汽车电子"],"event":"新品发布","region":"中国","importance":2,"source":"新浪财经 / 金昌日报","url":"https://finance.sina.com.cn/tjhz/2026-12-24/doc-inkffsnf6971171.shtml"},{"id":"N121","date":"2026-12-23","company":"星宸科技 SigmaStar","companyId":"other","title":"Comake 大会发布四款端侧 AI 芯片，车规 SPAD SS901 PDE>35% 支持 128–512 线激光雷达","summary":"12 月 23 日深圳 2026 Comake 开发者大会上，星宸科技发布四款端边侧 AI 芯片：SSC3108 采用 12nm 低电压设计，4K@24 H.264 含 DDR 录像功耗约 451mW（较前代 -31%）；SSC3010 在 7.2×9mm 封装内集成 128GB 闪存与 512MB 内存，3M@30 录像功耗较前代 -31.8%；SAC8905 具备 32 TOPS 算力、支持 8 路传感器输入并满足 ASIL-B 与 AEC-Q100 Grade 2；SCM8006 为 20 TOPS、支持 40 路高清解码。车规 SS901 系列 SPAD 芯片 PDE 超 35%，单颗支持 128–512 线激光雷达方案，已落地图达通 Robin 系列与卓驭 JIMU 2.0，预计 2027 年车规产品达百万级出货量。","category":"其他公司动态","chain":"上游","apps":["汽车电子","机器人与AI","消费电子"],"event":"新品发布","region":"中国","importance":2,"source":"深圳新闻网","url":"https://www.sznews.com/news/content/mb/2026-12/24/content_32240693.htm"},{"id":"N122","date":"2026-12-24","company":"广东省工信厅 / 增城区人民政府","companyId":"other","title":"智能传感器创新创业大赛发布 31 项场景需求与 14 个「揭榜挂帅」项目，订单总额超 2 亿元","summary":"12 月 24 日，广东省制造业赋能·智能传感器（广州增城）创新创业大赛决赛暨颁奖举行，现场发布《广东省智能传感器应用场景需求清单（第一批）》与「揭榜挂帅」项目清单，推出 31 项产业合作需求、14 个揭榜挂帅项目，订单总额超 2 亿元，覆盖智能制造、汽车电子、智慧医疗、消费电子、新能源与智慧城市。增城依托增芯科技 12 英寸 MEMS 智能传感器量产晶圆线及工信部电子五所等平台，2026 年上半年全区半导体与集成电路产业产值同比增长 37%；12 月 25 日接续举办产业供需对接专场。","category":"应用行业动态","chain":"产业生态","apps":["通用产业","半导体制造","汽车电子","医疗健康"],"event":"展会合作","region":"中国","importance":2,"source":"增城区融媒体中心 / 腾讯新闻","url":"https://news.qq.com/rain/a/20261224A0HXIX00"},{"id":"N123","date":"2026-12-20","company":"纽约市楼宇局 DOB","companyId":"other","title":"天然气报警器强制安装法 2027-01-01 生效，须符合 UL 1484/UL 2075 与 NFPA 715-2023","summary":"纽约市 2016 年第 157 号地方法经 2025 年第 102 号地方法修订，住宅天然气报警器强制安装期限定为 2027-01-01；DOB 已确认市场符合标准的厂商不少于 4 家，不再自动顺延至 2029 年。所有接入燃气管线的住宅单位（含多户住宅与一、二家庭住宅）须安装符合 NFPA 715-2023 并取得 UL 1484 或 UL 2075 认证的报警器，电池、插电或硬接线均可，安装位置水平距燃气设备 3–10 英尺；业主承担提供、更换与留存安装维护记录的责任。12 月 23 日 DOB 联合社区组织在曼哈顿华埠举办合规讲座。","category":"政策法规与标准","chain":"下游系统","apps":["智能家居","工业安全"],"event":"政策标准","region":"北美","importance":3,"source":"纽约市楼宇局 / 星岛日报","url":"https://www.singtaousa.com/2026/12/20/news/usa/natural-gas-detector-law-effect"},{"id":"N124","date":"2026-12-23","company":"北京智芯传感 / 上海微澜芯","companyId":"other","title":"MEMS 气体传感器平面电极布图与温度传感器电路版图获国知局专有权公告","summary":"国家知识产权局集成电路布图设计专有权公告显示，北京智芯传感科技「MEMS 气体传感器平面电极布图」（登记号 BS.265645832，公告号 100871，申请日 2026-07-01）与上海微澜芯科技「PIS2503 温度传感器电路版图」（BS.265575338，公告号 100806）均于 2026-12-23 公告，标志国内 MEMS 气体传感与模拟温度传感芯片核心版图设计获官方权属确认；同期上海翼捷「MEMS 微热板阵列式气体传感器」布图设计亦获公告，反映上游传感芯片知识产权确权密集落地。","category":"上游与供应链","chain":"上游","apps":["工业安全","半导体制造"],"event":"技术突破","region":"中国","importance":1,"source":"新浪财经 / 国家知识产权局公告","url":"https://finance.sina.cn/2026-12-24/detail-inkfevhk7508506.d.html"},{"id":"N125","date":"2026-12-23","company":"希荻微 Halo Micro","companyId":"other","title":"推出力感应固态触控板模组 HLZT2026ZTL650，集成 4 颗电感式力传感器","summary":"希荻微(688173)推出面向高端笔记本、游戏本与一体机 PC 的力感应固态触控板模组 HLZT2026ZTL650，整体厚度 4.6mm，集成电容触控、四通道力度感应与线性马达触觉反馈；内置 4 颗 CDS6119 电感式力传感器分布于四角实现全域力度检测，ZTL650 触控主控支持最多 5 指触控与 120Hz（最高 140Hz）报点率，CDS8711 力度前端完成 4 通道信号调理，以力度感应替代传统机械按键结构，为压力分级交互与消费电子力觉感知提供集成方案。","category":"其他公司动态","chain":"中游器件","apps":["消费电子","机器人与AI"],"event":"新品发布","region":"中国","importance":1,"source":"电子发烧友","url":"https://solution.eccn.com/solution_2026122315565758.htm"},{"id":"N126","date":"2026-12-24","company":"虎一科技 Typhur / Traeger","companyId":"other","title":"签署最终协议收购无线温度探针品类开创者 MEATER","summary":"美国东部时间 12 月 24 日，纽交所上市的木颗粒烤炉企业 Traeger, Inc.(NYSE: COOK)公告，旗下若干子公司已签署最终协议，将智能无线肉类温度计业务 MEATER 出售给虎一科技 Typhur，预计 2026 年 12 月底前交割，交易金额与条款未披露。MEATER 于 2015 年以 Kickstarter 众筹开创无线温度探针品类，2021 年被 Traeger 以约 1 亿美元收购母公司 Apption Labs；Typhur 2024 年商业化首年营收 2000 万美元、2025 年 6000 万美元、2026 年预计超 1 亿美元，无线探针单品贡献四成以上营收，双方将结合精密传感、AI 与智能烹饪技术。","category":"并购与投融资","chain":"中游器件","apps":["消费电子","智能家居"],"event":"并购","region":"中国 / 北美","importance":2,"source":"出海网 / Traeger 公告","url":"https://www.egsea.com/news/detail/2377296.html"},{"id":"N127","date":"2026-12-21","company":"新迅达 / 北京英孚瑞半导体","companyId":"other","title":"1.09 亿元增资+受让老股控股英孚瑞半导体，切入光芯片与红外光电传感","summary":"12 月 21 日晚间，新迅达(300518)发布对外投资收购公告，拟以增资 + 受让老股组合方式取得北京英孚瑞半导体科技有限公司控制权：按投前估值 1.5 亿元现金出资 6500 万元增资取得 30.2326% 股权，再以合计 4358.5736 万元向多名原股东收购 22.6818% 股权（协商估值 1.4 亿元），全部完成后合计持股 52.9144% 实现控股并纳入合并报表；资金来源为自有或自筹资金（以自筹为主）。交易落地后将完善公司光芯片产业布局，并切入红外光电传感赛道。","category":"并购与投融资","chain":"上游","apps":["半导体制造","工业安全"],"event":"并购","region":"中国","importance":2,"source":"OFweek传感器网 / 新迅达公告","url":"https://sensor.ofweek.com/2026-12/ART-81013-8120-30718144.html"},{"id":"N128","date":"2026-12-23","company":"DIC / Enact Intelligence","companyId":"other","title":"日本 DIC 战略投资瑞士 Enact Intelligence，以电机内力感知布局物理 AI","summary":"12 月 23 日，日本 DIC 株式会社(4631.T)公告，旗下投资子公司 DIC D2S Ventures AG 已对瑞士 Enact Intelligence AG 进行战略投资。Enact 通过在机器人电机内部直接感知接触力（而非依赖指尖独立力传感器）并结合力触觉学习模型，实现精密装配、插接与柔性物体操作；DIC 将以「venture client」模式在自有工厂开展示范验证，探索材料与传感技术在物理 AI 价值链中的应用。本次投资金额、持股比例与估值均未披露，示范结果尚待公布。","category":"并购与投融资","chain":"中游器件","apps":["机器人与AI","工业安全"],"event":"投融资","region":"日本 / 瑞士","importance":2,"source":"Business Wire / Yahoo Finance","url":"https://finance.yahoo.com/technology/ai/articles/dic-makes-strategic-investment-swiss-070000694.html"},{"id":"N129","date":"2026-12-22","company":"集微咨询 JW Insights","companyId":"other","title":"《2026中国传感器行业上市公司研究报告》：21 家样本前三季营收 1171.02 亿元，2030 中国市场有望破万亿","summary":"12 月 22 日，集微咨询发布《2026中国传感器行业上市公司研究报告》：2026 年前三季度 21 家已披露财报的样本上市公司合计营收 1171.02 亿元、归母净利润 93.80 亿元、研发投入 99.02 亿元（占营收 8.45%）；高德红外、睿创微纳营收分别增长 91.52%、82.22%，净利增速均超 200%，禾赛-W、速腾聚创营收分别增长 28.74%、42.19%，部分消费类企业受下游需求疲软与存储芯片涨价阶段性承压。2025 年全球半导体传感器市场约 2600 亿美元，预计 2030 年增至 3991 亿美元（CAGR 8.5%）；中国 2025 年 4700 亿元，赛迪顾问预计「十五五」年增速约 15%、2030 年有望突破 1 万亿元。报告同时提示存储涨价推高成本、高端传感器芯片国产化率不足 10% 等风险。","category":"应用行业动态","chain":"产业生态","apps":["通用产业","汽车电子","机器人与AI","半导体制造"],"event":"市场数据","region":"中国","importance":3,"source":"爱集微 / 集微咨询","url":"https://jiweipreview.laoyaoba.com/n/1159391"},{"id":"N130","date":"2026-12-22","company":"四方光电 Cubic","companyId":"cubic","title":"入选「未来 20·2026 A 股上市公司成长力年度企业」","summary":"12 月 22 日第三届「未来20·A股上市公司成长力年会」在上海举行，四方光电(688665.SH)凭借成长表现与未来发展潜力入选「未来20·2026 A股上市公司成长力年度企业」。该评选由第一财经、安永中国、矽亚资产管理联合发起，聚焦中小市值「高含科量、高成长性、治理规范」企业。公司产品从传感器、控制器、执行器拓展至一体化整体解决方案，覆盖暖通空调、汽车电子、工业安全、科学仪器、智慧计量、燃烧系统与医疗健康等领域。","category":"重点公司动态","chain":"中游器件","apps":["工业安全","汽车电子","环境与空气","医疗健康"],"event":"展会合作","region":"中国","importance":1,"source":"OFweek传感器网","url":"https://sensor.ofweek.com/2026-12/ART-81001-8120-30718294.html"},{"id":"N131","date":"2026-12-24","company":"168报告网 / 储能消防产业链","companyId":"other","title":"全球储能灭火系统市场 2026 年 10.03 亿美元，2033 年预计 14.50 亿美元，气体探测成早期预警核心","summary":"12 月 24 日发布的《全球及中国储能灭火系统行业头部企业市场占有率及排名调研报告（2026年）》测算：全球储能灭火系统市场 2026 年为 10.03 亿美元、2027 年预计 10.55 亿美元、2033 年将增至 14.50 亿美元（2027–2033 CAGR 5.4%）；截至 2026 年 6 月底中国新型储能装机达 1.53 亿千瓦、同比 +61%，2026 年 4 月起实施的 GB/T 51048-2025《电化学储能电站设计标准》推动消防配置规范化。国安达 2025 年储能业务收入约 1.52 亿元（+14.61%）、销量 7969 台/套（+137.10%）。消防配置正从传统火灾报警与灭火向热失控预警、气体探测、火灾抑制、排烟泄爆与联动控制综合系统延伸，Honeywell 方案可监测电池排气 VOC、CO 与 H₂ 并对接消防与楼宇管理系统。","category":"应用行业动态","chain":"下游系统","apps":["储能与电池","工业安全"],"event":"市场数据","region":"全球","importance":2,"source":"168报告网 / 百家号","url":"https://baijiahao.baidu.com/s?id=1885428458271378456&wfr=spider&for=pc"},{"id":"N132","date":"2026-12-21","company":"普晟传感 Prosense","companyId":"other","title":"吉隆坡 DC 安全峰会展示 AI 数据中心储能分级气体监测，参与 UL 2034/2075/2201/2285 技术委员会","summary":"12 月 21 日报道，普晟传感在吉隆坡 DC 安全峰会介绍面向 AI 数据中心与储能系统的分级气体监测方案：支持 500 ppm 低浓度 H₂ 预警及 4000 ppm（10% LEL）、10000 ppm（25% LEL）多级监测，以及 10、20、120 ppm 多级 CO 探测；针对储能舱硅氧烷、VOCs 污染与运输/投运前高温工况优化抗污染与耐高温性能，并通过核心材料与工艺降低长期漂移。公司参与 UL 2034、UL 2075、UL 2201 与 UL 2285 技术委员会工作，强调以 NFPA 855 与 UL 9540A 试验数据支撑项目采购、验收与维护要求；具体型号量程与认证适用范围以产品技术文件和测试报告为准。","category":"应用行业动态","chain":"下游系统","apps":["储能与电池","工业安全","半导体制造"],"event":"展会合作","region":"中国 / 全球","importance":2,"source":"普晟传感 / 百家号","url":"https://baijiahao.baidu.com/s?id=1885150949199322378&wfr=spider&for=pc"},{"id":"N133","date":"2026-12-18","company":"工业和信息化部等九部门","companyId":"other","title":"发布《国家人形机器人产业标准体系建设指南（2026版）》，2028 年前完成至少 100 项关键标准","summary":"12 月 18 日，工信部、中央网信办、国家发展改革委、市场监管总局等九部门对外发布《国家人形机器人产业标准体系建设指南（2026版）》（工信部联科〔2026〕285号，2026 年 12 月 10 日印发）：提出到 2028 年建成系统科学、协调配套的人形机器人产业标准体系，完成至少 100 项关键标准制定，开展标准宣贯和实施推广的企事业单位超过 200 家。体系包含基础共性、类脑与智算、肢体与部组件（含 CC 感知模组）、整机与系统、应用、安全伦理六部分，将规范传感器等感知部组件的技术要求、测试评估与可靠性，为具身智能感知器件规模化导入建立统一标尺。","category":"政策法规与标准","chain":"产业生态","apps":["机器人与AI","工业安全","消费电子"],"event":"政策标准","region":"中国","importance":3,"source":"中国政府网 / 新华社","url":"https://www.gov.cn/lianbo/202612/content_7089311.htm"},{"id":"N134","date":"2026-12-16","company":"奥迪威 Audiowell / 奥感微","companyId":"other","title":"532 万元增资奥感微持股升至 51%，北交所上市公司加码触觉传感器","summary":"12 月 16 日，北交所上市公司奥迪威(920491)发布对外投资公告，拟以自有资金 532 万元向奥感微（广州）科技有限公司增资，其中 20.04 万元计入注册资本、511.96 万元计入资本公积，原股东赛感科技（深圳）有限公司自愿放弃同比例增资权利。增资完成后奥迪威持股比例由 45% 提升至 51%，实现控股并将奥感微纳入合并报表，进一步强化触觉传感器与超声波感知领域的协同布局。","category":"并购与投融资","chain":"中游器件","apps":["机器人与AI","消费电子","汽车电子"],"event":"并购","region":"中国","importance":1,"source":"OFweek传感器网 / 奥迪威公告","url":"https://sensor.ofweek.com/2026-12/ART-81013-8120-30717545.html"},{"id":"N135","date":"2026-12-01","company":"美思先端 MST","companyId":"other","title":"R32 空气源热泵普及推动 A2L 冷媒泄漏监测成准入门槛，NDIR 方案覆盖 GB/T 4706.32 与 UL 60335-2-40","summary":"12 月 1 日，美思先端发文指出 R32 正成为空气源热泵「标配」，A2L 冷媒泄漏监测由产品卖点转为整机安全合规准入门槛。公司 NDIR 冷媒传感器 MGD11、MGS-11-X 支持 GB/T 4706.32 与 UL 60335-2-40 双认证，主打高选择性与低误报，助力热泵厂商完成中、北美低 GWP 制冷剂整机安全合规；此前其 A2L 冷媒泄漏检测传感器曾获 TÜV 莱茵大中华区颁发的 IEC/UL 认证资格证书（2025-02）。","category":"应用行业动态","chain":"中游器件","apps":["智能家居","环境与空气","工业安全"],"event":"认证合规","region":"中国","importance":2,"source":"美思先端官网","url":"https://www.memsf.cn/chanpinredian/r32-air-source-heat-pump-refrigerant-leak-monitoring-entry-threshold"}],"markets":[{"name":"全球传感器市场","value":"$2,616 亿","growth":"+9.7%","year":"2026E","note":"增量由「多装器件」转向「信号解释与系统集成」","source":"行业观察 / Straits Research","series":[{"label":"2025","value":2385},{"label":"2026E","value":2616},{"label":"2030E","value":3900}]},{"name":"全球气体传感器市场","value":"$18.6 亿","growth":"CAGR 9.96%","year":"2026E → 2031","note":"2025 为 $16.7 亿，2031 预计 $29.9 亿","source":"Mordor Intelligence","series":[{"label":"2025","value":16.7},{"label":"2026E","value":18.6},{"label":"2031E","value":29.9}]},{"name":"汽车气体传感器","value":"$27.2 亿","growth":"CAGR 9.5%","year":"2026E → 2030","note":"2025 为 $24.8 亿，EV 电池氢气/热失控与座舱空气为主驱动","source":"The Business Research Company","series":[{"label":"2025","value":24.8},{"label":"2026E","value":27.2},{"label":"2030E","value":39.2}]},{"name":"全球 MEMS 传感器","value":"$286.4 亿","growth":"+9.4%","year":"2026E","note":"中国约 $98.2 亿、占全球 34.3%；8 英寸仍为主导","source":"IIM 信息","series":[{"label":"2025","value":261.7},{"label":"2026E","value":286.4}]},{"name":"便携式气体检测仪","value":"$28.5 亿","growth":"CAGR 12.8%","year":"2025 → 2034","note":"无线遥测、多气体扩散与自动 docking 校准为主要趋势","source":"TrendX Insights","series":[{"label":"2025","value":28.5},{"label":"2034E","value":84.4}]},{"name":"NOx 传感器（欧七/国七驱动）","value":"¥155 亿","growth":"+109%","year":"法规升级后","note":"欧六/国六口径约 ¥74 亿；汽油车新增装配打开乘用车增量","source":"兴业证券测算","series":[{"label":"国六/欧六","value":74},{"label":"国七/欧七","value":155}]},{"name":"全球气体探测器传感器（整机口径）","value":"$19.02 亿","growth":"CAGR 7.1% (2027–2033)","year":"2026E → 2033E","note":"2027 预计 $20.46 亿、2033 预计 $30.94 亿；2025 产量约 1800 万台，均价约 $100/台","source":"168报告网（2026）","series":[{"label":"2026E","value":19.02},{"label":"2027E","value":20.46},{"label":"2033E","value":30.94}]},{"name":"全球 MEMS 超声换能器（PMUT/CMUT）","value":"$8.7 亿","growth":"CAGR 11.2% (2025→2034)","year":"2025 → 2034E","note":"Ultrasound-on-Chip Licensing：2026 年 $0.5 亿→2036 年 $2.005 亿（CAGR 14.9%）","source":"Semiconductor Insight / Future Market Insights（融中财经，2026-12-23）","series":[{"label":"2025","value":8.7},{"label":"2034E","value":25.4}]},{"name":"中国六维力传感器","value":"出货首破 1 万套","growth":"国产份额 92.8%","year":"2026","note":"蓝点触控市占 80.3%、半年融资超 10 亿元；力觉从「选配」转为「刚性标配」","source":"赛迪顾问 / 封面新闻（2026-12-24）","series":[{"label":"国产合计","value":92.8},{"label":"蓝点触控","value":80.3}]},{"name":"全球储能灭火系统","value":"$10.03 亿","growth":"CAGR 5.4% (2027–2033)","year":"2026 → 2033E","note":"2027 预计 $10.55 亿、2033 预计 $14.50 亿；中国新型储能装机 1.53 亿千瓦（2026-06），气体探测成热失控预警核心","source":"168报告网（2026-12-24）","series":[{"label":"2026","value":10.03},{"label":"2027E","value":10.55},{"label":"2033E","value":14.5}]},{"name":"中国传感器上市公司（21 家样本）","value":"¥1171.02 亿","growth":"研发投入占 8.45%","year":"2026 前三季度","note":"归母净利合计 93.80 亿元、研发投入 99.02 亿元；高德红外/睿创微纳净利增速均超 200%，消费类阶段性承压","source":"集微咨询（2026-12-22）","series":[{"label":"营收","value":1171.02},{"label":"归母净利","value":93.8},{"label":"研发投入","value":99.02}]}],"insights":[{"id":"I1","tag":"无铅化与 RoHS","title":"无铅氧传感器进入集中换代窗口","body":"Alphasense O2-A2-GLF（2026-01）、Teledyne DDS OXLFF、Figaro KE-LF、松柏 S4LFO2、盛密 4O2-LF 等密集上市，核心驱动是 2027 年 RoHS 铅豁免到期。竞争焦点从「能否无铅」转向启动时间、T90、抗压力变化与 5 年+寿命。","related":["N033","N032","N028","N040","N041"],"filter":"无铅","detail":"2027 年欧盟 RoHS 铅豁免到期是硬性时间窗，迫使原电池氧传感器与相关催化/电化学体系换代。Alphasense 率先推出无铅 O2-A2-GLF、Teledyne DDS 跟进 OXLFF（<2min 启动、T90<2s、5 年+寿命），FIGARO KE-LF、松柏与盛密亦同步布局。对整机厂而言，换型不只是料号替换，还涉及启动特性、压力波动鲁棒性、标定曲线与整机重新认证；对国产厂商则是切入全球医疗、工业安全供应链的窗口期。","links":[{"label":"发布全球首款无铅原电池氧传感器 O2-A2-GLF","source":"Alphasense 官网","url":"https://www.alphasense.com/blog/2026/01/glf"},{"label":"OXLFF 无铅氧、MceL 超小型与 PPB 空气质量系列构成新品","source":"Teledyne DD-Scientific 官网","url":"https://www.ddscientific.com/"},{"label":"主推 FCM2630 A2L/A3 新冷媒、TGS2616 氢气、M","source":"Figaro 官网 / 电子工程网","url":"https://www.figaro.co.jp/cn/"}]},{"id":"I2","tag":"安全法规强驱动","title":"电池热失控与欧七构成 2026–2028 最确定的增量","body":"GB 38031-2025、GB/T 46261-2025、GB 47497-2026 与欧七形成中外共振：气体信号比温度提前 25–55 秒，Pack 级多参数（CO/H2/电解液蒸气/烟雾/压力）成为刚需；四方光电 1.16 亿车规定点、Sensirion STC42A 均指向该赛道。","related":["N002","N076","N025","N019","N054","N052"],"filter":"热失控","detail":"GB 38031-2025、GB/T 46261-2025、GB 47497-2026 与欧盟欧七（2026-11-29 对新车型生效）形成中外合规共振。热失控早期气体信号通常比温度提前数十秒，使 Pack 级多参数监测（CO、H₂、VOC/电解液蒸气、烟雾、压力）从选配转为刚需。四方光电约 1.16 亿元车企定点与 ATRS-1000（NDIR+MOX、CO₂ T90<25s、CAN、IP65）、Sensirion STC42A 车规热导氢气传感器，印证了「气体早预警 + 车规可靠性」的双重门槛。","links":[{"label":"ATRS-1000 电池热失控复合传感器参数公开：NDIR+MOX，","source":"仪器信息网","url":"https://www.instrument.com.cn/netshow/sh100527/c471661.htm"},{"label":"STC42A 车规级热导氢气传感器全球上市，面向电池热失控早期预警","source":"Sensirion 官网","url":"http://sensirion.com/cn/company/news/press-releases-and-news/article/stc42a"},{"label":"储能安全新国标落地，推出 Pack 级→簇级→舱级多参数监测闭环","source":"四方光电官网","url":"https://www.gassensor.com.cn/ProductNews/info_itemid_4359.html"}]},{"id":"I3","tag":"技术路线替代","title":"NDIR 正在从高端工业下沉至家电与便携仪表","body":"炜盛 MH-Z1341B 将 NDIR 功耗压至 0.165mW、寿命 10 年+，霍尼韦尔推 4 系列 NDIR 烃类、松柏推 4N-CO2LC、敏芯/诺米森推抗中毒 NDIR 丙烷。抗中毒、免氧气依赖与低维护正在替代部分催化燃烧与半导体方案。","related":["N013","N005","N019","N030","N040"],"filter":"NDIR","detail":"NDIR 过去因功耗、体积与成本主要停留在高端工业与 CEMS，如今随着低功耗 MEMS 光源/探测器与国产化供应链成熟加速下沉。炜盛 MH-Z1341B 将功耗压至 0.165mW、寿命 10 年+，松柏 4N-CO2LC 强调全国产化，四方光电把 NDIR 与 MOX 复合进热失控与冷媒模组。相比催化燃烧，NDIR 抗硅硫中毒、不依赖氧气且免频繁标定；在 A2L 冷媒、丙烷家电与电池安全等场景正形成对传统方案的替代。","links":[{"label":"MH-Z1341B 超低功耗 NDIR 丙烷/甲烷传感器上市","source":"炜盛科技 / 网易行业稿","url":"https://m.163.com/dy/article/KUECQU7A051192IM.html"},{"label":"4N-CO2LC 红外 CO2 传感器上市，主打全国产化替代","source":"松柏传感官网","url":"https://www.sangbay.cn/"},{"label":"储能安全新国标落地，推出 Pack 级→簇级→舱级多参数监测闭环","source":"四方光电官网","url":"https://www.gassensor.com.cn/ProductNews/info_itemid_4359.html"}]},{"id":"I4","tag":"产业格局重塑","title":"并购从补产品线转向「买场景」与「买系统入口」","body":"Teledyne 收购 DDS、ST 收购 NXP MEMS、英飞凌整合 ams OSRAM、Cognex 收购 RealSense、Nordson 收购 Contrinex、豪威 84 亿收购镭芯光电，显示头部厂商以并购直接获得车规、机器人深度感知与工业场景卡位。","related":["N031","N045","N046","N047","N048","N072"],"filter":"收购","detail":"2026 年传感器并购的显性变化是从「补齐型号目录」转向「直接买场景与系统入口」：Teledyne 收购 DDS 补齐电化学气体版图，ST 以 9.5 亿美元收购 NXP MEMS、英飞凌 5.7 亿欧元整合 ams OSRAM 模拟/混合信号传感器强化车规与工业底座，Cognex 收购 RealSense 获取深度视觉，豪威拟 84.29 亿元收购镭芯光电切入 CMOS 与光电感知。Nordson 收购 Contrinex、Posital 收购 Resa则延续工业细分场景整合，头部平台化与专精特新并存。","links":[{"label":"Teledyne 完成收购 DD-Scientific，强化电化学气","source":"Research and Markets / DDS 官网","url":"https://www.researchandmarkets.com/reports/6289643/automotive-gas-sensor-market-global-report"},{"label":"9.5 亿美元完成收购恩智浦 MEMS 传感器业务","source":"国际电子商情 / Yole","url":"https://www.esmchina.com/news/13931.html"},{"label":"5.7 亿欧元收购 ams OSRAM 非光学模拟/混合信号传感器业","source":"传感器专家网","url":"https://sensorexpert.com.cn/article/461315.html"}]},{"id":"I5","tag":"感算一体","title":"竞争轴由「测得到」转向「解释得对」","body":"SEMI MSTC 2026 与 2026 传感器大会共同指向边缘上下文层：亚毫瓦传感集线器、Sim2Real 建模、AI 电子鼻与多传感器融合算法成为差异化关键；单一器件参数竞赛让位于系统级判断能力。","related":["N056","N084","N052","N060"],"filter":"感算","detail":"2026 传感器大会与 SEMI MSTC 共同指向「边缘上下文层」：器件不再只输出原始浓度或电压，而是结合温湿度补偿、多传感融合与本地算法直接给出可解释的判断。亚毫瓦传感集线器、Sim2Real 建模、AI 电子鼻、类脑感算一体视觉芯片（时识科技 Aeveon）以及 dToF+RGB+IMU 融合方案，均体现竞争轴从单点灵敏度/分辨率转向系统级误报率、功耗与决策可靠性。","links":[{"label":"2026 传感器大会郑州启幕：从「单一感知」到「感算一体」","source":"央广网 / 中新社 / 河南省数据局","url":"https://www.cnr.cn/tech/gstj/20261213/t20261213_527902103.shtml"},{"label":"完成数亿元 C 轮融资，类脑感算一体视觉芯片加速商业化","source":"OFweek 传感器网","url":"https://mp.ofweek.com/sensor/a156714309657"},{"label":"MEMS 微热板阵列 + 纳米气敏材料 + ASIC 构建人工嗅觉平","source":"中国金融信息网","url":"https://www.cnfin.com/cy-lb/detail/20260413/4398661_1.html"}]},{"id":"I6","tag":"国产出海","title":"国际认证成为国产传感器进入全球 OEM 的通行证","body":"炜盛 MPn-5 获 UL 2075、四方光电 USM 获欧盟 MID Module B 且 AM4215 获双 UL、盛密登陆 SENSOR+TEST、福申进入迪拜哈利法塔，标志国产厂商从性价比替代转向以认证、一致性与长期可靠性参与全球竞争。","related":["N009","N016","N020","N040","N008"],"filter":"认证","detail":"国产气体传感器出海的瓶颈正从「性能能否达标」转向「认证与长期一致性能否被全球 OEM 采信」。炜盛 MPn-5 成为国内首款获 UL 2075 的丙烷传感器、四方光电 USM 商用超声波燃气表获欧盟 MID Module B 且 AM4205GR-R32-L 取得 UL 60335-2-40:2025 ETL、盛密亮相德国 SENSOR+TEST，表明国产厂商开始以国际认证、批量一致性与全生命周期漂移数据进入全球 BOM，而非单一价格优势。","links":[{"label":"MPn-5 丙烷传感器获 UL 2075 认证，为国内首款","source":"炜盛科技官网 / 中国财富网","url":"https://www.winsensor.com/news/PropaneSensor1.html"},{"label":"USM 系列商用超声波燃气表获欧盟 MID Module B 型式检","source":"四方光电官网","url":"https://www.gassensor.com.cn/"},{"label":"AM4205GR-R32-L 冷媒传感器获 UL 60335-2-4","source":"四方光电官网","url":"https://www.gassensor.com.cn/productnews/info_itemid_3369.html"}]},{"id":"I7","tag":"具身智能","title":"机器人「五感」打开气体/触觉/惯性新空间","body":"炜盛 AI-NOSE、汉威电子皮肤与 9 轴 IMU、福申多维力与嗅觉、盛密 iNose、戴盟与灵动佳芯融资、欢创获三星订单，说明物理 AI 正把电子鼻、柔性触觉与多模态感知从展示推向批量交付。","related":["N015","N075","N061","N085","N060","N062"],"filter":"机器人","detail":"具身智能把「五感」从实验室演示推向工程化交付：炜盛 AI-NOSE 与「嗅探大师」电子鼻面向机器人嗅觉识别，汉威电子皮肤与 9 轴 IMU、华威科/埃禾森触觉融资、戴盟与灵动佳芯的触觉与视觉订单，对应物理 AI 对力/触觉、嗅觉与空间感知的增量需求。当前触觉出货仍以汽车座舱、家居与扫地机为主，资本与整机厂正押注向人形机器人量产迁移，对柔性阵列一致性、算法标定与成本提出新要求。","links":[{"label":"AI-NOSE 电子鼻作为现场唯一嗅觉方案亮相世界机器人大会 WRC","source":"炜盛科技官网","url":"https://www.winsensor.com/news/1157.html"},{"label":"「嗅探大师」电子鼻亮相郑州传感器大会，可搭载机器人识别上百种气味","source":"大河网","url":"https://news.dahe.cn/2026/12-12/2160808.html"},{"label":"触觉「电子皮肤」融资密集：华威科 B 轮数亿元、埃禾森天使+数千万元","source":"OFweek 传感器网","url":"https://sensor.ofweek.com/2026-12/ART-81001-8420-30716217.html"}]},{"tag":"合规驱动","title":"认证前置：从「卖元件」到「卖合规链路」","body":"GB 15322.1/2-2026、UL 60335-2-40 附录 LL、EN 50291-1:2018 与 UL 2075 Ed.2 共同把考核从单点灵敏度扩展到全生命周期漂移、误报抑制、EOL 信号与系统联动。传感器厂需要提供 %LEL/%LFL 标定、温湿度补偿与合规证据包，才能进入全球 OEM 的 BOM。","id":"I8","related":["N086","N087","N009","N020","N077"],"filter":"认证","detail":"合规正在由「整机厂单独承担」前移为「元件厂提供证据包」：中国 GB 15322.1/2-2026（2027-08-01 实施）与 CCC 强制、UL 60335-2-40 附录 LL 的 25%LFL 联动时序、EN 50291-1:2018 的 EOL 警告、UL 2075 Ed.2 的长期稳定性条款，共同把考核扩展到全生命周期漂移、误报抑制、EOL 信号与系统联动。传感器厂须能提供 %LEL/%LFL 标定、温湿度补偿、抗干扰与寿命验证数据，才能进入全球 OEM 的合格供应商名录。","links":[{"label":"中国可燃气体探测器新强标 GB 15322.1/2-2026 定档 ","source":"全国标准信息公共服务平台 / 中国城市燃气协会","url":"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=F8E50774B657DAF5CB019C3DDFF45ADE&refer=outter"},{"label":"全球燃气/CO/冷媒认证要点梳理：UL 2075 Ed.2、EN 5","source":"UL Solutions / UL Standards / CENELEC","url":"https://ul.com/zh-hans/thecodeauthority/news/inspecting-refrigerant-detection-systems-hvac-equipment"},{"label":"MPn-5 丙烷传感器获 UL 2075 认证，为国内首款","source":"炜盛科技官网 / 中国财富网","url":"https://www.winsensor.com/news/PropaneSensor1.html"}]},{"id":"I9","tag":"物理AI与力觉","title":"感知资本与算法向「力觉 + 高性价比 4D 感知」集中","body":"坤维科技 C 轮由国家工业母机产业基金领投并导入荣耀等产业资本、柯力传感入股普渡科技、洞察科技纳米孔芯片融资，叠加 indie/Aptiv 77GHz Gen 8 量产与 Atomathic 用物理 AI 软件让 4×4 雷达达到 8×8 级性能，反映感知竞争正沿「高端力觉/单分子 + 低成本高分辨率融合」双向展开。","detail":"12 月 21–22 日的一组进展显示，感知层资本与工程重心出现两条清晰主线：一是具身智能所需的力觉与基础器件，坤维科技以 0.1%FS 精度、全自动六维联合加载标校实验室和 58% 的机器人六维力份额获得国家级产业基金领投，柯力传感以 3000 万元入股普渡科技把力学传感嵌进商用机器人供应链，洞察科技的 1–500nm 固态纳米孔芯片则面向半导体设备与单分子检测；二是汽车与物理 AI 的「感算协同降本」，indie 与 Aptiv 五年联合开发的 77GHz Gen 8 芯片组进入高量产，Atomathic 以 AISIR for Radar 在单颗 Cortex-A53 上把 4×4 雷达提升到 8×8 级行人检测、角雷达成本最多降 50%。对国内传感器厂商的启示是：单点硬件参数之外，标定检测能力、算法解释力与产业资本绑定正成为新的准入门槛。","filter":"物理AI","related":["N088","N089","N090","N091","N093"],"links":[{"label":"国家级产业基金加码，六维力传感器龙头坤维科技完成 C 轮融资","source":"MIR睿工业 / 网易","url":"https://www.163.com/dy/article/LEP5DG5L0552L07S.html"},{"label":"indie Semiconductor chips to power Aptiv's Gen 8 radar","source":"Business Wire / El Fondo News","url":"https://www.el-fondo.com/en/news/indie-semiconductor-chips-to-power-aptivs-gen-8-radar"},{"label":"Atomathic Delivers Breakthrough Radar Software for Ultra-Reliable Pedestrian Detection","source":"ACCESS Newswire / Morningstar","url":"https://www.morningstar.com/news/accesswire/1563170msn/atomathic-delivers-breakthrough-radar-software-for-ultra-reliable-hyper-resolution-low-cost-accurate-pedestrian-detection"}]},{"id":"I10","tag":"市场分化与合规","title":"气体检测整机口径稳健扩容，元件端承压于消费周期与上游涨价","body":"168报告网给出 2026 年全球气体探测器传感器 19.02 亿美元、2033 年 30.94 亿美元（CAGR 7.1%），MSA 与 Dräger 检测板块保持增长；同期汉威科技扣非大增 89.88% 但营收下滑，敏芯股份归因上游涨价与消费电子疲软，市场监管总局同步强化燃气强标与 CCC 执法。","detail":"不同统计口径需分开理解：元件侧（Mordor，2026 年约 18.6 亿美元）与整机/探测器侧（168报告网，2026 年 19.02 亿美元、2027 年 20.46 亿美元、2033 年 30.94 亿美元）规模接近但内涵不同，后者对应约 1800 万台产量、约 100 美元/台均价。企业端亦呈分化：MSA Safety 2025 年检测业务 7.633 亿美元（+18.8%）、Dräger 安全业务 14.863 亿欧元（+1.0%），工业安全与合规驱动需求稳健；汉威科技 2026 年前三季度营收 -7.11% 而扣非净利 +89.88%，显示盈利质量修复先于收入回暖；敏芯股份则明确把业绩下滑归因于地缘冲突、存储等上游涨价与消费电子价格竞争。政策端，市场监管总局 12 月 22 日公布五起燃气产品强标/CCC 执法案例，持续抬高燃气安全产业链的合规底线。","filter":"市场","related":["N095","N098","N092","N099","N096"],"links":[{"label":"2027年全球气体探测器传感器市场规模达20.46亿美元，2033年预计增至30.94亿美元","source":"168报告网 / 东方财富财富号","url":"https://caifuhao.eastmoney.com/news/20261221172836414472690"},{"label":"汉威科技：扣非大增九成，电子皮肤何时兑现业绩？","source":"凤凰网财经","url":"https://finance.ifeng.com/c/8z2t21dYRhz"},{"label":"市场监管总局公布一批燃气相关产品质量安全典型案例","source":"市场监管总局 / 央广网","url":"https://www.cnr.cn/mspd/yw/20261222/t20261222_527911993.shtml"}]},{"id":"I11","tag":"底层器件与合规","title":"上游芯片与认证同步卡位：MEMS 代工、片上超声与 UL 2075 组件认证","body":"炜盛 MH-Z1341B 拿下 UL 2075 Ed.2 组件认证、赛微电子 MEMS-IMU 万片级代工量产并推进 MEMS 气体试产、荷声科技 PMUT-on-CMOS 融资数亿元、英集芯收购亿芯源切入激光雷达芯片、国盛证券点名 MFC 国产验证落地，显示传感竞争向底层工艺、合规证据与系统入口前移。","detail":"12 月 21–24 日的一组进展集中在产业链上游与准入端：炜盛科技 MH-Z1341B 以 50μA / 0.165mW、>10 年寿命取得 UL 2075 第 2 版组件认证，把国产低功耗 NDIR 燃气传感的北美合规前置到元件层，并同步对标 GB 15322.2-2026；赛微电子披露 MEMS-IMU 代工订单交付 12–18 个月、晶圆以万片计，北京亦庄线正推进 MEMS 气体、生物芯片、温湿度、MEMS-OCS 风险试产，体现纯代工模式对国产 MEMS 产能的支撑；荷声科技以 PMUT-on-CMOS 单片集成路线完成 A1/A2 数亿元融资，同样强调绕开含铅材料与异质集成的可量产性；英集芯 6.48 亿元控股亿芯源补齐激光雷达收发芯片，国盛证券则指出 MFC 国产厂商已完成先进制程验证与晶圆厂直供，Sensirion 与 DFRobot 的 SFA40 模块合作展示了「元件+开源生态」的下沉路径。对上下游厂商而言，单点参数领先之外，认证证据包、代工良率与系统级交付能力正在成为新的分水岭。","filter":"MEMS","related":["N100","N101","N102","N103","N105","N110"],"links":[{"label":"国内首款通过 UL 2075 认证的低功耗红外甲烷传感器｜MH-Z1341B","source":"炜盛科技官网","url":"https://www.winsensor.com/news/mhz1341b.html"},{"label":"赛微电子：投资者关系活动记录表（2026-12-24）","source":"东方财富公告","url":"https://data.eastmoney.com/notices/detail/300456/AN202612241833064606.html"},{"label":"数亿元！杭州超声芯片公司连融两轮，中芯系、吉利旗下资本都投了","source":"芯东西 / 网易","url":"https://www.163.com/dy/article/LERSGNJ105318XR6.html"}]},{"id":"I12","tag":"物理AI与三维安全","title":"三维安全感知与物理 AI 从概念走向批量交付与功能安全认证","body":"速腾聚创 Safety Airy 成为全球首款获 TÜV IEC 61496 Type 3 / ISO 13849 PLd / IEC 61508 SIL 2 的 3D 安全激光雷达并批量交付；Fierce Sensors 年度盘点将物理 AI 与机器人列为核心焦点，NevadaNano 甲烷连续监测获奖；实感智能完成 3000 万元天使轮、芯灵光子以 FBG/OCT 切入储能与焊接检测，感知价值从「看见」转向「可验证地安全执行」。","detail":"物理 AI 的落地重心正从算法演示转到可认证、可批量的感知硬件：速腾聚创 Safety Airy 以 96 线全局安全点云、64.8 万点/秒和 270°×90° 三维防护区，单颗替代「安全雷达+导航雷达」组合，并取得 TÜV 莱茵 EC 型式检验证书，为无人叉车、AGV/AMR 与复合机器人进入欧盟工业安全场景提供合规依据；Fierce Sensors 2026 年度盘点同时显示，高通 Dragonwing IQ10 参考设计把摄像头、激光雷达与 IMU 整合为机器人开发底座，NevadaNano MethaneTrack 则以连续甲烷排放监测获得工业与物联网类最佳传感器奖，意味着气体与环境传感的「连续化+可审计」需求与工业安全合流；国内侧，实感智能以自研 AI 芯片与端侧 20 节点骨架识别获 3000 万元天使轮，芯灵光子以全光纤无源 FBG 电池温度/应变监测与 OCT 焊接熔深检测切入储能与半导体制造。叠加 GB 48763-2026 燃气经营重大隐患判定准则即将实施，安全合规与物理 AI 正形成双向牵引。","filter":"机器人与AI","related":["N106","N107","N108","N104","N109"],"links":[{"label":"速腾聚创发布全球首款3D安全激光雷达Safety Airy，TüV 莱茵三大安全认证加持","source":"新浪财经","url":"https://finance.sina.com.cn/stock/bxjj/2026-12-22/doc-inkeyxxw0938568.shtml"},{"label":"物理 AI 与机器人成为 2026 年传感器工程师关注焦点","source":"至顶科技 / 网易","url":"https://dy.163.com/article/LERKPFQU05118UGF.html"},{"label":"苏州芯灵光子完成天使+轮融资 南京创新投资集团领投","source":"科创板日报 / 腾讯新闻","url":"https://news.qq.com/rain/a/20261223A0H04000"}]},{"id":"I13","tag":"半导体与洁净准入","title":"半导体工艺与 AI 数据中心洁净场景，成为气体与粒子传感的新增量入口","body":"四方光电自研红外气体传感器批量进入国内主要半导体设备厂商供应链、完成 MFC 压电致动器样品开发，OPC-6510UL/6303UL 在线粒子计数器获美加双 UL 认证切入 AI 数据中心；松柏传感同日推出 NDIR SF₆ 与微型氢传感器，智芯传感 MEMS 气体平面电极布图获确权，洁净室与工艺气体监测正从配套走向高门槛系统准入。","detail":"12 月 22–24 日，气体与粒子传感的增量重心明显向半导体与数据中心洁净场景集中：四方光电在调研记录中披露，其 NDIR 红外气体传感器可对腔室清洗排气中的 SiF₄、WF₆ 等副产物在线监测、支撑清洗终点判定，已进入国内主要半导体设备厂商供应链实现批量交付，并依托陶瓷薄膜化与叠层共烧工艺完成堆叠压电致动器样品开发，向 MFC 国产化延伸；同时两款在线粒子计数器 OPC-6510UL/6303UL 同步取得美加双 UL 认证，对应 AI 服务器与网络设备 ISO 14644-1 Class 8 洁净度刚需，美国占全球超大规模数据中心前 20 大市场中的 15 席。松柏传感 12 月 22 日发布带温补的 NDIR SF₆ 传感器与 SMH₂ 微型氢传感器，分别对应电力/电子行业绝缘气体与氢能安全；北京智芯传感 MEMS 气体平面电极布图与上海微澜芯温度传感电路版图同日获国知局公告，显示上游 IP 确权与工艺准入同步推进。对厂商而言，客户验证周期、长期漂移与美加双认证正在替代单点灵敏度，成为进入高端洁净供应链的硬性门票。","filter":"半导体制造","related":["N112","N113","N114","N124","N105"],"links":[{"label":"四方光电：2026年11月投资者关系活动记录表（2026-12-24）","source":"东方财富公告","url":"https://data.eastmoney.com/notices/detail/688665/AN202612241833093212.html"},{"label":"数据中心背后的「洁净刚需」：四方光电两款粒子计数器获UL认证","source":"电子工程专辑","url":"https://www.eepw.com.cn/zhuanlan/202612/413114.html"},{"label":"松柏传感 H4 氧气传感器等三款新品（2026-12-22）","source":"感算商城","url":"https://www.gansuan.com/newgood.html?pageNum=5"}]},{"id":"I14","tag":"力觉与空间感知","title":"力觉与空间感知从融资走向 IPO 与整机验证，国产份额正式确立","body":"锐鹰传感科创板 IPO 获受理拟募 26.05 亿元；赛迪数据显示 2026 年六维力传感器出货首破万套、国产份额 92.8%（蓝点触控 80.3%）；拓普与真觉万象联合研发微型 MEMS 力传感器，瑞萨与 Atom 联合开发机器人芯片，时空张量发布 3072 万点/秒 7D 空间张量传感器，力觉与空间感知进入资本化与工程验证并行阶段。","detail":"具身智能感知链条在 12 月 24 日出现密集的资本与产业验证信号：浙江锐鹰传感科创板 IPO 获受理，拟募资 26.05 亿元投向编码器、具身智能传感器与高端装备精密测量，2025 年在全球编码器市场排名第 13、中国第 3，为份额最高的国产专业品牌；赛迪报告显示六维力传感器 2026 年出货量首破万套，国产厂商合计份额 92.8%、蓝点触控独占 80.3%，后者半年融资超 10 亿元并与智元成立力觉数据合资公司，标志力觉从「高配」变为「标配」且国产主导格局成型；整机侧，拓普集团与真觉万象拟联合研发单维/六维微型 MEMS 力传感器与绳驱整臂模组，把汽车级一致性迁移至具身执行层；芯片侧，瑞萨电子与 Atom 就 AI 推理、电机控制与传感器信号处理芯片签署谅解备忘录，星宸科技车规 SPAD SS901 PDE>35% 支持 128–512 线激光雷达；感知范式上，时空张量以「先计算、后成像」的 7D 空间张量传感器输出 3072 万点/秒，希荻微则以 4 颗电感式力传感器切入消费电子力感应触控板。产业关注点已从参数演示转向真实产线 ROI、工具链完备度与批量一致性。","filter":"机器人与AI","related":["N115","N117","N118","N119","N120","N121","N125"],"links":[{"label":"锐鹰传感科创板IPO获受理，报告期内应收账款持续走高","source":"经济观察网 / 北京商报","url":"https://www.eeo.com.cn/2026/1224/1139043.shtml"},{"label":"蓝点触控创始人刘吴月：落地为先，让机器人长出真实「手感」","source":"封面新闻 / 新浪财经","url":"https://finance.sina.com.cn/roll/2026-12-24/doc-inkffsms1187351.shtml"},{"label":"绳驱整臂模组+微型MEMS力传感器：拓普集团与真觉万象的具身执行层协同","source":"同花顺","url":"https://m.10jqka.com.cn/20261224/c683223443.shtml"}]},{"id":"I15","tag":"资本与标准双轮","title":"资本运作延伸至光芯片与物理 AI，人形机器人标准体系为感知模组定标","body":"新迅达 1.09 亿元控股英孚瑞半导体切入光芯片与红外光电传感；日本 DIC 战略投资瑞士 Enact Intelligence，押注电机内力感知；奥迪威增资控股奥感微加码触觉；工信部等九部门发布《国家人形机器人产业标准体系建设指南(2026版)》，明确 2028 年前完成至少 100 项关键标准，感知模组与部组件进入资本化与标准化并行阶段。","detail":"12 月中下旬传感器产业资本与标准侧同步出现关键信号：新迅达(300518)以「6500 万元增资 + 4358.57 万元受让老股」合计约 1.09 亿元取得北京英孚瑞半导体 52.9144% 控股权，从光芯片延伸至红外光电传感；日本材料巨头 DIC 通过 DIC D2S Ventures 战略投资瑞士 Enact Intelligence，后者以电机内部力感知替代指尖独立力传感器，DIC 将以 venture client 模式在自有工厂开展示范；北交所奥迪威以 532 万元增资将奥感微持股比例由 45% 提至 51%，补强触觉感知布局。标准侧，工信部等九部门 12 月 18 日发布《国家人形机器人产业标准体系建设指南(2026版)》，把 CC 感知模组、测试评估、可靠性与部组件接口纳入六大标准板块，计划到 2028 年完成至少 100 项关键标准制定、推广单位超 200 家。叠加集微咨询报告的行业分化（前三季度 21 家样本营收 1171.02 亿元、研发投入占比 8.45%，高端芯片国产化率不足 10%），感知层竞争正由单品参数转向「资本绑定 + 标准话语权 + 场景验证」的综合能力。","filter":"机器人与AI","related":["N127","N128","N129","N133","N134"],"links":[{"label":"新迅达 1.09 亿元控股英孚瑞半导体，切入光芯片与红外传感（2026-12-23）","source":"OFweek传感器网","url":"https://sensor.ofweek.com/2026-12/ART-81013-8120-30718144.html"},{"label":"DIC 战略投资瑞士 Enact Intelligence，布局物理 AI 力触觉（2026-12-23）","source":"Business Wire / Yahoo Finance","url":"https://finance.yahoo.com/technology/ai/articles/dic-makes-strategic-investment-swiss-070000694.html"},{"label":"九部门发布《国家人形机器人产业标准体系建设指南(2026版)》（2026-12-18）","source":"中国政府网","url":"https://www.gov.cn/lianbo/202612/content_7089311.htm"}]},{"id":"I16","tag":"储能与数据中心安全","title":"储能消防与 AIDC 安全从「报警」走向「定量浓度 + 系统联动」","body":"全球储能灭火系统市场 2026 年 10.03 亿美元、2033 年预计 14.50 亿美元；普晟传感在吉隆坡 DC 安全峰会展示 500 ppm H₂ 及 10/20/120 ppm CO 多级定量监测并参与 UL 2034/2075/2201/2285 技术委员会；R32 热泵普及使 A2L 冷媒泄漏监测成为 GB/T 4706.32 与 UL 60335-2-40 双准入刚需。","detail":"AI 数据中心与电化学储能扩张正在重塑气体传感的采购逻辑：168报告网测算全球储能灭火系统市场将由 2026 年 10.03 亿美元增至 2033 年 14.50 亿美元（2027–2033 CAGR 5.4%），中国截至 2026 年 6 月底新型储能装机 1.53 亿千瓦、同比 +61%，GB/T 51048-2025 推动消防设计与安全配置规范化。系统和方案重心从单一灭火延伸到热失控早期预警、气体探测、抑制、排烟泄爆与 BMS/消防联动，Honeywell 等国际方案已覆盖 VOC、CO 与 H₂ 多种排气组分。普晟传感在吉隆坡 DC 安全峰会提出 500 ppm H₂ 低浓度预警 + 4000/10000 ppm（10%/25% LFL）与 10/20/120 ppm CO 分级监测，并直接参与 UL 2034、UL 2075、UL 2201 与 UL 2285 技术委员会，把服役环境问题带入标准讨论；UL 2075 与 NFPA 855 正成为北美储能项目验收和保险承保的关键门槛。同一逻辑亦体现在暖通场景：R32 空气源热泵普及使 A2L 冷媒泄漏监测由卖点转为合规门槛，美思先端 NDIR 方案同步覆盖 GB/T 4706.32 与 UL 60335-2-40。可验证的长期定量测量、抗硅氧烷/VOC 中毒能力与认证覆盖范围，正取代单一灵敏度成为高端安全市场的核心竞争力。","filter":"储能与电池","related":["N131","N132","N135","N100","N114"],"links":[{"label":"全球储能灭火系统市场预计 2033 年达 14.50 亿美元（2026-12-24）","source":"168报告网 / 百家号","url":"https://baijiahao.baidu.com/s?id=1885428458271378456&wfr=spider&for=pc"},{"label":"吉隆坡 DC 安全峰会：AI 数据中心如何验证储能安全（2026-12-21）","source":"普晟传感 / 百家号","url":"https://baijiahao.baidu.com/s?id=1885150949199322378&wfr=spider&for=pc"},{"label":"当 R32 成为空气源热泵「标配」，冷媒泄漏监测从卖点转为准入门槛（2026-12-01）","source":"美思先端","url":"https://www.memsf.cn/chanpinredian/r32-air-source-heat-pump-refrigerant-leak-monitoring-entry-threshold"}]}],"regulations":{"updatedAt":"2026-12-25","note":"认证对象通常是整机/系统，传感器元件多通过组件认证或型式试验进入 BOM；阈值以标准原文及公告机构解释为准。以下为面向研发选型的指标速查。韩国需特别注意 KFI / KGS / KC 三轨并行。","gasTypes":["可燃气体","一氧化碳 CO","制冷剂 A2L/A3","工业防爆与性能"],"regions":["中国","欧盟 / 英国","北美（美/加）","日本","韩国","澳大利亚 / 新西兰","印度","俄罗斯 / 欧亚经济联盟","巴西 / 国际"],"primers":[{"title":"三层认证，别混为一谈","body":"元件（传感器）型式试验/组件认证 → 整机（报警器、HVAC）产品认证 → 防爆、计量与功能安全。元件过 UL 2075 不代表整机自动获证。"},{"title":"三种「阈值语言」","body":"可燃气体用 %LEL；CO 用 ppm + 浓度-时间窗；制冷剂用 %LFL。换算：25%LFL × 制冷剂 LFL(vol%) = 触发浓度（如 R32 约 3.6%vol ≈ 36000ppm）。"},{"title":"韩国三轨：KFI / KGS / KC","body":"KFI（韩国消防产业技术院）管消防与燃气报警器型式批准+产品检验；KGS（韩国气体安全公社）管燃气设备与切断阀强制认证；KC 是电子电气安全统一标志，带电路的消防/燃气产品常需并行。非韩国企业须指定韩国本地代理，文件需韩文版。"},{"title":"2026–2027 合规主线","body":"中国 GB 15322 新强标（2027-08-01）、GB 48763-2026 燃气经营重大隐患判定准则（2027-06-01）与 CNCA-C18-01:2026 消防产品 CCC 新版规则（2027-05-01）、纽约市 Local Law 157 燃气报警器强制安装（2027-01-01，UL 1484/2075）、A2L 冷媒 RDS 强制化、CO 报警器 EOL 警告、RoHS 无铅氧换代、韩国 2026 燃气泄漏报警器型式认可修订、印度 BIS IS 17822:2026 强制、欧亚 EAC 标准换版。"}],"entries":[{"id":"R01","gas":"可燃气体","region":"中国","mark":"CCC + 防爆 Ex + 计量型式批准","standard":"GB 15322.1-2026 / GB 15322.2-2026","status":"2026-01-28 发布，2027-08-01 实施","statusType":"upcoming","scope":"工商业点型 / 家用可燃气体探测器（含不完全燃烧 CO）","metrics":["报警响应 15–60s（新强标），低限 5–25%LEL / CO 150–300ppm","报警偏差 ≤3%LEL、CO ≤50ppm；显示偏差 ≤5%LEL、CO ≤80ppm","工商业新增盐雾/环境腐蚀；家用新增抗油烟、耐温度冲击、交变湿热","2025-07-01 起可燃气体探测报警产品 CCC 认证强制","国家认监委 2026 年第 24 号公告（2026-11-11）修订发布 CNCA-C18-01:2026《强制性产品认证实施规则 消防产品（试行）》：2026-11-11 至 2027-04-30 可按旧版或新版实施，2027-05-01 起应按新版实施，试行期 2 年，已发证书按产品变更、到期换证等方式自然过渡。"],"source":"全国标准信息公共服务平台 / 中国城市燃气协会","url":"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=F8E50774B657DAF5CB019C3DDFF45ADE&refer=outter"},{"id":"R02","gas":"可燃气体","region":"欧盟 / 英国","mark":"CE / UKCA（EN 协调标准）","standard":"EN 50194-1:2023、EN 50194-2（房车）","status":"现行（2023 版替代旧版）","statusType":"active","scope":"家用与类似场所可燃气体探测，分 Type A/B/C/D","metrics":["报警设定点、响应时间、长期稳定性与慢速浓度上升试验","寿命终止（EOL）预测、故障警告、供电与电池反接保护","抗其他气体、制冷剂/油类中毒试验（Type C）；无线互联失效模式","EMC 与供电波动；Type D 参照 EN 60079-29-1"],"source":"CENELEC / iTeh Standards","url":"https://standards.iteh.ai/catalog/standards/sist/8d5608e9-63eb-4e1e-a7ee-2a0c7806ad5b/manifest.webmanifest"},{"id":"R03","gas":"可燃气体","region":"北美（美/加）","mark":"UL Listed / FM / CSA","standard":"UL 2075 Ed.2（2025-03-26 修订）、UL 1484、FM 3600/3610","status":"现行","statusType":"active","scope":"固定/便携可燃与有毒气体探测器及传感器；UL 1484 覆盖住宅燃气","metrics":["可燃报警 ≤25%LEL；有毒报警以 NIOSH TWA 为参照","关键性能 T90 ≤30s（催化燃烧常见要求）需在认可实验室见证","33.4 长期稳定性：规定测试浓度、记录频率与漂移容差","17.6 寿命终止信号；非调节区域 -40~66℃ 与盐雾测试","纽约市 Local Law 157 of 2016（经 Local Law 102 of 2025 修订）强制安装期限 2027-01-01：接入燃气管线的住宅单位须符合 NFPA 715-2023 并取得 UL 1484 或 UL 2075 认证，DOB 已确认合规厂商不少于 4 家、不再自动顺延至 2029 年；距燃气设备水平 3–10 英尺安装。"],"source":"UL Standards & Engagement","url":"https://shopulstandards.com/ProductDetail.aspx?productId=UL2075_2_X_20250326"},{"id":"R04","gas":"一氧化碳 CO","region":"欧盟 / 英国","mark":"CE / UKCA + 第三方认证（TÜV/BSI/Intertek）","standard":"EN 50291-1:2018(2021)、EN 50291-2:2019（房车/游艇）","status":"现行","statusType":"active","scope":"住宅用电化学 CO 报警器（Type A 可联动 / Type B 仅声光）","metrics":["30ppm ≥120min 不报警；50ppm 60–90min；100ppm 10–40min；300ppm ≤3min","2018 版强制 EOL 声光警告；85dB(A) @ 3m","抗乙醇、环己烷、甲烷/氨气等干扰气体误报","电化学传感器典型设计寿命 7–10 年；低电量与故障自检"],"source":"CENELEC / BS EN 50291-1:2018","url":"https://m.antpedia.com/standard/1796186257-10.html"},{"id":"R05","gas":"一氧化碳 CO","region":"北美（美/加）","mark":"UL Listed / cUL","standard":"UL 2034（住宅 CO）、UL 2075（工业/商用 CO 元件）","status":"现行","statusType":"active","scope":"单站/多站住宅 CO 报警器及系统用 CO 传感器","metrics":["70ppm 60–240min；150ppm 10–50min；400ppm 4–15min","30ppm 30 天内不报警；85dB @ 3m 声压要求","长期零点/灵敏度漂移与 EOL 信号（UL 2075 33.4 / 17.6）","与 EN 50291 测试浓度梯度不同，不可互认替代"],"source":"UL Standards / 行业合规资料","url":"https://shopulstandards.com/ProductDetail.aspx?productId=UL2075_2_X_20250326"},{"id":"R06","gas":"一氧化碳 CO","region":"中国","mark":"CCC + 消防/计量","standard":"GB 15322.1/2-2026（含不完全燃烧 CO）、GB 15322.1-2019 现行条款","status":"现行为 2019 版，2027-08-01 切换 2026 版","statusType":"upcoming","scope":"工商业及家用可燃气体探测器中的 CO 检测功能","metrics":["CO 低限报警设定 150–300ppm，高限 500ppm","报警动作值 ≥50ppm；偏差 ≤50ppm；显示偏差 ≤80ppm","CO 响应时间 ≤60s（其他可燃气体 ≤30s）","传感器脱落 30s 内报故障；家用需抗油烟与温度自适应"],"source":"国家标准全文 / 消防规范网","url":"https://gf.cabr-fire.com/article-71613.htm"},{"id":"R07","gas":"制冷剂 A2L/A3","region":"北美（美/加）","mark":"UL / CSA / ETL（RDS 作为整机安全件认证）","standard":"UL/CSA 60335-2-40 Ed.4 附录 LL、UL 60335-2-89；ASHRAE 15/34；EPA AIM","status":"现行（2025-01-01 起低 GWP 过渡提速）","statusType":"active","scope":"A2L（R32/R454B/R1234yf）与 A3（R290）空调/热泵集成制冷剂检测系统","metrics":["25%LFL 触发后 15s 内启动缓解（风扇/切断阀）；30s 内输出信号","常用预报警 10%LFL；输出按 %LFL 标定，免现场校准","10–15 年设计寿命、长期漂移评估、抗冷凝与 IP54 防护","充注量 >2lb（非密封）或 >4lb（其他）通常需配 RDS"],"source":"UL Solutions / TE Connectivity / TI","url":"https://ul.com/zh-hans/thecodeauthority/news/inspecting-refrigerant-detection-systems-hvac-equipment"},{"id":"R08","gas":"制冷剂 A2L/A3","region":"欧盟 / 英国","mark":"CE（EN 378 / EN 60335-2-40）","standard":"EN 378-3:2016+A1:2020、EN/IEC 60335-2-40、F-Gas 法规","status":"现行","statusType":"active","scope":"机房/人员逗留区制冷系统与热泵的泄漏检测与通风联动","metrics":["设定值 ≤25%LFL 或 ≤50% ATEL/ODL（取较低者）","探测器响应 ≤30s；持续监控，故障时触发安全序列","按制冷剂密度决定高位/低位安装；声光报警 ≥15dB(A) 高于背景","超阈值切断非应急电源、启动应急通风并联动安全关断阀"],"source":"BS EN 378-3 / Danfoss 合规手册","url":"https://m.antpedia.com/standard/1469931177-10.html"},{"id":"R09","gas":"制冷剂 A2L/A3","region":"中国","mark":"CCC / GB 强制或推荐性安全标准","standard":"GB/T 4706.32-2024（空调器安全，对应 IEC 60335-2-40）、GB/T 9237 系列","status":"现行（新国标带动 A2L 检测配置）","statusType":"active","scope":"家用及类似用途空调器、热泵与制冷设备冷媒泄漏防护","metrics":["以 %LFL 为标定口径，覆盖 R32/R290/R454B 等低 GWP 冷媒","泄漏触发风机稀释、压缩机停机或切断阀动作","抗冷凝、宽温湿度工作与全生命周期漂移控制","NDIR 与半导体/MEMS 路线并行，需提供合规证据包"],"source":"国家标准信息 / 炜盛科技合规资料","url":"https://www.winsen-sensor.com/knowledge/a2l-refrigerant-detection-sensor-for-hvac-oems.html"},{"id":"R10","gas":"工业防爆与性能","region":"欧盟 / 英国","mark":"ATEX + CE + SIL（安全仪表系统）","standard":"EN/IEC 60079-29-1（可燃性能）、EN 50104（O₂）、EN IEC 62990-1:2022（有毒，2025-08 替代 EN 45544）、EN 50402 / IEC 61508","status":"现行","statusType":"active","scope":"危险区域固定/便携式气体探测器与系统","metrics":["T90 ≤30s（Group II 100%LFL）；报警点精度 ±10%读数或 ±5%LFL","7 天零漂 ≤±5%LEL、28 天稳定性；50%LEL 干扰气偏差 ≤±10%","催化元件抗硅/硫中毒；Ex d / Ex ia、IP65、EN 50271 软件要求","SIL1–SIL4 功能安全等级按 IEC 61508 评估"],"source":"Crowcon / IEC 60079-29-1 / HISISO","url":"https://www.crowcon.com/gas-detection-safetystandards-and-certifications/"},{"id":"R11","gas":"工业防爆与性能","region":"中国","mark":"防爆 CCC（GB 3836 系列）+ 计量检定","standard":"GB 50493-2019（石化可燃/有毒检测报警设计）、GB 15322.3-2019（便携式）","status":"现行","statusType":"active","scope":"石化、化工、燃气场站等工业现场固定/便携检测","metrics":["一级报警 ≤25%LEL，二级报警 ≤50%LEL","0–100%LEL 量程误差 ≤±5%FS，分辨率 0.1%LEL","典型工作 -20~50℃、15–95%RH 无凝露，防护 ≥IP54（Zone 1 建议 IP65）","计量器具需定期检定；含硫环境关注催化元件抗中毒"],"source":"GB 50493-2019 / 行业规范汇总","url":"https://www.m-excel.cn/a/380.html"},{"id":"R12","gas":"工业防爆与性能","region":"日本","mark":"TIIS 防爆 + JIS 工业标准 + 消防法型式认可","standard":"JIS T 8201（工业气体检测）、日本防爆认证（TIIS / Ex d·i）；民用见 JIA、冷媒见 JRA","status":"现行","statusType":"active","scope":"工业安全与危险场所气体检测仪表（民用燃气/CO 与 A2L 冷媒分别见 R21–R23）","metrics":["本安 Ex ia / 隔爆 Ex d，IP65–IP68；JIS T 8201 性能与 IEC 60079-29-1 并用","出口日本常并行取得 ATEX、IECEx、INMETRO、 China Ex 与 KC/KFI","工业仪表需定期检定与标定；传感器保修与本地化服务为重点","注意：JIS S 2091 仅为家用燃气器具术语表，并非燃气报警器认证标准"],"source":"理研计器产品认证清单 / GAO Tek Japan","url":"https://www.antpedia.com/ibook78503/p/51200381-p.html"},{"id":"R13","gas":"工业防爆与性能","region":"巴西 / 国际","mark":"INMETRO（强制）+ IECEx / ATEX","standard":"ABNT NBR IEC 60079 系列、ISO/IEC 60079-29-1","status":"现行","statusType":"active","scope":"巴西工业与商用气体检测设备进口准入；IECEx 为国际防爆通行体系","metrics":["可燃响应 ≤30s、有毒响应 ≤60s，精度 ±5%FS，72h 连续稳定性","葡语标签与说明书、本地服务联系方式为强制项","-40~+70℃ 温度循环、95%RH、户外 IP65；EMC EN 50270","过程工业常要求 SIL2 及故障自诊断覆盖率 ≥85%"],"source":"INMETRO 认证资料 / Crowcon","url":"http://huayutest.com/zixun/43728.html"},{"id":"R14","gas":"可燃气体","region":"韩国","mark":"KFI 型式批准 + KGS + KC（三轨并行）","standard":"《消防设施安装及管理法》/ KFI 형식승인 및 제품검사 기술기준（2026 修订）、KGS 燃气设备认证、KC 电气安全","status":"现行（燃气泄漏报警器型式认可标准 2026 年修订）","statusType":"active","scope":"住宅/商业燃气泄漏报警器、联动切断阀及工业可燃气体检测器；消防验收与工程投标前置","metrics":["KGS 常规报警阈值 25%LEL（低于 1/4 LEL），声光报警 70–85dB，报警至切断阀动作 ≤15s","KFI 型式试验覆盖防爆性能、基本误差/响应时间/重复性、温湿度/振动/EMC 与长期稳定性","KFI 采用「型式试验 + 初始工厂审查 + 年度监督 + 产品检验」；须韩国本地代理与韩文技术文件","带电气部件的消防/燃气产品需同时满足 KFI 与 KC；燃气切断装置另需 KGS，三证互不替代"],"source":"KFI 官网 / 韩国气体安全公社 KGS / Soosan Hometech 合规资料","url":"https://kfi.or.kr/eng/main/contents.do?menuNo=600012"},{"id":"R15","gas":"一氧化碳 CO","region":"韩国","mark":"KFI 型式认可（取得 KC 标志）","standard":"KFI 消防用品型式认可标准（가스누설경보기 / CO 경보기）、KC 电气安全","status":"现行","statusType":"active","scope":"住宅、露营与锅炉房用独立式 CO 报警器（电池型 / 插电型）","metrics":["电化学 CO 专用传感器，常规产品 CO ≥55ppm 持续一定时间触发声光报警与 LED 闪烁","典型工作条件 -10~40℃、≤85%RH；报警声压 ≥70dB，含低电量与故障警告","需取得 KFI 型式批准（韩国媒体表述为 KC 认证），并满足 2026 修订的燃气泄漏报警器型式认可要求","工业/有限空间另受《产业安全保健基准规则》第 618 条约束：O₂ 18–23.5%、CO <30ppm、H₂S <10ppm、可燃 <10%LEL"],"source":"韩国每日经济 / 亚洲经济 / 韩国雇佣劳动部（经由 WANDI 合规解读）","url":"https://view.asiae.co.kr/en/article/2025112408585961721"},{"id":"R16","gas":"工业防爆与性能","region":"韩国","mark":"KFI + KC + 韩国防爆（Ex d / i）","standard":"KFI 认证技术标准、KS 系列及 IEC 60079 系列；可与 ATEX / IECEx 并行取证","status":"现行","statusType":"active","scope":"石化、半导体与公共建筑用固定/便携式可燃及有毒气体检测器，韩国 EPC 总包项目","metrics":["典型固定式扩散产品 T90 ≤20–30s、基本误差 ≤±2%FS、4–20mA 输出、-20~60℃、IP66","危险场所须匹配 Ex d IIC T6 / Ex ia 等级并配套认证格兰头；与中国防爆、ATEX 不互认","2026-08 韩国雇佣劳动部与仁川市强化下水道/密闭空间「入井前气体检测确认」，带动多气体检测需求","需韩文铭牌与说明书，进口批次须完成 KFI 产品检验或型式批准范围核对"],"source":"KFI / GASDNA DA-100 认证清单 / 韩国雇佣劳动部","url":"https://www.chem17.com/product/detail/40444263.html"},{"id":"R17","gas":"一氧化碳 CO","region":"澳大利亚 / 新西兰","mark":"ActivFire 列名 / SAA / RCM","standard":"AS/NZS 3786（住宅烟雾与 CO 报警器）、AS 1668.2（车库 CO/CO₂ 通风控制）","status":"现行（互联式要求推进中）","statusType":"active","scope":"住宅烟感/CO 组合报警器、地下车库 CO 与 CO₂ 通风联动系统","metrics":["住宅独立/互联式报警器须符合 AS/NZS 3786，无线互联另需 ACMA 射频合规","ActivFire（CSIRO）提供 LBA / RBA 列名，是消防验收与保险认可的重要凭证","地下车库 CO 传感器联动机械通风，按 AS 1668.2 与职业安全法规定期测试校准","AS 1851 规定消防与气体检测系统例行服务，常见校准周期 6–12 个月、ppb 抽检 3 个月"],"source":"CSIRO ActivFire / AS 1668.2 / AQMS Group 合规说明","url":"https://www.smokealarm.com.cn/zh/standards-regulations.html"},{"id":"R18","gas":"制冷剂 A2L/A3","region":"澳大利亚 / 新西兰","mark":"RCM / 安全合规声明（机房与设备）","standard":"AS/NZS 5149.3（制冷系统安全，对应 ISO 5149-3）、AS 1668.2、AS 1851","status":"现行","statusType":"active","scope":"冷机房、冷水机组与 HVAC 的制冷剂泄漏检测、通风联动与定期校准","metrics":["探测器覆盖 R32 / R410A / R1234yf / R290 等，支持 ppm 级早期泄漏预警","按 AS/NZS 5149.3 配置机房泄漏报警与应急通风，探测器需定期标定并留存记录","CO₂ 与制冷剂探测器典型寿命 5–8 年，高暴露环境需缩短维护周期","嗅探式便携检漏仪常见检出下限 2–5g/年（约 5ppm），响应 ≤10s"],"source":"Gas Detection Australia / AS/NZS 5149.3 / AQMS Group","url":"http://gasdetectionaustralia.com.au/?p=254222"},{"id":"R19","gas":"工业防爆与性能","region":"印度","mark":"BIS ISI / CRS 强制认证（2026 全面收紧）","standard":"IS 17822:2026（可燃与有毒气体探测器）、IS 13432:2023（机械式 LPG 检漏器 QCO）；草案 IS 16097 / IS 17782","status":"IS 17822 自 2026-10-01 实施；IS 16097 / 17782 草案拟 2026-11 生效（以 BIS 官方公报为准）","statusType":"upcoming","scope":"固定式与便携式可燃/有毒气体探测器（CO、H₂S、CH₄、O₂；PID/EC/NDIR 原理），进口清关前须持有效 BIS 证书","metrics":["IS 17822:2026：EMC 抗扰度 4 级（IS/IEC 61000-4-3、-4-6）、强制 IP66 外壳测试、AI 误报算法验证","IS 16097 草案覆盖 CO/H₂S/CH₄/O₂ 便携与固定仪表；IS 17782 草案拟要求印度本地认可实验室测试","IS 13432:2023 机械式 LPG 检漏器已纳入 QCO 强制 ISI（按企业规模 6/9/12 个月过渡）","BIS 证书按「制造商 + 品牌 + 型号」核发，需印度本地授权代表；2026 年授权检测产能紧张"],"source":"BIS / 行业合规通报（Global Instrument Hub、EVTL India）","url":"https://www.taeastargeo.com/news/Import_Export_Updates/India_BIS_Launches_IS_17822_2026_for_Gas_Detectors_Effective_Oct_2026.html"},{"id":"R20","gas":"工业防爆与性能","region":"俄罗斯 / 欧亚经济联盟","mark":"EAC-Ex 强制 CoC（不得用 DoC）","standard":"TR CU 012/2011（爆炸性环境设备安全）、GOST IEC 60079-29-1、TR CU 004/2011、TR CU 020/2011","status":"现行（2026-02-26 EEC 更新 9 项配套 GOST，对标 IEC 60079）","statusType":"active","scope":"爆炸危险场所气体检测仪、气体分析仪与防爆传感器，进入俄罗斯及欧亚经济联盟市场","metrics":["防爆气体分析仪须取得 EAC 合格证书 CoC（1C/3C/4C 方案），需第三方测试与工厂审核，有效期 1–5 年","保护类型 Ex d / Ex i / Ex p，组别 I/II/III、IIA–IIC，温度组别；外壳防护 ≥IP54","2026-02-26 更新配套标准清单，淘汰 10 项旧 GOST；智能气体检测设备增加网络安全风险评估","ATEX / IECEx 报告可用于简化 eval，但不能直接替代 EAC，须 EAEU 认可实验室实测；俄文标签与二维码追溯"],"source":"EEC / TR CU 012/2011 / 海关联盟认证中心","url":"http://www.via-cert.com/technical/1014.html"},{"id":"R21","gas":"可燃气体","region":"日本","mark":"JIA 检验合格（日本燃气协会）","standard":"JIA E 001-15（城市燃气报警器，2025-02 再确认）、JIA F 047-23（电池式城市燃气报警器）","status":"现行","statusType":"active","scope":"住宅与商业用城市燃气 / LP 气体泄漏报警器；3 户以上共同住宅、地下空间与餐饮场所按业态强制","metrics":["按气源区分「城市燃气用」与「LP 气体用」，报警浓度与安装高度（LNG 高位 / LPG 低位）不同","JIA 检验规则包含灵敏度、响应时间、抗干扰、耐久与故障自检；电池型另按 JIA F 047-23 考核","JIA 属于产品检验与合格判定技术规则，不是 JIS 国家标准；JIS S 2091 仅为术语表"," LP 气体 3 户以上集合住宅、特定地下空间与餐饮商业建筑原则须安装，独栋住宅无统一强制"],"source":"日本燃气协会 JIA / ProSense 市场合规解读","url":"https://en.szprosense.com/news/553.html"},{"id":"R22","gas":"一氧化碳 CO","region":"日本","mark":"JIA 检验合格（住宅防火+CO 报警器）","standard":"JIA F 050-20（住宅用火灾・CO 复合报警器检验规则，2020 制定、2025-11 再确认）","status":"现行","statusType":"active","scope":"住宅火灾（烟/温）与 CO 复合报警器，针对取暖设备不完全燃烧导致的中毒风险","metrics":["CO 检测采用电化学等选择性传感元件，与烟/温复合降低单一误报率","按 JIA 检验规则考核浓度-时间响应、报警声压、耐久与互相联动功能","需与住宅用火灾报警器安装规范协同；无线/智能型另查无线电合规","与 EN 50291 / UL 2034 测试浓度梯度不同，不可直接互认替代"],"source":"日本燃气协会 JIA / ProSense 市场合规解读","url":"https://en.szprosense.com/news/553.html"},{"id":"R23","gas":"制冷剂 A2L/A3","region":"日本","mark":"JRA 适合性检验（日本空调协会）","standard":"JRA 4068:2016R（微燃性冷媒泄漏检测报警器）","status":"现行","statusType":"active","scope":"采用 R32 等 A2L 微燃性冷媒的室内空调与热泵冷媒泄漏报警器","metrics":["R32 报警设定浓度 5000ppm；在 1.6 倍设定浓度下 60s 内报警，声压 ≥70dBA/m","热线型半导体等原理，扩散式采样；具备传感器断线/零点低下故障报警与联动输出","可直装 JIS 开关盒，面板更换式维护；探测器及报警器建议每 5 年至少更换一次","低位安装（距地 30cm 以下），距离吹出口 10m 以内，报警联动换气扇"],"source":"JRA 4068 / 新宇宙 COSMOS CHR-100P 技术资料","url":"https://www.chem17.com/product/detail/40651896.html"},{"id":"R24","gas":"可燃气体","region":"中国","mark":"强制性国家标准（燃气经营安全重大隐患判定）","standard":"GB 48763-2026《城镇燃气经营安全重大隐患判定准则》","status":"2026-11-30 发布，2027-06-01 实施","statusType":"upcoming","scope":"城镇燃气经营者生产经营过程安全重大隐患判定（不含门站前长距离输送、工业企业内部生产使用燃气等）","metrics":["六大类、23 项判定条款，覆盖燃气经营许可与安全生产管理、燃气质量、燃气厂站、输配管道和调压设施、瓶装燃气、燃气用户安全检查","由建城规〔2023〕4 号规范性文件升级为强制性国家标准，强化判定权威性与适用边界","住建部组织编制配套检查指引并开展宣贯培训，推动燃气安全治理向事前预防转型","与 GB 15322.1/2-2026（2027-08-01 实施）及可燃气体探测器 CCC 形成经营端—产品端合规闭环"],"source":"住房城乡建设部 / 全国标准信息公共服务平台","url":"https://openstd.samr.gov.cn/bzgk/std/showGb?type=download&hcno=F64825F84F55AE57BE1CB5F41E1D425B&request_locale=zh"}],"metricTable":[{"metric":"报警 / 触发阈值","combustible":"5–25%LEL（GB）；≤25%LEL（UL 2075）","co":"时间窗：EN 50291 30/50/100/300ppm；UL 2034 70/150/400ppm","refrigerant":"≤25%LFL 触发缓解；常见预报警 10%LFL"},{"metric":"响应时间","combustible":"GB 15322 新强标 15–60s；IEC 60079-29-1 T90 ≤30s","co":"GB ≤60s；电化学 T90 常见 ≤30s（低温可放宽）","refrigerant":"UL 60335-2-40 30s 内输出 / 15s 内联动；EN 378 ≤30s"},{"metric":"精度与漂移","combustible":"报警偏差 ≤3%LEL；显示 ≤5%LEL；7 天零漂 ≤±5%LEL","co":"报警偏差 ≤50ppm；显示 ≤80ppm（GB 15322）","refrigerant":"0–25%LFL 段 ±2.5%LFL 为主流 OEM 规格"},{"metric":"寿命与 EOL","combustible":"催化/红外常见 3–5 年 / 10–15 年；需 EOL 或到期更换提示","co":"电化学 7–10 年；EN 50291-1:2018 强制 EOL 声光警告","refrigerant":"RDS 设计寿命 10–15 年；强调全生命周期漂移与免现场校准"},{"metric":"抗干扰与环境","combustible":"抗乙醇/油烟、抗硅硫中毒；-20~60℃、IP54–IP65","co":"抗 H₂/乙醇/环己烷交叉干扰；85dB@3m 声压","refrigerant":"抗冷凝、盐雾、油污；按气体比重高位/低位安装"},{"metric":"联动与输出","combustible":"KGS 25%LEL 报警→15s 内切断阀动作；KFI/KC 继电器或 4–20mA 输出","co":"声光 ≥70–85dB(A)、故障/低电量/EOL 信号；可联动排风","refrigerant":"UL 60335-2-40 15s 启动缓解/30s 输出；JRA 4068 5000ppm 60s 内报警联动"}],"calendar":[{"date":"2026-10-01","item":"印度 BIS IS 17822:2026 强制实施（EMC 4 级 / IP66 / AI 误报算法验证）","tag":"强标","region":"印度"},{"date":"2026-11","item":"印度 BIS 草案 IS 16097 / IS 17782 拟生效（CO/H₂S/CH₄/O₂ 与 PID/EC/NDIR，待官方公报确认）","tag":"草案","region":"印度"},{"date":"2026-12-31","item":"FIGARO TGS813 / TGS822 及插座末次订单截止（2027-03-31 停交付）","tag":"EOL","region":"日本 / 全球"},{"date":"2027 年内","item":"RoHS 无铅氧传感器豁免到期，O2-A2-GLF / OXLFF / KE-LF 等替代窗口关闭","tag":"环保","region":"欧盟 / 全球"},{"date":"2027-01-01","item":"纽约市 Local Law 157 住宅天然气报警器强制安装生效（UL 1484 / UL 2075 + NFPA 715-2023）","tag":"强标","region":"北美（美/加）"},{"date":"2027-05-01","item":"CNCA-C18-01:2026《强制性产品认证实施规则 消防产品（试行）》强制适用","tag":"认证","region":"中国"},{"date":"2027-06-01","item":"GB 48763-2026《城镇燃气经营安全重大隐患判定准则》实施","tag":"强标","region":"中国"},{"date":"2027-08-01","item":"GB 15322.1/2-2026 可燃气体探测器新强标正式实施，替代 2019 版","tag":"强标","region":"中国"}]}}</script>
+<script>
+(function(){
+  'use strict';
+  const DATA = JSON.parse(document.getElementById('site-data').textContent);
+  const ITEMS = DATA.items || [];
+  const COS = DATA.companies || [];
+  const REG = DATA.regulations || {entries:[],metricTable:[],primers:[],calendar:[]};
+  const CO_MAP = Object.fromEntries(COS.map(c => [c.id, c]));
+  const FAV_KEY = 'sensor-radar-favs';
+  const THEME_KEY = 'sensor-radar-theme';
+  const state = {
+    view:'feed', q:'', category:'', chain:'', app:'', event:'', company:'',
+    time:'30', watchOnly:false, favOnly:false, sort:'date',
+    regGas:'', regRegion:'',
+    favs:new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]'))
+  };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const uniq = arr => [...new Set(arr.filter(Boolean))];
+  const latestDate = ITEMS.map(i => i.date).sort().reverse()[0] || '2026-01-01';
+  const daysDiff = (a,b) => (new Date(b) - new Date(a)) / 86400000;
+
+  function initTheme(){
+    document.documentElement.setAttribute('data-theme', localStorage.getItem(THEME_KEY) || 'light');
+  }
+  initTheme();
+
+  /* Header & KPIs */
+  $('siteTitle').textContent = DATA.meta.title;
+  $('siteScope').textContent = DATA.meta.scope;
+  $('updatedAt').textContent = '更新于 ' + DATA.meta.updatedAt;
+  $('schedule').textContent = DATA.meta.schedule;
+  $('footLeft').innerHTML = '<b>数据说明：</b>' + esc(DATA.meta.disclaimer);
+  $('footRight').textContent = 'SENSOR MARKET RADAR · ' + DATA.meta.updatedAt;
+
+  const recent = ITEMS.filter(i => daysDiff(i.date, latestDate) <= 30).length;
+  const decCount = ITEMS.filter(i => i.date.startsWith('2026-12')).length;
+  const watchCount = COS.filter(c => c.watch).length;
+  const kpis = [
+    {label:'12 月动态', val:decCount, foot:'当前情报库共 ' + ITEMS.length + ' 条', c:'var(--accent)'},
+    {label:'近 30 天更新', val:recent, foot:'基准日期 ' + latestDate, c:'var(--accent-2)'},
+    {label:'重点跟踪企业', val:watchCount, foot:'另有 ' + (COS.length - watchCount) + ' 家活跃厂商', c:'var(--teal)'},
+    {label:'全球认证条目', val:(REG.entries||[]).length, foot:'可燃 / CO / 冷媒 / 防爆', c:'var(--purple)'}
+  ];
+  $('kpis').innerHTML = kpis.map(k =>
+    '<div class="kpi" style="--kpi-c:' + k.c + '"><div class="kpi-label">' + esc(k.label) + '</div><div class="kpi-val">' + k.val + '</div><div class="kpi-foot">' + esc(k.foot) + '</div></div>'
+  ).join('');
+
+  $('ticker').innerHTML = ITEMS.slice().sort((a,b) => b.date.localeCompare(a.date)).slice(0,7).map(i =>
+    '<span class="ticker-item" data-id="' + esc(i.id) + '"><b>' + esc(i.date.slice(5)) + ' ' + esc(i.company) + '</b> · ' + esc(i.title) + '</span>'
+  ).join('');
+  $('ticker').addEventListener('click', e => {
+    const el = e.target.closest('[data-id]');
+    if(!el) return;
+    const it = ITEMS.find(x => x.id === el.dataset.id);
+    if(!it) return;
+    resetFilters(false); state.q = it.title.slice(0,10); $('q').value = state.q;
+    setView('feed'); renderFeed();
+  });
+
+  /* Select options */
+  function fillSelect(id, values, allLabel){
+    $(id).innerHTML = '<option value="">' + allLabel + '</option>' + values.map(v => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('');
+    if(id === 'f-time'){
+      $(id).innerHTML += '<option value="30" selected>近 30 天</option><option value="90">近 90 天</option><option value="180">近 180 天</option>';
+      $(id).value = state.time;
+    }
+  }
+  fillSelect('f-category', uniq(ITEMS.map(i => i.category)).sort(), '全部分类');
+  fillSelect('f-chain', ['上游','中游器件','下游系统','产业生态'], '全部环节');
+  fillSelect('f-app', uniq(ITEMS.flatMap(i => i.apps || [])).sort(), '全部应用');
+  fillSelect('f-event', uniq(ITEMS.map(i => i.event)).sort(), '全部事件');
+  fillSelect('f-company', COS.map(c => c.name).sort(), '全部公司');
+  fillSelect('regRegion', uniq((REG.entries||[]).map(r => r.region)), '全部地区');
+
+  $('catChips').innerHTML = ['', ...uniq(ITEMS.map(i => i.category))].map(c =>
+    '<button class="chip' + (c === '' ? ' active' : '') + '" data-cat="' + esc(c) + '">' + (c === '' ? '全部' : esc(c)) + '</button>'
+  ).join('');
+  $('catChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-cat]'); if(!b) return;
+    state.category = b.dataset.cat;
+    document.querySelectorAll('#catChips .chip').forEach(x => x.classList.toggle('active', x === b));
+    renderFeed();
+  });
+  function syncRange(){
+    $('range30').classList.toggle('active', state.time === '30');
+    $('rangeAll').classList.toggle('active', state.time === '');
+    $('f-time').value = state.time;
+  }
+  $('range30').addEventListener('click', () => { state.time = '30'; syncRange(); renderFeed(); });
+  $('rangeAll').addEventListener('click', () => { state.time = ''; syncRange(); renderFeed(); });
+  $('moreBtn').addEventListener('click', () => {
+    const el = $('extraFilters'); el.classList.toggle('open');
+    $('moreBtn').textContent = el.classList.contains('open') ? '收起筛选 ▴' : '更多筛选 ▾';
+  });
+
+  /* Filtering */
+  function filtered(){
+    const q = state.q.trim().toLowerCase();
+    let list = ITEMS.filter(i => {
+      if(state.category && i.category !== state.category) return false;
+      if(state.chain && i.chain !== state.chain) return false;
+      if(state.app && !(i.apps || []).includes(state.app)) return false;
+      if(state.event && i.event !== state.event) return false;
+      if(state.company && i.company !== state.company) return false;
+      if(state.watchOnly && !(CO_MAP[i.companyId] && CO_MAP[i.companyId].watch)) return false;
+      if(state.favOnly && !state.favs.has(i.id)) return false;
+      if(state.time && daysDiff(i.date, latestDate) > Number(state.time)) return false;
+      if(q){
+        const hay = [i.title, i.summary, i.company, i.source, i.event, i.region, ...(i.apps||[])].join(' ').toLowerCase();
+        if(!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    if(state.sort === 'importance') list.sort((a,b) => (b.importance - a.importance) || b.date.localeCompare(a.date));
+    else if(state.sort === 'company') list.sort((a,b) => a.company.localeCompare(b.company,'zh') || b.date.localeCompare(a.date));
+    else list.sort((a,b) => b.date.localeCompare(a.date));
+    return list;
+  }
+
+  function renderFeed(){
+    const list = filtered();
+    $('countTxt').textContent = '共 ' + list.length + ' 条';
+    const activeFilters = [state.category,state.chain,state.app,state.event,state.company,state.time].filter(Boolean).length + (state.watchOnly?1:0) + (state.favOnly?1:0) + (state.q?1:0);
+    const older = ITEMS.length - list.length;
+    $('f-stats').innerHTML = '命中 <b>' + list.length + '</b> / ' + ITEMS.length + ' 条<br>启用 ' + activeFilters + ' 项条件<br>收藏 ' + state.favs.size + ' 条' + (older > 0 ? '<br>另有 ' + older + ' 条往期动态' : '');
+    syncRange();
+    if(!list.length){
+      $('feedList').innerHTML = '<div class="empty"><div class="big">⌕</div><div>没有匹配的动态，试试切换「全部」或放宽筛选</div></div>';
+      return;
+    }
+    $('feedList').innerHTML = list.map(i => {
+      const co = CO_MAP[i.companyId];
+      const star = '★'.repeat(i.importance || 1);
+      const long = (i.summary || '').length > 62;
+      return '<article class="card">' +
+        '<div class="card-top">' +
+          '<span class="date">' + esc(i.date) + '</span>' +
+          '<span class="co' + (co && co.watch ? ' watch' : '') + '">' + esc(i.company) + '</span>' +
+          '<span class="mini-tag cat">' + esc(i.category) + '</span>' +
+          '<span class="mini-tag">' + esc(i.event) + '</span>' +
+          '<span class="stars" title="重要程度">' + star + '</span>' +
+          '<button class="fav' + (state.favs.has(i.id) ? ' on' : '') + '" data-fav="' + esc(i.id) + '" title="收藏">' + (state.favs.has(i.id) ? '★' : '☆') + '</button>' +
+        '</div>' +
+        '<h3><a href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer">' + esc(i.title) + ' ↗</a></h3>' +
+        '<p class="sum">' + esc(i.summary) + '</p>' +
+        (long ? '<button class="sum-toggle" data-toggle="1">展开全文</button>' : '') +
+        '<div class="card-foot">' +
+          '<span>' + esc(i.region) + ' · ' + esc(i.chain) + '</span>' +
+          '<span>' + esc((i.apps || []).join(' / ')) + '</span>' +
+          '<a class="src" href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer">' + esc(i.source) + ' ↗</a>' +
+        '</div></article>';
+    }).join('');
+  }
+  $('feedList').addEventListener('click', e => {
+    const b = e.target.closest('[data-fav]');
+    if(b){
+      const id = b.dataset.fav;
+      if(state.favs.has(id)) state.favs.delete(id); else state.favs.add(id);
+      localStorage.setItem(FAV_KEY, JSON.stringify([...state.favs]));
+      renderFeed(); return;
+    }
+    const t = e.target.closest('[data-toggle]');
+    if(t){
+      const card = t.closest('.card'); card.classList.toggle('expanded');
+      t.textContent = card.classList.contains('expanded') ? '收起' : '展开全文';
+    }
+  });
+
+  /* Regulations */
+  $('regPrimers').innerHTML = (REG.primers || []).map(p =>
+    '<div class="primer"><b>' + esc(p.title) + '</b><span>' + esc(p.body) + '</span></div>'
+  ).join('');
+  $('regNote').textContent = REG.note || '';
+  $('regGasChips').innerHTML = ['', ...(REG.gasTypes || [])].map(g =>
+    '<button class="chip' + (g === '' ? ' active' : '') + '" data-gas="' + esc(g) + '">' + (g === '' ? '全部气体' : esc(g)) + '</button>'
+  ).join('');
+  $('regGasChips').addEventListener('click', e => {
+    const b = e.target.closest('[data-gas]'); if(!b) return;
+    state.regGas = b.dataset.gas;
+    document.querySelectorAll('#regGasChips .chip').forEach(x => x.classList.toggle('active', x === b));
+    renderRegs();
+  });
+  $('regRegion').addEventListener('change', e => { state.regRegion = e.target.value; renderRegs(); });
+  function renderRegs(){
+    const q = state.q.trim().toLowerCase();
+    const list = (REG.entries || []).filter(r => {
+      if(state.regGas && r.gas !== state.regGas) return false;
+      if(state.regRegion && r.region !== state.regRegion) return false;
+      if(q){
+        const hay = [r.gas,r.region,r.mark,r.standard,r.scope,r.status,...(r.metrics||[])].join(' ').toLowerCase();
+        if(!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    $('regGrid').innerHTML = list.length ? list.map(r =>
+      '<article class="reg-card">' +
+        '<div class="reg-top"><span class="reg-region">' + esc(r.region) + '</span><span class="reg-gas">' + esc(r.gas) + '</span>' +
+        '<span class="reg-status' + (r.statusType === 'upcoming' ? ' upcoming' : '') + '">' + esc(r.status) + '</span></div>' +
+        '<h3 class="reg-std">' + esc(r.standard) + '</h3>' +
+        '<p class="reg-mark">认证标志：' + esc(r.mark) + '</p>' +
+        '<div class="reg-scope">' + esc(r.scope) + '</div>' +
+        '<div class="reg-metrics-title">对传感器 / 系统的关键指标要求</div>' +
+        '<ul class="reg-metrics">' + (r.metrics || []).map(m => '<li>' + esc(m) + '</li>').join('') + '</ul>' +
+        '<div class="reg-foot"><span>来源：' + esc(r.source) + '</span><a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">标准依据 ↗</a></div>' +
+      '</article>'
+    ).join('') : '<div class="empty" style="grid-column:1/-1">暂无匹配认证条目</div>';
+  }
+  const mt = REG.metricTable || [];
+  if(mt.length){
+    $('kpiTable').innerHTML = '<thead><tr><th>核心指标</th><th>可燃气体（%LEL）</th><th>一氧化碳 CO（ppm·时间）</th><th>制冷剂（%LFL）</th></tr></thead><tbody>' +
+      mt.map(r => '<tr><td>' + esc(r.metric) + '</td><td>' + esc(r.combustible) + '</td><td>' + esc(r.co) + '</td><td>' + esc(r.refrigerant) + '</td></tr>').join('') +
+      '</tbody>';
+  }
+  $('regCal').innerHTML = (REG.calendar || []).map(c =>
+    '<div class="cal-item"><span class="cal-date">' + esc(c.date) + '</span><span class="cal-tag">' + esc(c.tag) + '</span><span class="cal-txt">' + esc(c.item) + '</span><span class="cal-region">' + esc(c.region) + '</span></div>'
+  ).join('');
+  renderRegs();
+
+  /* Region × gas coverage matrix */
+  (function(){
+    const regions = REG.regions || uniq((REG.entries || []).map(e => e.region));
+    const gases = REG.gasTypes || [];
+    const entries = REG.entries || [];
+    const rows = regions.map(region =>
+      '<tr><td>' + esc(region) + '</td>' + gases.map(g => {
+        const hits = entries.filter(e => e.region === region && e.gas === g);
+        return '<td>' + (hits.length ? hits.map(e =>
+          '<button type="button" data-region="' + esc(region) + '" data-gas="' + esc(g) + '" title="' + esc(e.standard) + '">' + esc(e.id) + '</button>'
+        ).join('') : '<span class="mx-empty">—</span>') + '</td>';
+      }).join('') + '</tr>'
+    ).join('');
+    $('regMatrix').innerHTML = '<h3>地区 × 气体覆盖复核矩阵（点击编号直达认证要求）</h3>' +
+      '<div class="table-wrap" style="padding:0"><table class="mx"><thead><tr><th>地区</th>' +
+      gases.map(g => '<th>' + esc(g) + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="mx-note">已按主要出口市场逐格复核：韩国 KFI/KGS/KC 三轨、日本 JIA/JRA、澳新 AS/NZS、印度 BIS、俄罗斯 EAC 均已补齐；未单列格多为通用整机/防爆标准覆盖或待官方公报确认。</p>';
+    $('regMatrix').addEventListener('click', e => {
+      const b = e.target.closest('button[data-region]'); if(!b) return;
+      state.regRegion = b.dataset.region; state.regGas = b.dataset.gas;
+      $('regRegion').value = state.regRegion;
+      document.querySelectorAll('#regGasChips .chip').forEach(x => x.classList.toggle('active', x.dataset.gas === state.regGas));
+      renderRegs();
+      $('regGrid').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  })();
+
+  /* Companies */
+  const watch = COS.filter(c => c.watch);
+  const others = COS.filter(c => !c.watch);
+  function coCard(c, mini){
+    const n = ITEMS.filter(i => i.companyId === c.id || i.company === c.name).length;
+    return '<div class="co-card' + (mini ? ' co-mini' : '') + '" data-co="' + esc(c.name) + '">' +
+      '<div class="co-hd"><div><div class="co-name">' + esc(c.name) + '</div><div class="co-en">' + esc(c.en) + '</div></div>' +
+      (mini ? '' : '<span class="co-region">' + esc(c.region) + '</span>') + '</div>' +
+      (mini ? '' : '<div class="co-meta"><span>' + esc(c.parent) + '</span><span>' + esc(c.tech) + '</span></div>') +
+      '<div class="co-headline">' + esc(c.headline) + '</div>' +
+      '<div class="co-note"><span>' + (mini ? esc(c.region) + ' · ' + esc(c.tech) : esc(c.note)) + '</span>' +
+      '<span class="co-count">' + n + ' 条 →</span></div></div>';
+  }
+  $('watchGrid').innerHTML = watch.map(c => coCard(c,false)).join('');
+  $('otherGrid').innerHTML = others.map(c => coCard(c,true)).join('');
+  function openCompany(name){
+    resetFilters(false); state.company = name; $('f-company').value = name;
+    setView('feed'); renderFeed(); window.scrollTo({top:0,behavior:'smooth'});
+  }
+  $('watchGrid').addEventListener('click', e => { const c = e.target.closest('[data-co]'); if(c) openCompany(c.dataset.co); });
+  $('otherGrid').addEventListener('click', e => { const c = e.target.closest('[data-co]'); if(c) openCompany(c.dataset.co); });
+
+  /* Chain */
+  const chainDefs = [
+    {name:'上游', color:'var(--purple)', desc:'敏感材料、MEMS 晶圆、ASIC、红外探测器、陶瓷与铂电极、封装与标定设备'},
+    {name:'中游器件', color:'var(--accent)', desc:'电化学 / 半导体 / NDIR / PID / 激光 / MEMS 传感元件、智能模组与电子鼻'},
+    {name:'下游系统', color:'var(--teal)', desc:'气体检测仪、BMS 热失控预警、CEMS、车载与医疗仪器、机器人感知系统'},
+    {name:'产业生态', color:'var(--accent-2)', desc:'标准法规、市场数据、产业集群、并购整合与资本市场'}
+  ];
+  $('chainMap').innerHTML = chainDefs.map(d => {
+    const n = ITEMS.filter(i => i.chain === d.name).length;
+    return '<div class="chain-col" style="--c:' + d.color + '" data-chain="' + d.name + '">' +
+      '<div class="chain-kicker">VALUE CHAIN</div><div class="chain-title">' + d.name + '</div>' +
+      '<div class="chain-num">' + n + ' <span style="font-size:12px;font-weight:600;color:var(--muted)">条动态</span></div>' +
+      '<div class="chain-desc">' + d.desc + '</div>' +
+      '<div class="chain-more">查看该环节全部 ' + n + ' 条动态 →</div></div>';
+  }).join('');
+  $('chainMap').addEventListener('click', e => {
+    const c = e.target.closest('[data-chain]'); if(!c) return;
+    resetFilters(false); state.chain = c.dataset.chain; $('f-chain').value = state.chain;
+    setView('feed'); renderFeed(); window.scrollTo({top:0,behavior:'smooth'});
+  });
+  $('chainSub').innerHTML = chainDefs.map(d => {
+    const list = ITEMS.filter(i => i.chain === d.name).sort((a,b) => b.date.localeCompare(a.date)).slice(0,5);
+    return '<div class="chain-group" style="--c:' + d.color + '"><h3><span class="bar"></span>' + d.name + ' · 代表动态' +
+      '<a class="ins-link" style="margin-left:auto;font-size:11px" href="#chain-' + d.name + '" data-chain-all="' + d.name + '">全部 →</a></h3>' +
+      list.map(i => '<a class="chain-item" href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer" data-item="' + esc(i.id) + '">' +
+        '<span class="d">' + esc(i.date.slice(5)) + '</span><span class="t">' + esc(i.company) + '：' + esc(i.title) + '</span>' +
+        '<span class="c">' + esc(i.event) + '</span><span class="go">详情 ↗</span></a>').join('') +
+      '</div>';
+  }).join('');
+  $('chainSub').addEventListener('click', e => {
+    const a = e.target.closest('[data-item]');
+    if(a){ e.preventDefault(); showItem(a.dataset.item); return; }
+    const all = e.target.closest('[data-chain-all]');
+    if(all){
+      e.preventDefault(); resetFilters(false); state.chain = all.dataset.chainAll;
+      $('f-chain').value = state.chain; setView('feed'); renderFeed(); window.scrollTo({top:0,behavior:'smooth'});
+    }
+  });
+
+  /* Markets */
+  function barChart(series){
+    const max = Math.max(...series.map(s => s.value), 1);
+    const w = 300, h = 88, gap = 12;
+    const bw = (w - gap*(series.length-1)) / series.length;
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="市场规模趋势">' +
+      series.map((s,idx) => {
+        const bh = Math.max(6, (s.value / max) * 56);
+        const x = idx * (bw + gap), y = 64 - bh;
+        return '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + bh + '" rx="5" fill="var(--accent)"' + (idx === series.length-1 ? '' : ' opacity="0.28"') + '/>' +
+          '<text x="' + (x + bw/2) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">' + s.value + '</text>' +
+          '<text x="' + (x + bw/2) + '" y="82" text-anchor="middle" font-size="9.5" fill="var(--muted)">' + esc(s.label) + '</text>';
+      }).join('') + '</svg>';
+  }
+  $('mktGrid').innerHTML = (DATA.markets || []).map(m =>
+    '<div class="mkt"><div class="mkt-top"><span class="mkt-name">' + esc(m.name) + '</span><span class="mkt-year">' + esc(m.year) + '</span></div>' +
+    '<div class="mkt-val">' + esc(m.value) + '</div><div class="mkt-growth">' + esc(m.growth) + '</div>' +
+    barChart(m.series || []) +
+    '<div class="mkt-note">' + esc(m.note) + '</div><div class="mkt-src">来源：' + esc(m.source) + '</div></div>'
+  ).join('');
+
+  /* Insights */
+  const ins = DATA.insights || [];
+  const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+  $('insTitle').textContent = '编辑精选：' + ins.length + ' 大结构性趋势';
+  $('insGrid').innerHTML = ins.map(i => {
+    const first = (i.links && i.links[0]) || null;
+    return '<article class="ins" data-ins="' + esc(i.id) + '"><span class="ins-tag">' + esc(i.tag) + '</span>' +
+      '<h3>' + esc(i.title) + '</h3><p>' + esc(i.body) + '</p>' +
+      '<div class="ins-foot">' +
+        '<a class="ins-link" href="#detail-' + esc(i.id) + '" data-detail="' + esc(i.id) + '">查看详细介绍 →</a>' +
+        '<a class="ins-link" href="#related-' + esc(i.id) + '" data-related="' + esc(i.id) + '">相关动态 ' + (i.related || []).length + ' 条</a>' +
+        (first ? '<a class="ins-link ext" href="' + esc(first.url) + '" target="_blank" rel="noopener noreferrer">来源 ↗</a>' : '') +
+      '</div></article>';
+  }).join('');
+  $('insGrid').addEventListener('click', e => {
+    const d = e.target.closest('[data-detail]');
+    if(d){ e.preventDefault(); showInsight(d.dataset.detail); return; }
+    const r = e.target.closest('[data-related]');
+    if(r){
+      e.preventDefault(); const i = ins.find(x => x.id === r.dataset.related); if(!i) return;
+      resetFilters(false); state.q = i.filter || ''; $('q').value = state.q;
+      setView('feed'); renderFeed(); renderRegs(); window.scrollTo({top:0,behavior:'smooth'}); return;
+    }
+    const c = e.target.closest('.ins'); if(c) c.classList.toggle('expanded');
+  });
+
+  /* Detail modal */
+  const mask = $('modalMask'), box = $('modalBox');
+  function showModal(inner){
+    box.innerHTML = inner; mask.classList.add('on'); document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){ mask.classList.remove('on'); document.body.style.overflow = ''; }
+  mask.addEventListener('click', e => { if(e.target === mask || e.target.closest('[data-close]')) closeModal(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && mask.classList.contains('on')) closeModal(); });
+  function relatedList(ids){
+    return '<div class="modal-list">' + ids.map(id => {
+      const it = byId[id]; if(!it) return '';
+      return '<button type="button" data-open-item="' + esc(id) + '"><span class="d">' + esc(it.date) + '</span>' +
+        '<span class="t">' + esc(it.company) + '：' + esc(it.title) + '</span><span class="s">详情 →</span></button>';
+    }).join('') + '</div>';
+  }
+  function showItem(id){
+    const it = byId[id]; if(!it) return;
+    const rel = ITEMS.filter(x => x.id !== id && (x.companyId === it.companyId || x.chain === it.chain))
+      .sort((a,b) => b.date.localeCompare(a.date)).slice(0,4).map(x => x.id);
+    showModal(
+      '<div class="modal-hd"><div><div class="ins-tag">' + esc(it.category) + '</div>' +
+      '<h2 style="margin-top:8px">' + esc(it.title) + '</h2>' +
+      '<div class="modal-tags"><span>' + esc(it.date) + '</span><span>' + esc(it.company) + '</span>' +
+      '<span>' + esc(it.chain) + '</span><span>' + esc(it.event) + '</span><span>' + esc(it.region) + '</span></div></div>' +
+      '<button class="modal-close" type="button" data-close aria-label="关闭">×</button></div>' +
+      '<div class="modal-body"><h4>详细介绍</h4><p>' + esc(it.summary) + '</p>' +
+      '<h4>信息来源与原文</h4><div class="modal-links"><a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
+      esc(it.source) + '<span>阅读原文 ↗</span></a></div>' +
+      (rel.length ? '<h4>同公司 / 同环节相关动态</h4>' + relatedList(rel) : '') + '</div>'
+    );
+  }
+  function showInsight(id){
+    const i = ins.find(x => x.id === id); if(!i) return;
+    showModal(
+      '<div class="modal-hd"><div><div class="ins-tag">' + esc(i.tag) + '</div>' +
+      '<h2 style="margin-top:8px">' + esc(i.title) + '</h2></div>' +
+      '<button class="modal-close" type="button" data-close aria-label="关闭">×</button></div>' +
+      '<div class="modal-body"><h4>趋势解读</h4><p>' + esc(i.body) + '</p>' +
+      (i.detail ? '<h4>详细介绍与产业影响</h4><p>' + esc(i.detail) + '</p>' : '') +
+      ((i.links || []).length ? '<h4>延伸阅读（外部来源）</h4><div class="modal-links">' + i.links.map(l =>
+        '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) +
+        '<span>' + esc(l.source) + ' ↗</span></a>').join('') + '</div>' : '') +
+      ((i.related || []).length ? '<h4>关联动态（点击查看完整介绍）</h4>' + relatedList(i.related) : '') +
+      '<div class="modal-src">以上信息来自公开可核验来源，不构成投资建议。</div></div>'
+    );
+  }
+  box.addEventListener('click', e => {
+    const b = e.target.closest('[data-open-item]'); if(b) showItem(b.dataset.openItem);
+  });
+
+  /* Events */
+  $('nav').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if(b) setView(b.dataset.view); });
+  function setView(v){
+    state.view = v;
+    document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+    document.querySelectorAll('.view').forEach(s => s.classList.toggle('active', s.id === 'view-' + v));
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function resetFilters(doRender){
+    state.q=''; state.category=''; state.chain=''; state.app=''; state.event=''; state.company='';
+    state.time='30'; state.watchOnly=false; state.favOnly=false;
+    ['q','f-category','f-chain','f-app','f-event','f-company','f-time'].forEach(id => $(id).value='');
+    $('f-watch').checked=false; $('f-fav').checked=false;
+    $('f-time').value = '30';
+    document.querySelectorAll('#catChips .chip').forEach((x,idx) => x.classList.toggle('active', idx===0));
+    if(doRender) renderFeed();
+  }
+  $('resetBtn').addEventListener('click', () => resetFilters(true));
+  $('q').addEventListener('input', e => { state.q = e.target.value; renderFeed(); renderRegs(); });
+  [['f-category','category'],['f-chain','chain'],['f-app','app'],['f-event','event'],['f-company','company'],['f-time','time'],['sortBy','sort']].forEach(([id,key]) => {
+    $(id).addEventListener('change', e => { state[key] = e.target.value; renderFeed(); });
+  });
+  $('f-watch').addEventListener('change', e => { state.watchOnly = e.target.checked; renderFeed(); });
+  $('f-fav').addEventListener('change', e => { state.favOnly = e.target.checked; renderFeed(); });
+  $('favBtn').addEventListener('click', () => { state.favOnly = !state.favOnly; $('f-fav').checked = state.favOnly; $('favBtn').classList.toggle('on', state.favOnly); setView('feed'); renderFeed(); });
+  $('themeBtn').addEventListener('click', () => {
+    const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    localStorage.setItem(THEME_KEY, t);
+  });
+  $('exportBtn').addEventListener('click', () => {
+    const cols = ['date','company','title','summary','category','chain','event','region','apps','importance','source','url'];
+    const csv = [cols.join(',')].concat(filtered().map(i => cols.map(c => '"' + String(Array.isArray(i[c]) ? i[c].join(' / ') : (i[c]||'')).replace(/"/g,'""') + '"').join(','))).join('\r\n');
+    const blob = new Blob(['\ufeff' + csv], {type:'text/csv;charset=utf-8;'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'sensor-radar-' + latestDate + '.csv'; a.click(); URL.revokeObjectURL(a.href);
+  });
+
+  renderFeed();
+})();
+</script>
+</body>
+</html>
