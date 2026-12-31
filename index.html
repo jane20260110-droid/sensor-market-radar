@@ -38,9 +38,11 @@ header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surfa
 .brand-title{font-size:14.5px;font-weight:750;letter-spacing:.1px;white-space:nowrap}
 .brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap}
 .nav{display:flex;gap:2px;margin-left:auto;background:var(--surface-2);padding:4px;border-radius:10px;border:1px solid var(--border)}
-.nav button{border:0;background:transparent;padding:7px 12px;border-radius:7px;cursor:pointer;font-weight:600;color:var(--muted);font-size:12.5px;white-space:nowrap;transition:.16s}
-.nav button:hover{color:var(--ink)}
+.nav button,.nav a.nav-link{border:0;background:transparent;padding:7px 12px;border-radius:7px;cursor:pointer;font-weight:600;color:var(--muted);font-size:12.5px;white-space:nowrap;transition:.16s;display:inline-block}
+.nav button:hover,.nav a.nav-link:hover{color:var(--ink)}
 .nav button.active{background:var(--surface);color:var(--accent);box-shadow:var(--shadow)}
+.nav a.nav-link{color:var(--accent);background:var(--accent-soft)}
+.nav a.nav-link:hover{background:var(--accent);color:#fff}
 .hd-tools{display:flex;align-items:center;gap:7px;flex-shrink:0}
 .search-box{position:relative}
 .search-box input{width:205px;padding:8px 12px 8px 31px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2);outline:none;font-size:12.5px;transition:.16s}
@@ -301,7 +303,7 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:20px
   .co-grid{grid-template-columns:repeat(2,1fr)}
   .co-grid.secondary{grid-template-columns:repeat(2,1fr)}
   .mkt-grid,.reg-primers{grid-template-columns:repeat(2,1fr)}
-  .nav button{padding:7px 9px;font-size:11.5px}
+  .nav button,.nav a.nav-link{padding:7px 9px;font-size:11.5px}
   .search-box input{width:150px}
 }
 @media(max-width:860px){
@@ -335,6 +337,7 @@ footer{border-top:1px solid var(--border);background:var(--surface);padding:20px
       <button data-view="chain">产业链</button>
       <button data-view="markets">市场数据</button>
       <button data-view="insights">趋势洞察</button>
+      <a class="nav-link" href="products.html" title="11 家重点公司线上在售产品、价格与销量对照表">在售产品库 ↗</a>
     </nav>
     <div class="hd-tools">
       <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="搜索公司 / 产品 / 标准" aria-label="搜索"></div>
